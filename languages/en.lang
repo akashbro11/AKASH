@@ -1,155 +1,155 @@
 # index.js
-Goat.newVersionDetected=You are using version %1, the latest version is %2. Please update to use the bot better by typing into the console/cmd command: %3
-Goat.autoRestart1=Bot will auto restart in %1
-Goat.autoRestart2=Bot will auto restart by cron job: %1
-Goat.googleApiTokenExpired=Google API refresh token has expired or been revoked, please get a new token at https://developers.google.com/oauthplayground/
+Goat.newVersionDetected=𝒀𝒐𝒖 𝒂𝒓𝒆 𝒖𝒔𝒊𝒏𝒈 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 %1, 𝒕𝒉𝒆 𝒍𝒂𝒕𝒆𝒔𝒕 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 𝒊𝒔 %2. 𝑷𝒍𝒆𝒂𝒔𝒆 𝒖𝒑𝒅𝒂𝒕𝒆 𝒕𝒐 𝒖𝒔𝒆 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒃𝒆𝒕𝒕𝒆𝒓 𝒃𝒚 𝒕𝒚𝒑𝒊𝒏𝒈 𝒊𝒏𝒕𝒐 𝒕𝒉𝒆 𝒄𝒐𝒏𝒔𝒐𝒍𝒆/𝒄𝒎𝒅 𝒄𝒐𝒎𝒎𝒂𝒏𝒅: %3
+Goat.autoRestart1=𝑩𝒐𝒕 𝒘𝒊𝒍𝒍 𝒂𝒖𝒕𝒐 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒊𝒏 %1
+Goat.autoRestart2=𝑩𝒐𝒕 𝒘𝒊𝒍𝒍 𝒂𝒖𝒕𝒐 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒃𝒚 𝒄𝒓𝒐𝒏 𝒋𝒐𝒃: %1
+Goat.googleApiTokenExpired=𝑮𝒐𝒐𝒈𝒍𝒆 𝑨𝑷𝑰 𝒓𝒆𝒇𝒓𝒆𝒔𝒉 𝒕𝒐𝒌𝒆𝒏 𝒉𝒂𝒔 𝒆𝒙𝒑𝒊𝒓𝒆𝒅 𝒐𝒓 𝒃𝒆𝒆𝒏 𝒓𝒆𝒗𝒐𝒌𝒆𝒅, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒈𝒆𝒕 𝒂 𝒏𝒆𝒘 𝒕𝒐𝒌𝒆𝒏 𝒂𝒕 https://developers.google.com/oauthplayground/
 
 # bot/login/login.js
-login.currentlyLogged=Login in progress
-login.notFoundDirAccount=Cannot find file %1
-login.loginToken=Login with access token
-login.loginCookieString=Login with cookie string
-login.loginCookieNetscape=Login with cookie netscape
-login.loginCookieArray=Login with cookie array
-login.loginPassword=Login with email & password...
-login.accountError=Please enter the full permission token in the form of %1 or cookie in the form of string %2 or cookie in the form of array:\n[\n  { name: %3, value: %4 },\n  { name: %5, value: %6 }\n]\n or\n[\n  { key: %3, value: %4 },\n  { key: %5, value: %6 }\n]\ninto the file %7
-login.cannotFindAccount=Cannot find facebook account, choose one of the following options (enter the number to choose or press down and up to choose and enter to confirm):
-login.chooseAccount=Login with email and password
-login.chooseToken=Login with token full permission
-login.chooseCookieString=Login with cookie string
-login.chooseCookieArray=Login with cookie array
-login.loginWith=You choose to %1
-login.inputEmail=> Please enter your email (id) or phone number facebook account:
-login.inputPassword=> Please enter your password:
-login.input2FA=> Please enter the 2FA code (leave blank if you don't have 2FA enabled):
-login.inputToken=> Please enter your token full permission (start wit EAAAA):
-login.inputCookieString=> Please enter your cookie string:
-login.inputCookieArray=> Please enter your cookie array:
-login.refreshCookie=Refreshing cookie...
-login.refreshCookieError=An error occurred when refreshing the cookie
-login.refreshCookieSuccess=Refreshed cookie successfully, restart the bot to use the new cookie
-login.refreshCookieWarning=You have enabled the auto refresh cookie mode, but you have not configured email and password in the file config.json
-login.tokenError=Token is invalid or expired. Please enter the full permission token in the form of %1 into the file %2
-login.cookieError=Cookie is invalid or expired.
-login.loginPasswordError=Error occurred when logging in with email & password in config.json
-login.loginSuccess=Successful login
-login.loginError=An error occurred while signing in
-login.openDashboardSuccess=Successfully opened bot management page
-login.openDashboardError=An error occurred when opening the bot management page
-login.changeGbanData=DATA HAS BEEN CHANGED, IT IS CURRENTLY IMPOSSIBLE TO LAUNCH A BOT
-login.errorNoti=An error occurred when retrieving the message
-login.refreshFbstateSuccess=Refreshed %1 file
-login.refreshFbstateError=An error occurred when refreshing the %1 file
-login.youAreBanned=You have been banned from the Goat-Bot project
-login.runBot=Launch bot successfully, start receiving messages from users
-login.notLoggedIn=An error occurred, please check your Facebook account again
-login.callBackError=An error occurred when callback listenMqtt
-login.userBanned=You've been banned from using a bot!!
-login.checkGbanError=An error occurred while checking GBAN, try update source to latest version (open cmd and type: node update)
-login.gbanMessage=You have been banned from the Goat-Bot project on %1 for the reason: %2\n» Time: %3
-login.gbanMessageToDate=You have been banned from the Goat-Bot project on %1 for the reason: %2\n» Time: %3\n» To date: %4
-login.gbanAdminMessage=User %1 has been banned from the Goat-Bot project on %2 for the reason: %3
-login.openServerUptimeSuccess=🚀 Opened uptime server: %1
-login.openServerUptimeError=An error has occurred, cannot open server uptime
-login.restartListenMessage=ListenMQTT restart enabled every %1
-login.stopRestartListenMessage=ListenMQTT restart disabled
-login.restartListenMessageError=An error occurred when restarting ListenMQTT
-login.restartListenMessage2=Successfully restarted ListenMQTT
-login.refreshCookieAfter=Refreshing cookie after %1
-login.listenMqttClose=ListenMQTT closed
-login.listenMqttCloseByUser=ListenMQTT closed by user
-login.retryCheckLiveCookie=Retrying to check cookie... %1
-login.startBotSuccess=Bot has been started successfully, start receiving messages from users
+login.currentlyLogged=𝑳𝒐𝒈𝒊𝒏 𝒊𝒏 𝒑𝒓𝒐𝒈𝒓𝒆𝒔𝒔
+login.notFoundDirAccount=𝑪𝒂𝒏𝒏𝒐𝒕 𝒇𝒊𝒏𝒅 𝒇𝒊𝒍𝒆 %1
+login.loginToken=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒂𝒄𝒄𝒆𝒔𝒔 𝒕𝒐𝒌𝒆𝒏
+login.loginCookieString=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒔𝒕𝒓𝒊𝒏𝒈
+login.loginCookieNetscape=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒏𝒆𝒕𝒔𝒄𝒂𝒑𝒆
+login.loginCookieArray=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒂𝒓𝒓𝒂𝒚
+login.loginPassword=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒆𝒎𝒂𝒊𝒍 & 𝒑𝒂𝒔𝒔𝒘𝒐𝒓𝒅...
+login.accountError=𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒕𝒉𝒆 𝒇𝒖𝒍𝒍 𝒑𝒆𝒓𝒎𝒊𝒔𝒔𝒊𝒐𝒏 𝒕𝒐𝒌𝒆𝒏 𝒊𝒏 𝒕𝒉𝒆 𝒇𝒐𝒓𝒎 𝒐𝒇 %1 𝒐𝒓 𝒄𝒐𝒐𝒌𝒊𝒆 𝒊𝒏 𝒕𝒉𝒆 𝒇𝒐𝒓𝒎 𝒐𝒇 𝒔𝒕𝒓𝒊𝒏𝒈 %2 𝒐𝒓 𝒄𝒐𝒐𝒌𝒊𝒆 𝒊𝒏 𝒕𝒉𝒆 𝒇𝒐𝒓𝒎 𝒐𝒇 𝒂𝒓𝒓𝒂𝒚:\n[\n  { name: %3, value: %4 },\n  { name: %5, value: %6 }\n]\n 𝒐𝒓\n[\n  { key: %3, value: %4 },\n  { key: %5, value: %6 }\n]\n𝒊𝒏𝒕𝒐 𝒕𝒉𝒆 𝒇𝒊𝒍𝒆 %7
+login.cannotFindAccount=𝑪𝒂𝒏𝒏𝒐𝒕 𝒇𝒊𝒏𝒅 𝒇𝒂𝒄𝒆𝒃𝒐𝒐𝒌 𝒂𝒄𝒄𝒐𝒖𝒏𝒕, 𝒄𝒉𝒐𝒐𝒔𝒆 𝒐𝒏𝒆 𝒐𝒇 𝒕𝒉𝒆 𝒇𝒐𝒍𝒍𝒐𝒘𝒊𝒏𝒈 𝒐𝒑𝒕𝒊𝒐𝒏𝒔 (𝒆𝒏𝒕𝒆𝒓 𝒕𝒉𝒆 𝒏𝒖𝒎𝒃𝒆𝒓 𝒕𝒐 𝒄𝒉𝒐𝒐𝒔𝒆 𝒐𝒓 𝒑𝒓𝒆𝒔𝒔 𝒅𝒐𝒘𝒏 𝒂𝒏𝒅 𝒖𝒑 𝒕𝒐 𝒄𝒉𝒐𝒐𝒔𝒆 𝒂𝒏𝒅 𝒆𝒏𝒕𝒆𝒓 𝒕𝒐 𝒄𝒐𝒏𝒇𝒊𝒓𝒎):
+login.chooseAccount=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒆𝒎𝒂𝒊𝒍 𝒂𝒏𝒅 𝒑𝒂𝒔𝒔𝒘𝒐𝒓𝒅
+login.chooseToken=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒕𝒐𝒌𝒆𝒏 𝒇𝒖𝒍𝒍 𝒑𝒆𝒓𝒎𝒊𝒔𝒔𝒊𝒐𝒏
+login.chooseCookieString=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒔𝒕𝒓𝒊𝒏𝒈
+login.chooseCookieArray=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒂𝒓𝒓𝒂𝒚
+login.loginWith=𝒀𝒐𝒖 𝒄𝒉𝒐𝒐𝒔𝒆 𝒕𝒐 %1
+login.inputEmail=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒚𝒐𝒖𝒓 𝒆𝒎𝒂𝒊𝒍 (𝒊𝒅) 𝒐𝒓 𝒑𝒉𝒐𝒏𝒆 𝒏𝒖𝒎𝒃𝒆𝒓 𝒇𝒂𝒄𝒆𝒃𝒐𝒐𝒌 𝒂𝒄𝒄𝒐𝒖𝒏𝒕:
+login.inputPassword=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒚𝒐𝒖𝒓 𝒑𝒂𝒔𝒔𝒘𝒐𝒓𝒅:
+login.input2FA=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒕𝒉𝒆 2𝑭𝑨 𝒄𝒐𝒅𝒆 (𝒍𝒆𝒂𝒗𝒆 𝒃𝒍𝒂𝒏𝒌 𝒊𝒇 𝒚𝒐𝒖 𝒅𝒐𝒏'𝒕 𝒉𝒂𝒗𝒆 2𝑭𝑨 𝒆𝒏𝒂𝒃𝒍𝒆𝒅):
+login.inputToken=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒚𝒐𝒖𝒓 𝒕𝒐𝒌𝒆𝒏 𝒇𝒖𝒍𝒍 𝒑𝒆𝒓𝒎𝒊𝒔𝒔𝒊𝒐𝒏 (𝒔𝒕𝒂𝒓𝒕 𝒘𝒊𝒕 EAAAA):
+login.inputCookieString=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒚𝒐𝒖𝒓 𝒄𝒐𝒐𝒌𝒊𝒆 𝒔𝒕𝒓𝒊𝒏𝒈:
+login.inputCookieArray=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒚𝒐𝒖𝒓 𝒄𝒐𝒐𝒌𝒊𝒆 𝒂𝒓𝒓𝒂𝒚:
+login.refreshCookie=𝑹𝒆𝒇𝒓𝒆𝒔𝒉𝒊𝒏𝒈 𝒄𝒐𝒐𝒌𝒊𝒆...
+login.refreshCookieError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒓𝒆𝒇𝒓𝒆𝒔𝒉𝒊𝒏𝒈 𝒕𝒉𝒆 𝒄𝒐𝒐𝒌𝒊𝒆
+login.refreshCookieSuccess=𝑹𝒆𝒇𝒓𝒆𝒔𝒉𝒆𝒅 𝒄𝒐𝒐𝒌𝒊𝒆 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚, 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒕𝒐 𝒖𝒔𝒆 𝒕𝒉𝒆 𝒏𝒆𝒘 𝒄𝒐𝒐𝒌𝒊𝒆
+login.refreshCookieWarning=𝒀𝒐𝒖 𝒉𝒂𝒗𝒆 𝒆𝒏𝒂𝒃𝒍𝒆𝒅 𝒕𝒉𝒆 𝒂𝒖𝒕𝒐 𝒓𝒆𝒇𝒓𝒆𝒔𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒎𝒐𝒅𝒆, 𝒃𝒖𝒕 𝒚𝒐𝒖 𝒉𝒂𝒗𝒆 𝒏𝒐𝒕 𝒄𝒐𝒏𝒇𝒊𝒈𝒖𝒓𝒆𝒅 𝒆𝒎𝒂𝒊𝒍 𝒂𝒏𝒅 𝒑𝒂𝒔𝒔𝒘𝒐𝒓𝒅 𝒊𝒏 𝒕𝒉𝒆 𝒇𝒊𝒍𝒆 config.json
+login.tokenError=𝑻𝒐𝒌𝒆𝒏 𝒊𝒔 𝒊𝒏𝒗𝒂𝒍𝒊𝒅 𝒐𝒓 𝒆𝒙𝒑𝒊𝒓𝒆𝒅. 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒕𝒉𝒆 𝒇𝒖𝒍𝒍 𝒑𝒆𝒓𝒎𝒊𝒔𝒔𝒊𝒐𝒏 𝒕𝒐𝒌𝒆𝒏 𝒊𝒏 𝒕𝒉𝒆 𝒇𝒐𝒓𝒎 𝒐𝒇 %1 𝒊𝒏𝒕𝒐 𝒕𝒉𝒆 𝒇𝒊𝒍𝒆 %2
+login.cookieError=𝑪𝒐𝒐𝒌𝒊𝒆 𝒊𝒔 𝒊𝒏𝒗𝒂𝒍𝒊𝒅 𝒐𝒓 𝒆𝒙𝒑𝒊𝒓𝒆𝒅.
+login.loginPasswordError=𝑬𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒍𝒐𝒈𝒈𝒊𝒏𝒈 𝒊𝒏 𝒘𝒊𝒕𝒉 𝒆𝒎𝒂𝒊𝒍 & 𝒑𝒂𝒔𝒔𝒘𝒐𝒓𝒅 𝒊𝒏 config.json
+login.loginSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍 𝒍𝒐𝒈𝒊𝒏
+login.loginError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒊𝒍𝒆 𝒔𝒊𝒈𝒏𝒊𝒏𝒈 𝒊𝒏
+login.openDashboardSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒐𝒑𝒆𝒏𝒆𝒅 𝒃𝒐𝒕 𝒎𝒂𝒏𝒂𝒈𝒆𝒎𝒆𝒏𝒕 𝒑𝒂𝒈𝒆
+login.openDashboardError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒐𝒑𝒆𝒏𝒊𝒏𝒈 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒎𝒂𝒏𝒂𝒈𝒆𝒎𝒆𝒏𝒕 𝒑𝒂𝒈𝒆
+login.changeGbanData=𝑫𝑨𝑻𝑨 𝑯𝑨𝑺 𝑩𝑬𝑬𝑵 𝑪𝑯𝑨𝑵𝑮𝑬𝑫, 𝑰𝑻 𝑰𝑺 𝑪𝑼𝑹𝑹𝑬𝑵𝑻𝑳𝒀 𝑰𝑴𝑷𝑶𝑺𝑺𝑰𝑩𝑳𝑬 𝑻𝑶 𝑳𝑨𝑼𝑵𝑪𝑯 𝑨 𝑩𝑶𝑻
+login.errorNoti=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒓𝒆𝒕𝒓𝒊𝒆𝒗𝒊𝒏𝒈 𝒕𝒉𝒆 𝒎𝒆𝒔𝒔𝒂𝒈𝒆
+login.refreshFbstateSuccess=𝑹𝒆𝒇𝒓𝒆𝒔𝒉𝒆𝒅 %1 𝒇𝒊𝒍𝒆
+login.refreshFbstateError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒓𝒆𝒇𝒓𝒆𝒔𝒉𝒊𝒏𝒈 𝒕𝒉𝒆 %1 𝒇𝒊𝒍𝒆
+login.youAreBanned=𝒀𝒐𝒖 𝒉𝒂𝒗𝒆 𝒃𝒆𝒆𝒏 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒕𝒉𝒆 𝑮𝒐𝒂𝒕-𝑩𝒐𝒕 𝒑𝒓𝒐𝒋𝒆𝒄𝒕
+login.runBot=𝑳𝒂𝒖𝒏𝒄𝒉 𝒃𝒐𝒕 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚, 𝒔𝒕𝒂𝒓𝒕 𝒓𝒆𝒄𝒆𝒊𝒗𝒊𝒏𝒈 𝒎𝒆𝒔𝒔𝒂𝒈𝒆𝒔 𝒇𝒓𝒐𝒎 𝒖𝒔𝒆𝒓𝒔
+login.notLoggedIn=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒄𝒉𝒆𝒄𝒌 𝒚𝒐𝒖𝒓 𝑭𝒂𝒄𝒆𝒃𝒐𝒐𝒌 𝒂𝒄𝒄𝒐𝒖𝒏𝒕 𝒂𝒈𝒂𝒊𝒏
+login.callBackError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒄𝒂𝒍𝒍𝒃𝒂𝒄𝒌 𝒍𝒊𝒔𝒕𝒆𝒏𝑴𝒒𝒕𝒕
+login.userBanned=𝒀𝒐𝒖'𝒗𝒆 𝒃𝒆𝒆𝒏 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒖𝒔𝒊𝒏𝒈 𝒂 𝒃𝒐𝒕!!
+login.checkGbanError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒊𝒍𝒆 𝒄𝒉𝒆𝒄𝒌𝒊𝒏𝒈 𝑮𝑩𝑨𝑵, 𝒕𝒓𝒚 𝒖𝒑𝒅𝒂𝒕𝒆 𝒔𝒐𝒖𝒓𝒄𝒆 𝒕𝒐 𝒍𝒂𝒕𝒆𝒔𝒕 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 (𝒐𝒑𝒆𝒏 𝒄𝒎𝒅 𝒂𝒏𝒅 𝒕𝒚𝒑𝒆: node update)
+login.gbanMessage=𝒀𝒐𝒖 𝒉𝒂𝒗𝒆 𝒃𝒆𝒆𝒏 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒕𝒉𝒆 𝑮𝒐𝒂𝒕-𝑩𝒐𝒕 𝒑𝒓𝒐𝒋𝒆𝒄𝒕 𝒐𝒏 %1 𝒇𝒐𝒓 𝒕𝒉𝒆 𝒓𝒆𝒂𝒔𝒐𝒏: %2\n» 𝑻𝒊𝒎𝒆: %3
+login.gbanMessageToDate=𝒀𝒐𝒖 𝒉𝒂𝒗𝒆 𝒃𝒆𝒆𝒏 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒕𝒉𝒆 𝑮𝒐𝒂𝒕-𝑩𝒐𝒕 𝒑𝒓𝒐𝒋𝒆𝒄𝒕 𝒐𝒏 %1 𝒇𝒐𝒓 𝒕𝒉𝒆 𝒓𝒆𝒂𝒔𝒐𝒏: %2\n» 𝑻𝒊𝒎𝒆: %3\n» 𝑻𝒐 𝒅𝒂𝒕𝒆: %4
+login.gbanAdminMessage=𝑼𝒔𝒆𝒓 %1 𝒉𝒂𝒔 𝒃𝒆𝒆𝒏 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒕𝒉𝒆 𝑮𝒐𝒂𝒕-𝑩𝒐𝒕 𝒑𝒓𝒐𝒋𝒆𝒄𝒕 𝒐𝒏 %2 𝒇𝒐𝒓 𝒕𝒉𝒆 𝒓𝒆𝒂𝒔𝒐𝒏: %3
+login.openServerUptimeSuccess=🚀 𝑶𝒑𝒆𝒏𝒆𝒅 𝒖𝒑𝒕𝒊𝒎𝒆 𝒔𝒆𝒓𝒗𝒆𝒓: %1
+login.openServerUptimeError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒉𝒂𝒔 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅, 𝒄𝒂𝒏𝒏𝒐𝒕 𝒐𝒑𝒆𝒏 𝒔𝒆𝒓𝒗𝒆𝒓 𝒖𝒑𝒕𝒊𝒎𝒆
+login.restartListenMessage=𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒆𝒏𝒂𝒃𝒍𝒆𝒅 𝒆𝒗𝒆𝒓𝒚 %1
+login.stopRestartListenMessage=𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒅𝒊𝒔𝒂𝒃𝒍𝒆𝒅
+login.restartListenMessageError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒓𝒆𝒔𝒕𝒂𝒓𝒕𝒊𝒏𝒈 𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻
+login.restartListenMessage2=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒓𝒆𝒔𝒕𝒂𝒓𝒕𝒆𝒅 𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻
+login.refreshCookieAfter=𝑹𝒆𝒇𝒓𝒆𝒔𝒉𝒊𝒏𝒈 𝒄𝒐𝒐𝒌𝒊𝒆 𝒂𝒇𝒕𝒆𝒓 %1
+login.listenMqttClose=𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻 𝒄𝒍𝒐𝒔𝒆𝒅
+login.listenMqttCloseByUser=𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻 𝒄𝒍𝒐𝒔𝒆𝒅 𝒃𝒚 𝒖𝒔𝒆𝒓
+login.retryCheckLiveCookie=𝑹𝒆𝒕𝒓𝒚𝒊𝒏𝒈 𝒕𝒐 𝒄𝒉𝒆𝒄𝒌 𝒄𝒐𝒐𝒌𝒊𝒆... %1
+login.startBotSuccess=𝑩𝒐𝒕 𝒉𝒂𝒔 𝒃𝒆𝒆𝒏 𝒔𝒕𝒂𝒓𝒕𝒆𝒅 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚, 𝒔𝒕𝒂𝒓𝒕 𝒓𝒆𝒄𝒆𝒊𝒗𝒊𝒏𝒈 𝒎𝒆𝒔𝒔𝒂𝒈𝒆𝒔 𝒇𝒓𝒐𝒎 𝒖𝒔𝒆𝒓𝒔
 
-version.tooOldVersion=You are using a too old version of Goat-Bot, please update to the latest version by typing the command: %1 into the cmd/console/terminal/shell
+version.tooOldVersion=𝒀𝒐𝒖 𝒂𝒓𝒆 𝒖𝒔𝒊𝒏𝒈 𝒂 𝒕𝒐𝒐 𝒐𝒍𝒅 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 𝒐𝒇 𝑮𝒐𝒂𝒕-𝑩𝒐𝒕, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒖𝒑𝒅𝒂𝒕𝒆 𝒕𝒐 𝒕𝒉𝒆 𝒍𝒂𝒕𝒆𝒔𝒕 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 𝒃𝒚 𝒕𝒚𝒑𝒊𝒏𝒈 𝒕𝒉𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅: %1 𝒊𝒏𝒕𝒐 𝒕𝒉𝒆 𝒄𝒎𝒅/𝒄𝒐𝒏𝒔𝒐𝒍𝒆/𝒕𝒆𝒓𝒎𝒊𝒏𝒂𝒍/𝒔𝒉𝒆𝒍𝒍
 
 # bot/custom.js
-custom.refreshedFb_dtsg=Refreshed fb_dtsg and jazoest successfully
-custom.refreshedFb_dtsgError=An error occurred when refreshing fb_dtsg and jazoest
+custom.refreshedFb_dtsg=𝑹𝒆𝒇𝒓𝒆𝒔𝒉𝒆𝒅 𝒇𝒃_𝒅𝒕𝒔𝒈 𝒂𝒏𝒅 𝒋𝒂𝒛𝒐𝒆𝒔𝒕 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚
+custom.refreshedFb_dtsgError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒓𝒆𝒇𝒓𝒆𝒔𝒉𝒊𝒏𝒈 𝒇𝒃_𝒅𝒕𝒔𝒈 𝒂𝒏𝒅 𝒋𝒂𝒛𝒐𝒆𝒔𝒕
 
 # bot/login/loadData.js
-loadData.loadThreadDataSuccess=Loaded %1 group's data successfully!
-loadData.loadUserDataSuccess=Loaded %1 user's data successfully!
-loadData.refreshingThreadData=Updating the information of the groups...
-loadData.refreshThreadDataSuccess=Updated information of %1 group!
-loadData.refreshThreadDataError=Something went wrong when updating the groups information!
+loadData.loadThreadDataSuccess=𝑳𝒐𝒂𝒅𝒆𝒅 %1 𝒈𝒓𝒐𝒖𝒑'𝒔 𝒅𝒂𝒕𝒂 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚!
+loadData.loadUserDataSuccess=𝑳𝒐𝒂𝒅𝒆𝒅 %1 𝒖𝒔𝒆𝒓'𝒔 𝒅𝒂𝒕𝒂 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚!
+loadData.refreshingThreadData=𝑼𝒑𝒅𝒂𝒕𝒊𝒏𝒈 𝒕𝒉𝒆 𝒊𝒏𝒇𝒐𝒓𝒎𝒂𝒕𝒊𝒐𝒏 𝒐𝒇 𝒕𝒉𝒆 𝒈𝒓𝒐𝒖𝒑𝒔...
+loadData.refreshThreadDataSuccess=𝑼𝒑𝒅𝒂𝒕𝒆𝒅 𝒊𝒏𝒇𝒐𝒓𝒎𝒂𝒕𝒊𝒐𝒏 𝒐𝒇 %1 𝒈𝒓𝒐𝒖𝒑!
+loadData.refreshThreadDataError=𝑺𝒐𝒎𝒆𝒕𝒉𝒊𝒏𝒈 𝒘𝒆𝒏𝒕 𝒘𝒓𝒐𝒏𝒈 𝒘𝒉𝒆𝒏 𝒖𝒑𝒅𝒂𝒕𝒊𝒏𝒈 𝒕𝒉𝒆 𝒈𝒓𝒐𝒖𝒑𝒔 𝒊𝒏𝒇𝒐𝒓𝒎𝒂𝒕𝒊𝒐𝒏!
 
 # bot/login/loadScripts.js
-loadScripts.loadScriptsError=The %1 files have an error during loading:
-loadScripts.loadScriptsNotMatchOrigin=The %1 files do not match the original files on the github project, make sure that these command files are reliable:
-loadScripts.NOT_FOUND=NOT FOUND IN THE ORIGINAL SOURCE CODE:
-loadScripts.NOT_MATCH=DOES NOT MATCH THE ORIGINAL SOURCE CODE:
+loadScripts.loadScriptsError=𝑻𝒉𝒆 %1 𝒇𝒊𝒍𝒆𝒔 𝒉𝒂𝒗𝒆 𝒂𝒏 𝒆𝒓𝒓𝒐𝒓 𝒅𝒖𝒓𝒊𝒏𝒈 𝒍𝒐𝒂𝒅𝒊𝒏𝒈:
+loadScripts.loadScriptsNotMatchOrigin=𝑻𝒉𝒆 %1 𝒇𝒊𝒍𝒆𝒔 𝒅𝒐 𝒏𝒐𝒕 𝒎𝒂𝒕𝒄𝒉 𝒕𝒉𝒆 𝒐𝒓𝒊𝒈𝒊𝒏𝒂𝒍 𝒇𝒊𝒍𝒆𝒔 𝒐𝒏 𝒕𝒉𝒆 𝒈𝒊𝒕𝒉𝒖𝒃 𝒑𝒓𝒐𝒋𝒆𝒄𝒕, 𝒎𝒂𝒌𝒆 𝒔𝒖𝒓𝒆 𝒕𝒉𝒂𝒕 𝒕𝒉𝒆𝒔𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 𝒇𝒊𝒍𝒆𝒔 𝒂𝒓𝒆 𝒓𝒆𝒍𝒊𝒂𝒃𝒍𝒆:
+loadScripts.NOT_FOUND=𝑵𝑶𝑻 𝑭𝑶𝑼𝑵𝑫 𝑰𝑵 𝑻𝑯𝑬 𝑶𝑹𝑰𝑮𝑰𝑵𝑨𝑳 𝑺𝑶𝑼𝑹𝑪𝑬 𝑪𝑶𝑫𝑬:
+loadScripts.NOT_MATCH=𝑫𝑶𝑬𝑺 𝑵𝑶𝑻 𝑴𝑨𝑻𝑪𝑯 𝑻𝑯𝑬 𝑶𝑹𝑰𝑮𝑰𝑵𝑨𝑳 𝑺𝑶𝑼𝑹𝑪𝑬 𝑪𝑶𝑫𝑬:
 
 # bot/login/socketIO.js
-socketIO.connected=Connected to socket.io server
-socketIO.error=An error occurred when connecting to the socket.io server
+socketIO.connected=𝑪𝒐𝒏𝒏𝒆𝒄𝒕𝒆𝒅 𝒕𝒐 𝒔𝒐𝒄𝒌𝒆𝒕.𝒊𝒐 𝒔𝒆𝒓𝒗𝒆𝒓
+socketIO.error=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒄𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒏𝒈 𝒕𝒐 𝒕𝒉𝒆 𝒔𝒐𝒄𝒌𝒆𝒕.𝒊𝒐 𝒔𝒆𝒓𝒗𝒆𝒓
 
 # bot/handler/handlerCheckData.js
-handlerCheckData.cantCreateThread=Groups with id '%1' cannot be written to the database!
-handlerCheckData.cantCreateUser=Users with id '%1' cannot be written to the database!
+handlerCheckData.cantCreateThread=𝑮𝒓𝒐𝒖𝒑𝒔 𝒘𝒊𝒕𝒉 𝒊𝒅 '%1' 𝒄𝒂𝒏𝒏𝒐𝒕 𝒃𝒆 𝒘𝒓𝒊𝒕𝒕𝒆𝒏 𝒕𝒐 𝒕𝒉𝒆 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆!
+handlerCheckData.cantCreateUser=𝑼𝒔𝒆𝒓𝒔 𝒘𝒊𝒕𝒉 𝒊𝒅 '%1' 𝒄𝒂𝒏𝒏𝒐𝒕 𝒃𝒆 𝒘𝒓𝒊𝒕𝒕𝒆𝒏 𝒕𝒐 𝒕𝒉𝒆 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆!
 
 # bot/handler/handlerEvents.js
-handlerEvents.userBanned=You are banned from using the bot.\nReason: %1\nTime: %2\nUser ID: %3
-handlerEvents.threadBanned=This group is banned from using the bot.\nReason: %1\nTime: %2\nThread ID: %3
-handlerEvents.onlyAdminBox=Only group admins can use the bot here.
-handlerEvents.onlyAdminBot=Only bot admins can use the bot.
-handlerEvents.commandNotFound=Unknown command "%1". Type %2help to see commands.
-handlerEvents.commandNotFound2=This command doesn't exist. Type %1help to see commands.
-handlerEvents.commandSyntaxError=Wrong syntax. Type %1help %2 for usage.
-handlerEvents.onlyAdmin=Only group admins can use "%1".
-handlerEvents.onlyAdminToUseOnReply=Only group admins can use reply for "%1".
-handlerEvents.onlyAdminToUseOnReaction=Only group admins can use reactions for "%1".
-handlerEvents.onlyAdminBot2=Only bot admins can use "%1".
-handlerEvents.onlyAdminBot2ToUseOnReply=Only bot admins can use reply for "%1".
-handlerEvents.onlyAdminBot2ToUseOnReaction=Only bot admins can use reactions for "%1".
-handlerEvents.waitingForCommand=Please wait %1s before using this command again.
-handlerEvents.errorOccurred=Error in "%2".\n\n%3
-handlerEvents.errorOccurred2=Error in onChat for "%2".\n\n%3
-handlerEvents.errorOccurred3=Error in onReply for "%2".\n\n%3
-handlerEvents.errorOccurred4=Error in onReaction for "%2".\n\n%3
-handlerEvents.errorOccurred5=Error in event "%2".\n\n%3
-handlerEvents.errorOccurred6=Error in onEvent for "%2".\n\n%3
-handlerEvents.errorOccurred7=Error in onAnyEvent for "%2".\n\n%3
-handlerEvents.cannotFindCommandName=Can't find the command for this reply!
-handlerEvents.cannotFindCommand=Can't find command "%1" for this reply!
+handlerEvents.userBanned=𝒀𝒐𝒖 𝒂𝒓𝒆 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒖𝒔𝒊𝒏𝒈 𝒕𝒉𝒆 𝒃𝒐𝒕.\n𝑹𝒆𝒂𝒔𝒐𝒏: %1\n𝑻𝒊𝒎𝒆: %2\n𝑼𝒔𝒆𝒓 𝑰𝑫: %3
+handlerEvents.threadBanned=𝑻𝒉𝒊𝒔 𝒈𝒓𝒐𝒖𝒑 𝒊𝒔 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒖𝒔𝒊𝒏𝒈 𝒕𝒉𝒆 𝒃𝒐𝒕.\n𝑹𝒆𝒂𝒔𝒐𝒏: %1\n𝑻𝒊𝒎𝒆: %2\n𝑻𝒉𝒓𝒆𝒂𝒅 𝑰𝑫: %3
+handlerEvents.onlyAdminBox=𝑶𝒏𝒍𝒚 𝒈𝒓𝒐𝒖𝒑 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒉𝒆𝒓𝒆.
+handlerEvents.onlyAdminBot=𝑶𝒏𝒍𝒚 𝒃𝒐𝒕 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒕𝒉𝒆 𝒃𝒐𝒕.
+handlerEvents.commandNotFound=𝑼𝒏𝒌𝒏𝒐𝒘𝒏 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 "%1". 𝑻𝒚𝒑𝒆 %2𝒉𝒆𝒍𝒑 𝒕𝒐 𝒔𝒆𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅𝒔.
+handlerEvents.commandNotFound2=𝑻𝒉𝒊𝒔 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 𝒅𝒐𝒆𝒔𝒏'𝒕 𝒆𝒙𝒊𝒔𝒕. 𝑻𝒚𝒑𝒆 %1𝒉𝒆𝒍𝒑 𝒕𝒐 𝒔𝒆𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅𝒔.
+handlerEvents.commandSyntaxError=𝑾𝒓𝒐𝒏𝒈 𝒔𝒚𝒏𝒕𝒂𝒙. 𝑻𝒚𝒑𝒆 %1𝒉𝒆𝒍𝒑 %2 𝒇𝒐𝒓 𝒖𝒔𝒂𝒈𝒆.
+handlerEvents.onlyAdmin=𝑶𝒏𝒍𝒚 𝒈𝒓𝒐𝒖𝒑 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 "%1".
+handlerEvents.onlyAdminToUseOnReply=𝑶𝒏𝒍𝒚 𝒈𝒓𝒐𝒖𝒑 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒓𝒆𝒑𝒍𝒚 𝒇𝒐𝒓 "%1".
+handlerEvents.onlyAdminToUseOnReaction=𝑶𝒏𝒍𝒚 𝒈𝒓𝒐𝒖𝒑 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒓𝒆𝒂𝒄𝒕𝒊𝒐𝒏𝒔 𝒇𝒐𝒓 "%1".
+handlerEvents.onlyAdminBot2=𝑶𝒏𝒍𝒚 𝒃𝒐𝒕 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 "%1".
+handlerEvents.onlyAdminBot2ToUseOnReply=𝑶𝒏𝒍𝒚 𝒃𝒐𝒕 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒓𝒆𝒑𝒍𝒚 𝒇𝒐𝒓 "%1".
+handlerEvents.onlyAdminBot2ToUseOnReaction=𝑶𝒏𝒍𝒚 𝒃𝒐𝒕 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒓𝒆𝒂𝒄𝒕𝒊𝒐𝒏𝒔 𝒇𝒐𝒓 "%1".
+handlerEvents.waitingForCommand=𝑷𝒍𝒆𝒂𝒔𝒆 𝒘𝒂𝒊𝒕 %1𝒔 𝒃𝒆𝒇𝒐𝒓𝒆 𝒖𝒔𝒊𝒏𝒈 𝒕𝒉𝒊𝒔 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 𝒂𝒈𝒂𝒊𝒏.
+handlerEvents.errorOccurred=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 "%2".\n\n%3
+handlerEvents.errorOccurred2=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒐𝒏𝑪𝒉𝒂𝒕 𝒇𝒐𝒓 "%2".\n\n%3
+handlerEvents.errorOccurred3=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒐𝒏𝑹𝒆𝒑𝒍𝒚 𝒇𝒐𝒓 "%2".\n\n%3
+handlerEvents.errorOccurred4=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒐𝒏𝑹𝒆𝒂𝒄𝒕𝒊𝒐𝒏 𝒇𝒐𝒓 "%2".\n\n%3
+handlerEvents.errorOccurred5=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒆𝒗𝒆𝒏𝒕 "%2".\n\n%3
+handlerEvents.errorOccurred6=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒐𝒏𝑬𝒗𝒆𝒏𝒕 𝒇𝒐𝒓 "%2".\n\n%3
+handlerEvents.errorOccurred7=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒐𝒏𝑨𝒏𝒚𝑬𝒗𝒆𝒏𝒕 𝒇𝒐𝒓 "%2".\n\n%3
+handlerEvents.cannotFindCommandName=𝑪𝒂𝒏'𝒕 𝒇𝒊𝒏𝒅 𝒕𝒉𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 𝒇𝒐𝒓 𝒕𝒉𝒊𝒔 𝒓𝒆𝒑𝒍𝒚!
+handlerEvents.cannotFindCommand=𝑪𝒂𝒏'𝒕 𝒇𝒊𝒏𝒅 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 "%1" 𝒇𝒐𝒓 𝒕𝒉𝒊𝒔 𝒓𝒆𝒑𝒍𝒚!
 
 # bot/autoUptime.js
-autoUptime.autoUptimeTurnedOn=AutoUptime mode turned on
+autoUptime.autoUptimeTurnedOn=𝑨𝒖𝒕𝒐𝑼𝒑𝒕𝒊𝒎𝒆 𝒎𝒐𝒅𝒆 𝒕𝒖𝒓𝒏𝒆𝒅 𝒐𝒏
 
 # database/controller/index.js
-indexController.connectingMongoDB=Connecting a MONGODB database
-indexController.connectMongoDBSuccess=Successfully connected mongodb database!
-indexController.connectMongoDBError=An error occurred when connecting the Mongodb database:
-indexController.connectingMySQL=Connecting a SQLITE database
-indexController.connectMySQLSuccess=Successfully connected SQLITE database!
-indexController.connectMySQLError=An error occurred while connecting to a SQLITE database:
+indexController.connectingMongoDB=𝑪𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒏𝒈 𝒂 𝑴𝑶𝑵𝑮𝑶𝑫𝑩 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆
+indexController.connectMongoDBSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒄𝒐𝒏𝒏𝒆𝒄𝒕𝒆𝒅 𝒎𝒐𝒏𝒈𝒐𝒅𝒃 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆!
+indexController.connectMongoDBError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒄𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒏𝒈 𝒕𝒉𝒆 𝑴𝒐𝒏𝒈𝒐𝒅𝒃 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆:
+indexController.connectingMySQL=𝑪𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒏𝒈 𝒂 𝑺𝑸𝑳𝑰𝑻𝑬 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆
+indexController.connectMySQLSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒄𝒐𝒏𝒏𝒆𝒄𝒕𝒆𝒅 𝑺𝑸𝑳𝑰𝑻𝑬 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆!
+indexController.connectMySQLError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒊𝒍𝒆 𝒄𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒏𝒈 𝒕𝒐 𝒂 𝑺𝑸𝑳𝑰𝑻𝑬 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆:
 
 # updater.js
-updater.updateTooFast=Please wait at least 5 minutes after the latest commit to update without error, %1 minutes %2 seconds left
-updater.latestVersion=You are using the latest version
-updater.cantFindVersion=You are using an undefined version (%1), please check your package.json file again
-updater.newVersions=There are %1 new versions to update, starting to update...
-updater.updateSuccess=Update successfully%1
-updater.configChanged=The %1 has been changed, please check your config.json file again
-updater.installingPackages=Installing dependencies for bot...
-updater.installSuccess=Installed dependencies successfully, restart the bot to use the new version
-updater.backupSuccess=Successfully backed up changed files, see in the %1 folder
-updater.restartToApply=. Restart the bot to apply the new version
-updater.skipFile=There is a new version of the %1 file, but you have skipped this file during the update process with the comment %2 in this file
+updater.updateTooFast=𝑷𝒍𝒆𝒂𝒔𝒆 𝒘𝒂𝒊𝒕 𝒂𝒕 𝒍𝒆𝒂𝒔𝒕 5 𝒎𝒊𝒏𝒖𝒕𝒆𝒔 𝒂𝒇𝒕𝒆𝒓 𝒕𝒉𝒆 𝒍𝒂𝒕𝒆𝒔𝒕 𝒄𝒐𝒎𝒎𝒊𝒕 𝒕𝒐 𝒖𝒑𝒅𝒂𝒕𝒆 𝒘𝒊𝒕𝒉𝒐𝒖𝒕 𝒆𝒓𝒓𝒐𝒓, %1 𝒎𝒊𝒏𝒖𝒕𝒆𝒔 %2 𝒔𝒆𝒄𝒐𝒏𝒅𝒔 𝒍𝒆𝒇𝒕
+updater.latestVersion=𝒀𝒐𝒖 𝒂𝒓𝒆 𝒖𝒔𝒊𝒏𝒈 𝒕𝒉𝒆 𝒍𝒂𝒕𝒆𝒔𝒕 𝒗𝒆𝒓𝒔𝒊𝒐𝒏
+updater.cantFindVersion=𝒀𝒐𝒖 𝒂𝒓𝒆 𝒖𝒔𝒊𝒏𝒈 𝒂𝒏 𝒖𝒏𝒅𝒆𝒇𝒊𝒏𝒆𝒅 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 (%1), 𝒑𝒍𝒆𝒂𝒔𝒆 𝒄𝒉𝒆𝒄𝒌 𝒚𝒐𝒖𝒓 package.json 𝒇𝒊𝒍𝒆 𝒂𝒈𝒂𝒊𝒏
+updater.newVersions=𝑻𝒉𝒆𝒓𝒆 𝒂𝒓𝒆 %1 𝒏𝒆𝒘 𝒗𝒆𝒓𝒔𝒊𝒐𝒏𝒔 𝒕𝒐 𝒖𝒑𝒅𝒂𝒕𝒆, 𝒔𝒕𝒂𝒓𝒕𝒊𝒏𝒈 𝒕𝒐 𝒖𝒑𝒅𝒂𝒕𝒆...
+updater.updateSuccess=𝑼𝒑𝒅𝒂𝒕𝒆 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚%1
+updater.configChanged=𝑻𝒉𝒆 %1 𝒉𝒂𝒔 𝒃𝒆𝒆𝒏 𝒄𝒉𝒂𝒏𝒈𝒆𝒅, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒄𝒉𝒆𝒄𝒌 𝒚𝒐𝒖𝒓 config.json 𝒇𝒊𝒍𝒆 𝒂𝒈𝒂𝒊𝒏
+updater.installingPackages=𝑰𝒏𝒔𝒕𝒂𝒍𝒍𝒊𝒏𝒈 𝒅𝒆𝒑𝒆𝒏𝒅𝒆𝒏𝒄𝒊𝒆𝒔 𝒇𝒐𝒓 𝒃𝒐𝒕...
+updater.installSuccess=𝑰𝒏𝒔𝒕𝒂𝒍𝒍𝒆𝒅 𝒅𝒆𝒑𝒆𝒏𝒅𝒆𝒏𝒄𝒊𝒆𝒔 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚, 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒕𝒐 𝒖𝒔𝒆 𝒕𝒉𝒆 𝒏𝒆𝒘 𝒗𝒆𝒓𝒔𝒊𝒐𝒏
+updater.backupSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒃𝒂𝒄𝒌𝒆𝒅 𝒖𝒑 𝒄𝒉𝒂𝒏𝒈𝒆𝒅 𝒇𝒊𝒍𝒆𝒔, 𝒔𝒆𝒆 𝒊𝒏 𝒕𝒉𝒆 %1 𝒇𝒐𝒍𝒅𝒆𝒓
+updater.restartToApply=. 𝑹𝒆𝒔𝒕𝒂𝒓𝒕 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒕𝒐 𝒂𝒑𝒑𝒍𝒚 𝒕𝒉𝒆 𝒏𝒆𝒘 𝒗𝒆𝒓𝒔𝒊𝒐𝒏
+updater.skipFile=𝑻𝒉𝒆𝒓𝒆 𝒊𝒔 𝒂 𝒏𝒆𝒘 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 𝒐𝒇 𝒕𝒉𝒆 %1 𝒇𝒊𝒍𝒆, 𝒃𝒖𝒕 𝒚𝒐𝒖 𝒉𝒂𝒗𝒆 𝒔𝒌𝒊𝒑𝒑𝒆𝒅 𝒕𝒉𝒊𝒔 𝒇𝒊𝒍𝒆 𝒅𝒖𝒓𝒊𝒏𝒈 𝒕𝒉𝒆 𝒖𝒑𝒅𝒂𝒕𝒆 𝒑𝒓𝒐𝒄𝒆𝒔𝒔 𝒘𝒊𝒕𝒉 𝒕𝒉𝒆 𝒄𝒐𝒎𝒎𝒆𝒏𝒕 %2 𝒊𝒏 𝒕𝒉𝒊𝒔 𝒇𝒊𝒍𝒆
 
 # dashboard/routes/verifyfbid.js
-verifyfbid.sendCode=Your verification code is:\n%1\nThe verification code is valid for %2 minutes
+verifyfbid.sendCode=𝒀𝒐𝒖𝒓 𝒗𝒆𝒓𝒊𝒇𝒊𝒄𝒂𝒕𝒊𝒐𝒏 𝒄𝒐𝒅𝒆 𝒊𝒔:\n%1\n𝑻𝒉𝒆 𝒗𝒆𝒓𝒊𝒇𝒊𝒄𝒂𝒕𝒊𝒐𝒏 𝒄𝒐𝒅𝒆 𝒊𝒔 𝒗𝒂𝒍𝒊𝒅 𝒇𝒐𝒓 %2 𝒎𝒊𝒏𝒖𝒕𝒆𝒔
 
 # utils.js
-utils.errorOccurred=❌ An error occurred:\n\n%1
+utils.errorOccurred=❌ 𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅:\n\n%1
 
 # for command
-command.restartedBot=Bot has been restarted
+command.restartedBot=𝑩𝒐𝒕 𝒉𝒂𝒔 𝒃𝒆𝒆𝒏 𝒓𝒆𝒔𝒕𝒂𝒓𝒕𝒆𝒅
 
 # dashboard/app.js
-app.googleApiRefreshTokenExpired=Google API refresh token has expired or been revoked, please get a new token at https://developers.google.com/oauthplayground/
-app.tooManyRequests=Too many requests in the last minute. Please try again later.
-app.notPermissionChangeFbstate=You do not have permission to change fbstate!
-app.notFoundFbstate=Please enter fbstate!
-app.changedFbstateSuccess=Successfully changed fbstate!
-app.serverError=Server an error, please try again later!
+app.googleApiRefreshTokenExpired=𝑮𝒐𝒐𝒈𝒍𝒆 𝑨𝑷𝑰 𝒓𝒆𝒇𝒓𝒆𝒔𝒉 𝒕𝒐𝒌𝒆𝒏 𝒉𝒂𝒔 𝒆𝒙𝒑𝒊𝒓𝒆𝒅 𝒐𝒓 𝒃𝒆𝒆𝒏 𝒓𝒆𝒗𝒐𝒌𝒆𝒅, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒈𝒆𝒕 𝒂 𝒏𝒆𝒘 𝒕𝒐𝒌𝒆𝒏 𝒂𝒕 https://developers.google.com/oauthplayground/
+app.tooManyRequests=𝑻𝒐𝒐 𝒎𝒂𝒏𝒚 𝒓𝒆𝒒𝒖𝒆𝒔𝒕𝒔 𝒊𝒏 𝒕𝒉𝒆 𝒍𝒂𝒔𝒕 𝒎𝒊𝒏𝒖𝒕𝒆. 𝑷𝒍𝒆𝒂𝒔𝒆 𝒕𝒓𝒚 𝒂𝒈𝒂𝒊𝒏 𝒍𝒂𝒕𝒆𝒓.
+app.notPermissionChangeFbstate=𝒀𝒐𝒖 𝒅𝒐 𝒏𝒐𝒕 𝒉𝒂𝒗𝒆 𝒑𝒆𝒓𝒎𝒊𝒔𝒔𝒊𝒐𝒏 𝒕𝒐 𝒄𝒉𝒂𝒏𝒈𝒆 𝒇𝒃𝒔𝒕𝒂𝒕𝒆!
+app.notFoundFbstate=𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒇𝒃𝒔𝒕𝒂𝒕𝒆!
+app.changedFbstateSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒄𝒉𝒂𝒏𝒈𝒆𝒅 𝒇𝒃𝒔𝒕𝒂𝒕𝒆!
+app.serverError=𝑺𝒆𝒓𝒗𝒆𝒓 𝒂𝒏 𝒆𝒓𝒓𝒐𝒓, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒕𝒓𝒚 𝒂𝒈𝒂𝒊𝒏 𝒍𝒂𝒕𝒆𝒓!
