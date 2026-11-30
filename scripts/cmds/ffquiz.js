@@ -4,7 +4,7 @@ module.exports = {
   config: {
     name: "ffquiz",
     aliases: ["ffqz"],
-    version: "0.0.7",
+    version: "1.0.7",
     author: "Azadx69x",
     role: 0,
     category: "GAMES",

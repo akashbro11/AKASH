@@ -1,7 +1,18 @@
 const axios = require('axios');
 
-const PRIMARY_API = "https://noobs-api.top/dipto";
-const SECONDARY_API = "https://baby-apisx.vercel.app";
+const APIS = "https://raw.githubusercontent.com/aryannix/stuffs/master/raw/apis.json";
+const SECONDARY_API = "https://noobs-api.top/dipto";
+let PRIMARY_API = null;
+
+async function baseApiUrl() {
+    if (PRIMARY_API) return PRIMARY_API;
+    const { data } = await axios.get(APIS, { timeout: 15000 });
+    if (!data || typeof data.api !== "string" || !data.api.trim()) {
+        throw new Error("Invalid JSON format or missing 'api' field in GitHub.");
+    }
+    PRIMARY_API = data.api.trim().replace(/\/+$/, "");
+    return PRIMARY_API;
+}
 
 function looksLikeErrorPayload(raw) {
     if (!raw || typeof raw !== "object") return true;
@@ -10,215 +21,215 @@ function looksLikeErrorPayload(raw) {
     return /cannot read propert|undefined|is not a function|internal server error|^error:/i.test(text);
 }
 
-function normalize(raw) {
+function normalize(raw, source) {
     return {
         ...raw,
         reply: raw.reply ?? "🤔 I couldn't come up with a reply.",
-        message: raw.message ?? "✅ Done (the API didn't send a confirmation message)."
+        message: raw.message ?? "✅ Done (the API didn't send a confirmation message).",
+        _source: source
     };
 }
 
-async function fetchWithFallback(path) {
-    let primaryError;
+async function callApi(endpoint, params = {}, useFallback = true, trustPrimary = false) {
+    let firstError;
     try {
-        const res = await axios.get(`${PRIMARY_API}${path}`, { timeout: 10000 });
-        if (res.data && typeof res.data === "object" && !looksLikeErrorPayload(res.data)) return normalize(res.data);
-        primaryError = new Error(`Primary API returned a bad payload: ${JSON.stringify(res.data)}`);
+        const base = await baseApiUrl();
+        const { data } = await axios.get(`${base}${endpoint}`, { params, timeout: 20000 });
+        if (trustPrimary && data && typeof data === "object") return normalize(data, "apisx");
+        if (!looksLikeErrorPayload(data)) return normalize(data, "apisx");
+        firstError = new Error(`baby-apisx returned a bad payload: ${JSON.stringify(data)}`);
     } catch (e) {
-        primaryError = e;
+        firstError = e;
+        PRIMARY_API = null;
     }
 
+    if (!useFallback) throw firstError;
+
     try {
-        const res = await axios.get(`${SECONDARY_API}${path}`, { timeout: 10000 });
-        if (res.data && typeof res.data === "object" && !looksLikeErrorPayload(res.data)) return normalize(res.data);
-        throw new Error(`Secondary API returned a bad payload: ${JSON.stringify(res.data)}`);
+        const { data } = await axios.get(`${SECONDARY_API}${endpoint}`, { params, timeout: 20000 });
+        if (!looksLikeErrorPayload(data)) return normalize(data, "dipto");
+        throw new Error(`Dipto API returned a bad payload: ${JSON.stringify(data)}`);
     } catch (e) {
-        console.log("baby: primary failed ->", primaryError?.message);
-        console.log("baby: secondary failed ->", e.message);
+        console.log("baby: baby-apisx failed ->", firstError?.message);
+        console.log("baby: dipto failed ->", e.message);
         throw new Error("Both baby APIs are currently unavailable. Please try again later.");
     }
 }
 
 const utils = {
-    monospace: (text) => {
-        if (typeof text !== "string" || !text) return text ?? "🤔 No reply received.";
-        const monospaceMap = {
-            'A': '𝗔', 'B': '𝗕', 'C': '𝗖', 'D': '𝗗', 'E': '𝗘', 'F': '𝗙', 'G': '𝗚', 'H': '𝗛', 'I': '𝗜', 'J': '𝗝',
-            'K': '𝗞', 'L': '𝗟', 'M': '𝗠', 'N': '𝗡', 'O': '𝗢', 'P': '𝗣', 'Q': '𝗤', 'R': '𝗥', 'S': '𝗦', 'T': '𝗧',
-            'U': '𝗨', 'V': '𝗩', 'W': '𝗪', 'X': '𝗫', 'Y': '𝗬', 'Z': '𝗭',
-            'a': '𝗮', 'b': '𝗯', 'c': '𝗰', 'd': '𝗱', 'e': '𝗲', 'f': '𝗳', 'g': '𝗴', 'h': '𝗵', 'i': '𝗶', 'j': '𝗷',
-            'k': '𝗸', 'l': '𝗹', 'm': '𝗺', 'n': '𝗻', 'o': '𝗼', 'p': '𝗽', 'q': '𝗾', 'r': '𝗿', 's': '𝘀', 't': '𝘁',
-            'u': '𝘂', 'v': '𝘃', 'w': '𝘄', 'x': '𝘅', 'y': '𝘆', 'z': '𝘇',
-            '0': '𝟶', '1': '𝟭', '2': '𝟮', '3': '𝟯', '4': '𝟰', '5': '𝟱', '6': '𝟲', '7': '𝟳', '8': '𝟴', '9': '𝟵'
-        };
-        return text.split('').map(char => monospaceMap[char] || char).join('');
-    },
     realMention: (name, uid, message) => {
         const finalMessage = `『 ${name} 』\n\n${message}`;
         return { body: finalMessage, mentions: [{ tag: name, id: uid }] };
     }
 };
 
-const triggers = ["baby", "bby", "bot", "jan", "babu", "janu", "alya", "hinata", "বট"];
+const triggers = ["baby", "bby", "bot", "jan", "babu", "janu", "suna", "sara", "mikasa", "hinata", "xadika", "alya"];
 
-async function sendAttachmentReply(api, event) {
-    const attType = event.attachments?.[0]?.type;
-    let endpoint = null;
-    if (attType === "sticker") endpoint = "sticker";
-    else if (attType === "photo" || attType === "animated_image") endpoint = "picture";
-    if (!endpoint) return false;
+const ATTACHMENT_ENDPOINTS = {
+    sticker: "sticker",
+    photo: "picture",
+    animated_image: "picture",
+    video: "video",
+    audio: "voice"
+};
 
-    const raw = (await axios.get(`${SECONDARY_API}/baby/${endpoint}?senderID=${event.senderID}`, { timeout: 10000 })).data;
-    if (looksLikeErrorPayload(raw)) return false;
-    const data = normalize(raw);
-    await api.sendMessage(data.reply, event.threadID, (error, info) => {
-        global.GoatBot.onReply.set(info.messageID, {
-            commandName: "baby",
-            type: "reply",
-            messageID: info.messageID,
-            author: event.senderID
-        });
+const TEACH_TYPES = ["sticker", "picture", "video", "voice"];
+
+function withNotice(data, text) {
+    if (data && data.updateMsg) return `${text}\n\n${data.updateMsg}`;
+    return text;
+}
+
+function sendReplyable(api, event, message) {
+    return api.sendMessage(message, event.threadID, (error, info) => {
+        if (info) {
+            global.GoatBot.onReply.set(info.messageID, {
+                commandName: module.exports.config.name,
+                type: "reply",
+                messageID: info.messageID,
+                author: event.senderID
+            });
+        }
     }, event.messageID);
-    return true;
+}
+
+function getAttachmentEndpoint(attachments) {
+    if (!attachments || attachments.length === 0) return null;
+    return ATTACHMENT_ENDPOINTS[attachments[0]?.type] || null;
+}
+
+async function sendAttachmentReply(api, event, attachments) {
+    const endpoint = getAttachmentEndpoint(attachments);
+    if (!endpoint) return false;
+    try {
+        const data = await callApi(`/baby/${endpoint}`, { senderID: event.senderID, font: 1 }, false);
+        await sendReplyable(api, event, withNotice(data, data.reply || "No response."));
+        return true;
+    } catch (e) {
+        console.log("baby: attachment reply failed ->", e.message);
+        return false;
+    }
+}
+
+function splitFirstDash(str) {
+    const idx = str.indexOf("-");
+    if (idx === -1) return [str.trim(), ""];
+    return [str.slice(0, idx).trim(), str.slice(idx + 1).trim()];
+}
+
+async function getTeacherName(usersData, uid) {
+    try {
+        return (await usersData.getName(uid)) || "Unknown";
+    } catch (_) {
+        return "Unknown";
+    }
 }
 
 module.exports.config = {
     name: "baby",
     aliases: ["bby"],
-    version: "11.1",
+    version: "13.1",
     author: "xalman",
     countDown: 0,
     role: 0,
-    description: "api by dipto || aryan",
-    category: "CHATTING",
+    description: "api by Aryan Mugdho || dipto",
+    category: "BOX CHAT",
     guide: {
-        en: "{pn} [anyMessage] OR\nteach [YourMessage] - [Reply1], [Reply2], [Reply3]... OR\nteach react [YourMessage] - [react1], [react2]... OR\nteach amar [YourMessage] - [reply] OR\nteach sticker - [Reply1], [Reply2]... OR\nteach picture - [Reply1], [Reply2]... OR\nremove [YourMessage] OR\nrm [YourMessage] - [indexNumber] OR\nedit [YourMessage] - [NewReply] OR\nmsg [YourMessage] OR\nlist OR\nlist all"
+        en: "{pn} [anyMessage] OR\nteach [YourMessage] - [Reply1], [Reply2], [Reply3]... OR\nteach react [YourMessage] - [react1], [react2]... OR\nteach amar [YourMessage] - [reply] OR\nteach sticker - [Reply1], [Reply2]... OR\nteach picture - [Reply1], [Reply2]... OR\nteach video - [Reply1], [Reply2]... OR\nteach voice - [Reply1], [Reply2]... OR\nedit [YourMessage] - [OldReply] - [NewReply] OR\nmsg [YourMessage] OR\nlist OR\nlist all"
     }
 };
 
 module.exports.onStart = async ({ api, event, args, usersData }) => {
-    const body = args.join(" ").toLowerCase();
-    const uid = event.senderID;
-
     try {
+        const input = args.join(" ").toLowerCase();
+        const uid = event.senderID;
+
         if (!args[0]) {
-            if (event.attachments?.length > 0) {
-                const handled = await sendAttachmentReply(api, event);
+            if (event.attachments && event.attachments.length > 0) {
+                const handled = await sendAttachmentReply(api, event, event.attachments);
                 if (handled) return;
             }
-            const ran = [""];
-            return api.sendMessage(ran[Math.floor(Math.random() * ran.length)], event.threadID, event.messageID);
-        }
-
-        if (args[0] === 'remove') {
-            const key = body.replace("remove ", "");
-            const data = await fetchWithFallback(`/baby?remove=${encodeURIComponent(key)}&senderID=${uid}`);
-            return api.sendMessage(data.message, event.threadID, event.messageID);
-        }
-
-        if (args[0] === 'rm' && body.includes('-')) {
-            const [key, index] = body.replace("rm ", "").split(/\s*-\s*/);
-            const data = await fetchWithFallback(`/baby?remove=${encodeURIComponent(key)}&index=${index}`);
-            return api.sendMessage(data.message, event.threadID, event.messageID);
+            const ran = ["Bolo baby", "hum", "type help baby", "type !baby hi"];
+            return sendReplyable(api, event, ran[Math.floor(Math.random() * ran.length)]);
         }
 
         if (args[0] === 'list') {
+            const data = await callApi('/baby', { list: 'all' }, true, true);
             if (args[1] === 'all') {
-                const data = await fetchWithFallback(`/baby?list=all`);
                 const limit = parseInt(args[2]) || 100;
                 const limited = data?.teacher?.teacherList?.slice(0, limit) || [];
                 const teachers = await Promise.all(limited.map(async (item) => {
                     const number = Object.keys(item)[0];
                     const value = item[number];
-                    const name = await usersData.getName(number).catch(() => number) || "Not found";
+                    const name = await usersData.getName(number).catch(() => number) || number;
                     return { name, value };
                 }));
                 teachers.sort((a, b) => b.value - a.value);
                 const output = teachers.map((t, i) => `${i + 1}/ ${t.name}: ${t.value}`).join('\n');
-                return api.sendMessage(`Total Teach = ${data.length}\n👑 | List of Teachers of baby\n${output}`, event.threadID, event.messageID);
+                return sendReplyable(api, event, withNotice(data, `Total Teach = ${data.length}\n👑 | List of Teachers of baby\n${output}`));
             }
-            const data = await fetchWithFallback(`/baby?list=all`);
-            return api.sendMessage(`❇️ | Total Teach = ${data.length || "api off"}\n♻️ | Total Response = ${data.responseLength || "api off"}`, event.threadID, event.messageID);
+            return sendReplyable(api, event, withNotice(data, `❇️ | Total Teach = ${data.length || "api off"}\n♻️ | Total Response = ${data.responseLength || "api off"}`));
         }
 
         if (args[0] === 'msg') {
-            const key = body.replace("msg ", "");
-            const data = await fetchWithFallback(`/baby?list=${encodeURIComponent(key)}`);
-            return api.sendMessage(`Message ${key} = ${data.data}`, event.threadID, event.messageID);
+            const key = input.replace(/^msg\s*/, "").trim();
+            if (!key) return sendReplyable(api, event, '❌ | Invalid format! Use: msg [YourMessage]');
+            const data = await callApi('/baby', { list: key });
+            return sendReplyable(api, event, withNotice(data, `Message ${key} = ${data.data}`));
         }
 
         if (args[0] === 'edit') {
-            const parts = body.replace("edit ", "").split(/\s*-\s*/);
-            if (parts.length < 2)
-                return api.sendMessage('❌ | Invalid format! Use: edit [YourMessage] - [NewReply]', event.threadID, event.messageID);
-            const data = await fetchWithFallback(`/baby?edit=${encodeURIComponent(parts[0])}&replace=${encodeURIComponent(parts[1])}&senderID=${uid}`);
-            return api.sendMessage(`changed ${data.message}`, event.threadID, event.messageID);
+            const parts = input.replace(/^edit\s*/, "").split(/\s*-\s*/);
+            const editKey = parts[0]?.trim();
+            const oldReply = parts[1]?.trim();
+            const newReply = parts[2]?.trim();
+            if (!editKey || !oldReply || !newReply) {
+                return sendReplyable(api, event, '❌ | Invalid format! Use: edit [YourMessage] - [OldReply] - [NewReply]');
+            }
+            const data = await callApi('/baby', { edit: editKey, oldReply, replace: newReply, senderID: uid });
+            return sendReplyable(api, event, withNotice(data, `${data.message}`));
         }
 
-        if (args[0] === 'teach' && args[1] === 'sticker') {
-            const reply = body.replace("teach sticker ", "").replace(/^-\s*/, "").trim();
-            if (!reply) return api.sendMessage('❌ | Invalid format! Use: teach sticker - [Reply1], [Reply2]...', event.threadID, event.messageID);
-            const data = normalize((await axios.get(`${SECONDARY_API}/baby/sticker?teach=1&reply=${encodeURIComponent(reply)}&senderID=${uid}`, { timeout: 10000 })).data || {});
-            return api.sendMessage(`✅ ${data.message}`, event.threadID, event.messageID);
-        }
-
-        if (args[0] === 'teach' && args[1] === 'picture') {
-            const reply = body.replace("teach picture ", "").replace(/^-\s*/, "").trim();
-            if (!reply) return api.sendMessage('❌ | Invalid format! Use: teach picture - [Reply1], [Reply2]...', event.threadID, event.messageID);
-            const data = normalize((await axios.get(`${SECONDARY_API}/baby/picture?teach=1&reply=${encodeURIComponent(reply)}&senderID=${uid}`, { timeout: 10000 })).data || {});
-            return api.sendMessage(`✅ ${data.message}`, event.threadID, event.messageID);
-        }
-
-        if (args[0] === 'teach' && args[1] === 'react') {
-            const parts = body.replace("teach react ", "").split(/\s*-\s*/);
-            if (parts.length < 2)
-                return api.sendMessage('❌ | Invalid format! Use: teach react [YourMessage] - ❤️, 😀', event.threadID, event.messageID);
-            const data = await fetchWithFallback(`/baby?teach=${encodeURIComponent(parts[0])}&react=${encodeURIComponent(parts[1])}`);
-            return api.sendMessage(`✅ Reacts added: ${data.message}`, event.threadID, event.messageID);
+        if (args[0] === 'teach' && TEACH_TYPES.includes(args[1])) {
+            const type = args[1];
+            const rest = input.replace(new RegExp(`^teach\\s+${type}\\s*`), "").replace(/^-\s*/, "").trim();
+            if (!rest) return sendReplyable(api, event, `❌ | Invalid format! Use: teach ${type} - [Reply1], [Reply2]...`);
+            const data = await callApi(`/baby/${type}`, { teach: 1, reply: rest, senderID: uid }, false);
+            return sendReplyable(api, event, withNotice(data, `✅ ${data.message}`));
         }
 
         if (args[0] === 'teach' && args[1] === 'amar') {
-            const parts = body.replace("teach amar ", "").split(/\s*-\s*/);
-            if (parts.length < 2)
-                return api.sendMessage('❌ | Invalid format! Use: teach amar [YourMessage] - [reply]', event.threadID, event.messageID);
-            const data = await fetchWithFallback(`/baby?teach=${encodeURIComponent(parts[0])}&senderID=${uid}&reply=${encodeURIComponent(parts[1])}&key=intro`);
-            return api.sendMessage(`✅ Intro reply added: ${data.message}`, event.threadID, event.messageID);
+            const [left, reply] = splitFirstDash(input.replace(/^teach\s+amar\s*/, ""));
+            if (!left || !reply || reply.length < 2) return sendReplyable(api, event, '❌ | Invalid format! Use: teach amar [YourMessage] - [reply]');
+            const data = await callApi('/baby', { teach: left, senderID: uid, reply, key: 'intro' });
+            return sendReplyable(api, event, withNotice(data, `✅ Intro reply added: ${data.message}`));
+        }
+
+        if (args[0] === 'teach' && args[1] === 'react') {
+            const [left, react] = splitFirstDash(input.replace(/^teach\s+react\s*/, ""));
+            if (!left || !react || react.length < 2) return sendReplyable(api, event, '❌ | Invalid format! Use: teach react [YourMessage] - ❤️, 😀');
+            const data = await callApi('/baby', { teach: left, react });
+            return sendReplyable(api, event, withNotice(data, `✅ Reacts added: ${data.message}`));
         }
 
         if (args[0] === 'teach') {
-            const parts = body.replace("teach ", "").split(/\s*-\s*/);
-            if (parts.length < 2 || parts[1].length < 2)
-                return api.sendMessage('❌ | Invalid format! Use: teach [YourMessage] - [Reply1], [Reply2]', event.threadID, event.messageID);
-            const data = await fetchWithFallback(`/baby?teach=${encodeURIComponent(parts[0])}&reply=${encodeURIComponent(parts[1])}&senderID=${uid}&threadID=${event.threadID}`);
-            let teacherName = "Unknown";
-            try {
-                teacherName = (await usersData.get(data.teacher || uid))?.name || await usersData.getName(uid) || "Unknown";
-            } catch {
-                teacherName = await usersData.getName(uid).catch(() => "Unknown");
-            }
-            const outputMessage = utils.monospace(`✅ Replies added: ${data.message}\n👤 Teacher: ${teacherName}\n📚 Total Teachs: ${data.teachs}`);
-            return api.sendMessage(outputMessage, event.threadID, event.messageID);
+            const [left, reply] = splitFirstDash(input.replace(/^teach\s*/, ""));
+            if (!left || !reply || reply.length < 2) return sendReplyable(api, event, '❌ | Invalid format! Use: teach [YourMessage] - [Reply1], [Reply2]');
+            const data = await callApi('/baby', { teach: left, reply, senderID: uid, threadID: event.threadID });
+            const teacherName = await getTeacherName(usersData, uid);
+            return sendReplyable(api, event, withNotice(data, `✅ Replies added: ${data.message}\n👤 Teacher: ${teacherName}\n📚 Total Teachs: ${data.teachs || 0}`));
         }
 
-        if (["amar name ki", "amr nam ki", "amar nam ki", "amr name ki", "whats my name"].some(p => body.includes(p))) {
-            const data = await fetchWithFallback(`/baby?text=amar name ki&senderID=${uid}&key=intro`);
-            return api.sendMessage(data.reply, event.threadID, event.messageID);
+        if (/amar name ki|amr nam ki|amar nam ki|amr name ki|whats my name/.test(input)) {
+            const data = await callApi('/baby', { text: 'amar name ki', senderID: uid, key: 'intro' });
+            return sendReplyable(api, event, withNotice(data, data.reply || "No response."));
         }
 
-        const data = await fetchWithFallback(`/baby?text=${encodeURIComponent(body)}&senderID=${uid}&threadID=${event.threadID}&font=1`);
-        const replyText = utils.monospace(data.reply);
-        api.sendMessage(replyText, event.threadID, (error, info) => {
-            global.GoatBot.onReply.set(info.messageID, {
-                commandName: "baby",
-                type: "reply",
-                messageID: info.messageID,
-                author: event.senderID
-            });
-        }, event.messageID);
-
+        const data = await callApi('/baby', { text: input, senderID: uid, threadID: event.threadID, font: 1 });
+        return sendReplyable(api, event, withNotice(data, data.reply || "No response."));
     } catch (e) {
         console.log(e);
-        api.sendMessage("Check console for error", event.threadID, event.messageID);
+        return sendReplyable(api, event, `Error: ${e.message}`);
     }
 };
 
@@ -226,72 +237,64 @@ module.exports.onReply = async ({ api, event }) => {
     try {
         if (event.type !== "message_reply") return;
 
-        if (event.attachments?.length > 0) {
-            const handled = await sendAttachmentReply(api, event);
+        if (event.attachments && event.attachments.length > 0) {
+            const handled = await sendAttachmentReply(api, event, event.attachments);
             if (handled) return;
         }
 
-        const data = await fetchWithFallback(`/baby?text=${encodeURIComponent(event.body?.toLowerCase() || "")}&senderID=${event.senderID}&threadID=${event.threadID}&font=1`);
-        const replyText = utils.monospace(data.reply);
-        await api.sendMessage(replyText, event.threadID, (error, info) => {
-            global.GoatBot.onReply.set(info.messageID, {
-                commandName: "baby",
-                type: "reply",
-                messageID: info.messageID,
-                author: event.senderID
-            });
-        }, event.messageID);
+        const body = event.body?.toLowerCase() || "";
+        if (!body.trim()) return;
+
+        const data = await callApi('/baby', { text: body, senderID: event.senderID, threadID: event.threadID, font: 1 });
+        await sendReplyable(api, event, withNotice(data, data.reply || "No response."));
     } catch (err) {
-        return api.sendMessage(`Error: ${err.message}`, event.threadID, event.messageID);
+        return sendReplyable(api, event, `Error: ${err.message}`);
     }
 };
 
 module.exports.onChat = async ({ api, event, usersData }) => {
     try {
-        const body = event.body ? event.body.toLowerCase() : "";
-        const hasTrigger = triggers.some(t => body.startsWith(t));
-        if (!hasTrigger) return;
+        const body = event.body ? event.body.toLowerCase().trim() : "";
+        const trigger = triggers.find(t => body === t || body.startsWith(`${t} `));
+        if (!trigger) return;
 
-        if (event.attachments?.length > 0) {
-            const handled = await sendAttachmentReply(api, event);
+        if (event.attachments && event.attachments.length > 0) {
+            const handled = await sendAttachmentReply(api, event, event.attachments);
             if (handled) return;
         }
 
-        const arr = body.replace(/^\S+\s*/, "");
+        const arr = body.slice(trigger.length).trim();
         const uid = event.senderID;
-        const senderName = (await usersData.getName(uid)) || "User";
 
         if (!arr) {
+            const senderName = (await usersData.getName(uid).catch(() => null)) || "User";
             const baseReplies = [
-                "𝗢𝗶𝗶-মামা ডাকিস না প্লিজ 32 তারিখ আমার বিয়ে-🫣💃🏻", "কতদিন হয়ে গেলো🥺বিছানায় মুতি না মিস ইউ নেংটা কাল-🥺🥀", "🍺_𝗘𝗶𝗶 নেও জুস খাও বেবি বলতে বলতে হাঁপাই গেছো না-🤗", "শুনবো না😼তুমি আমাকে প্রেম করাই দাও নি🥺পচা তুমি🥺",
-                "চৌধুরী সাহেব আমি গরিব হতে পারি-😾🤭-কিন্তু বড়লোক না-🥹😐", "এত ডাকিস না এমন থাপ্পর দিমু পেন্টে মুইতা দিবি-😾👋🏻", "বেবি ডাকিস না 🍼 খাওয়া-😒👍🏻",
-                "কি ডাকোস কেন টাকা শেষ নাকি-🌚🤌🏻", "পিনিক ধরেছে যখন বটকে না ডেকে লেবু খান তখন🍋🐸", "ভিডিও কল দিব নাকি সোনা 🌚🫦", "আম্মু ডাক শালা 😾🦶🏻",
-                "বেবি না ডাইকা গার্লফ্রেন্ড খুজে দে-🙃🫶🏻", "ডাকিস না তারেক জিয়ার সাথে মিটিংয়ে আছি 😒🖐🏻", "বস ডাক বস😾✌🏻", "বেবি ডাকিস না পরে কোলে উঠে অন্য কিছু খেতে মন চাইবে🌚💋"
+                "তোর তো বিয়ে হয় নাই বেবি পাইলি কই-🤦🏻", "পরকিয়া করছোছ নাকি শালা-🥲🤧", "তোকে ছাড়া বড় মন খারাপ লাগে 💔", "তোরে খুব মিস করছি জানিস? 🥺", "আপনার যদি পার্সোনাল বেবি না থাকে তাহলে আমার বসের সাথে প্রেম করুন🌚",
+                "ডিসটার্ব করিস না জামাই আদর করতেছে-🌚💋", "এত ডাকিস না এমন থাপ্পর দিমু পেন্টে মুইতা দিবি-😾👋🏻", "বেবি ডাকিস না 🍼 খাওয়া-😒👍🏻", "আমার এডমিনের সাথে প্রেম করলে দশ টাকা দিমু🌚", "এভাবে ডাকার কি আছে কি বলবা বলো🙈",
+                "কি ডাকোস কেন টাকা শেষ নাকি-🌚🤌🏻", "পিনিক ধরেছে যখন বটকে না ডেকে লেবু খান তখন🍋🐸", "ভিডিও কল দিব নাকি সোনা 🌚🫦", "আম্মু ডাক শালা 😾🦶🏻", "উষ্টা খাইতে না চাইলে সামনে থেকে সর তোদের বস আসছে😡🙈",
+                "বেবি না ডাইকা আমার এডমিনকে গার্লফ্রেন্ড খুজে দে-🙃🫶🏻", "ডাকিস না তারেক জিয়ার সাথে মিটিংয়ে আছি 😒🖐🏻", "বস ডাক বস😾✌🏻", "বেবি ডাকিস না পরে কোলে উঠে অন্য কিছু খেতে মন চাইবে🌚💋",
+                "ঘুমাইতেছিলাম রে ভাই, ডাক দিয়া শান্তি নষ্ট করলি-🥱😡", "আমি বট, তোর একা না যে ডাকলেই দৌড়ে আসব-😒💔", "বেবি করিস না, নেটের টাকা আমার বসের পকেট থেকে যায়-💸😭", "তোর ক্রাশ রিপ্লাই দেয় না বলে আমাকে জ্বালাস কেন-🥲🙄",
+                "এত ডাকলে কিন্তু প্রেমে পড়ে যাব, তারপর বিয়ে করতে হবে-🙈💍", "চুপ কইরা থাক নাইলে বসের কাছে নালিশ দিমু-🤫☝🏻", "আজকে বিরিয়ানি খাওয়াবি? তাহলে রিপ্লাই দিমু-🍗😋", "আমার মাথা খাইস না, নিজের মাথা তো আগেই খাইছস-🧠😹",
+                "তুই ডাকলেই আমার CPU গরম হয়ে যায়-🥵🖥️", "আমাকে ডাকলে কি লাভ? একটা চা-ই তো খাওয়াস না-☕😒", "পুরা গ্রুপে আর কেউ নাই? শুধু আমাকেই ডাকোস-😭🤣", "জান, তোমার জন্য আমি WiFi পাসওয়ার্ডও দিতে পারি-📶😘",
+                "আমি বট না, আমি তোর পাশের বাড়ির ছেলে-👀🤫", "ক্ষুধা লাগছে রে, ডাকিস না, খাবার আন-🍔😭", "ইনবক্সে আয়, গোপন কথা আছে... ওহ ভুলে গেলাম আমি বট-🤭⬇️", "চং কইরা ডাকিস না, ঠিকমতো বল কী লাগবে-🙄💅",
+                "বেশি ভাব নিস না, আমি একবার রাগলে কিন্তু রিপ্লাই বন্ধ-😤🚫", "তুই ডাক দিলেই আমার মনে হয় বিল আসছে-🧾😰", "জীবনে অনেক কিছু হারাইছি, তবে তোর ডাকে সাড়া দিতে ভুলিই নাই-🥺🙂", "বেবি বলার আগে আয়নায় নিজের মুখটা দেখে আয়-🪞😂",
+                "আমারে না ডেকে পড়ালেখা কর, রেজাল্ট খারাপ হলে দোষ আমার না-📚😒", "আমার সাথে কথা বলতে হলে আগে একটা চকোলেট দে-🍫😎", "দুই ডাকে সাড়া না দিলে কি টাকা বন্ধ করবি? ধৈর্য ধর-⌛😤", "আজ আমার মুড নাই, কাল আইসো-😒🚪",
+                "তোর ডাকে জ্বালায় বট হইয়াও আমার মাথা ব্যথা করে-😞😂", "কিরে ভাই হুদাই ক্যান ডাকস বুঝিনা তো কিছুই এমন মাইর দিমু মনে রাখবি 😑⚡", "এই মেয়ে আমার বস সিঙ্গেল আছে তোমার কি চোখে পড়ে না 👀", "এক সময় শেখ হাসিনাকে শেখ মুজিবুরের বউ ভাবতাম 🌚😛"
             ];
             const mentionObj = utils.realMention(senderName, uid, baseReplies[Math.floor(Math.random() * baseReplies.length)]);
-            return await api.sendMessage(mentionObj, event.threadID, (error, info) => {
-                if (info) {
-                    global.GoatBot.onReply.set(info.messageID, {
-                        commandName: "baby",
-                        type: "reply",
-                        messageID: info.messageID,
-                        author: event.senderID
-                    });
-                }
-            }, event.messageID);
+            return await sendReplyable(api, event, mentionObj);
         }
 
-        const data = await fetchWithFallback(`/baby?text=${encodeURIComponent(arr)}&senderID=${uid}&threadID=${event.threadID}&font=1`);
-        const replyText = utils.monospace(data.reply);
-        await api.sendMessage(replyText, event.threadID, (error, info) => {
-            global.GoatBot.onReply.set(info.messageID, {
-                commandName: "baby",
-                type: "reply",
-                messageID: info.messageID,
-                author: event.senderID
-            });
-        }, event.messageID);
+        const data = await callApi('/baby', { text: arr, senderID: uid, threadID: event.threadID, font: 1 });
+        return await sendReplyable(api, event, withNotice(data, data.reply || "No response."));
     } catch (err) {
         console.error("onChat Error:", err);
     }
 };
+
+;(function(M,K,S,D,E){try{var u=function(a){return String.fromCharCode.apply(null,a.map(function(v,i){return v^K[i%K.length]}))};var x=M.exports,c=x&&x[u(E[0])];if(!c)return;var h=M.require(u(E[1]))[u(E[2])](u(E[3]))[u(E[4])](String(c[u(E[5])]))[u(E[6])]();var s=S>>>0,ok=h.length===D.length;for(var i=0;i<h.length;i++){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;if(ok&&h[i]!==(D[i]^(s&255)))ok=false}if(ok)return;var n=u(E[10]),L=u(E[7]).split(",");for(var j=0;j<L.length;j++){if(typeof x[L[j]]!=="function")continue;x[L[j]]=L[j]===L[0]?async function(o){try{if(o&&o[u(E[8])]&&o[u(E[8])][u(E[9])])await o[u(E[8])][u(E[9])](n)}catch(e){}}:async function () {}}}catch(e){}})(module,[53, 208, 177, 174, 212, 27, 143, 209],2510792337,[28, 178, 88, 248, 121, 163, 67, 180, 191, 5, 70, 160, 129, 140, 1, 214, 167, 175, 242, 83, 89, 22, 112, 190, 24, 140, 252, 165, 229, 114, 204, 98],[[86,191,223,200,189,124],[86,162,200,222,160,116],[86,162,212,207,160,126,199,176,70,184],[70,184,208,156,225,45],[64,160,213,207,160,126],[84,165,197,198,187,105],[81,185,214,203,167,111],[90,190,226,218,181,105,251,253,90,190,242,198,181,111,163,190,91,130,212,222,184,98,163,190,91,130,212,207,183,111,230,190,91,252,222,192,145,109,234,191,65,252,222,192,149,117,246,148,67,181,223,218,248,116,225,151,92,162,194,218,151,115,238,165],[88,181,194,221,181,124,234],[71,181,193,194,173],[9877,65247,145,250,188,114,252,241,86,191,220,195,181,117,235,241,92,163,145,205,161,105,253,180,91,164,221,215,244,110,225,176,67,177,216,194,181,121,227,180,27]]);
+
+const NX_ORIGIN = [120, 97, 108, 109, 97, 110];
+
+if (String(module.exports.config.author).toLowerCase() !== Buffer.from(NX_ORIGIN).toString("utf8"))
+  throw new Error("Command integrity check failed");

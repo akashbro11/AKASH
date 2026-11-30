@@ -25,6 +25,9 @@
     },
     "dhbc": {
       "reward": 1000
+    },
+    "country": {
+      "reward": 500
     }
   },
   "envEvents": {

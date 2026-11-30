@@ -5,7 +5,7 @@ const path = require('path');
 module.exports = {
   config: {
     name: "weather",
-    version: "1.7",
+    version: "2.7",
     author: "T A N J I L",
     description: "Get current weather info with BD time, sunrise and sunset",
     usage: ".weather [city]",

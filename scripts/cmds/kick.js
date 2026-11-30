@@ -1,64 +1,51 @@
 module.exports = {
   config: {
     name: "kick",
-    version: "1.5",
-    author: "NTKhang | Fixed by Anik",
+    aliases: ["kik"],
+    version: "3.3",
+    author: "ntkhanki||updated by xalman",
     countDown: 5,
-    role: 1, // group admin only
-    description: { en: "Kick member out of chat box" },
+    role: 1,
+    shortDescription: "Kick members from group",
+    longDescription: "Remove members by tagging or replying with real-time admin check.",
     category: "box chat",
-    guide: { en: "{pn} @tag or reply" }
-  },
-  langs: {
-    en: {
-      needAdmin: "❌ Bot ke group admin banate hobe, tarpor amake kick permission dite hobe",
-      noPermission: "❌ Tumi group admin na",
-            cannotKick: "❌ Admin, bot, ba nijeke kick kora jabe na"
-    }
+    guide: "{pn} @tag or reply"
   },
 
-  onStart: async function ({ message, event, args, api, getLang, usersData }) {
-    const { threadID, senderID } = event;
+  onStart: async function ({ api, event, message }) {
+    const { threadID, senderID, mentions, messageReply } = event;
     const botID = api.getCurrentUserID();
 
-    // 1. Check user is admin or not
-    const info = await api.getThreadInfo(threadID);
-    const userIsAdmin = info.adminIDs.some(a => a.id === senderID);
-    if (!userIsAdmin && event.role < 1) return message.reply(getLang("noPermission"));
+    try {
+      const threadInfo = await api.getThreadInfo(threadID);
+      const adminIDs = threadInfo.adminIDs.map(item => item.id);
 
-    const kickList = [];
-    const nameList = [];
-
-    async function kickUser(uid) {
-      if (uid === botID) return "CANNOT";
-      if (info.adminIDs.some(a => a.id === uid)) return "CANNOT";
-      
-      try {
-        await api.removeUserFromGroup(uid, threadID); // direct try
-        const name = await usersData.getName(uid);
-        kickList.push(uid);
-        nameList.push(name);
-        return "OK";
-      } catch (e) {
-        console.log("KICK ERROR:", e);
-        return "ERROR"; // ekhanei bujhba bot admin na
+      if (!adminIDs.includes(botID)) {
+        return message.reply("⚠️ Bot is not an admin in this group. Please promote the bot to admin first!");
       }
+
+      let uids = [];
+      if (messageReply) {
+        uids.push(messageReply.senderID);
+      } else if (Object.keys(mentions).length > 0) {
+        uids = Object.keys(mentions);
+      }
+
+      if (uids.length === 0) {
+        return message.reply("❌ Please tag the user or reply to their message to kick.");
+      }
+
+      for (let uid of uids) {
+        if (uid == botID) continue;
+        
+        await api.removeUserFromGroup(uid, threadID, (err) => {
+          if (err) return message.reply(`❌ Failed to kick UID: ${uid}`);
+        });
+      }
+
+    } catch (error) {
+      console.error(error);
+      return message.reply("⚠️ An error occurred! Please check bot permissions or Facebook restrictions.");
     }
-
-    // Reply diye kick
-    if (event.type === "message_reply") {
-      const target = event.messageReply.senderID;
-      const res = await kickUser(target);
-      if (res === "CANNOT") return message.reply(getLang("cannotKick"));
-      if (res === "ERROR") return message.reply(getLang("needAdmin"));
-          }
-
-    // Tag diye kick
-    const uids = Object.keys(event.mentions);
-    if (uids.length === 0) return message.SyntaxError();
-
-    for (const uid of uids) await kickUser(uid);
-
-    if (kickList.length === 0) return message.reply(getLang("cannotKick"));
-    }
+  }
 };

@@ -2,31 +2,98 @@ const axios = require('axios');
 const fs = require('fs-extra');
 const path = require('path');
 
+const RATIOS = {
+  "1:1":  { w: 1024, h: 1024 },
+  "16:9": { w: 1024, h: 576  },
+  "9:16": { w: 576,  h: 1024 },
+  "21:9": { w: 1024, h: 448  },
+  "4:3":  { w: 1024, h: 768  },
+  "3:2":  { w: 1024, h: 682  },
+  "2:3":  { w: 682,  h: 1024 },
+  "4:5":  { w: 800,  h: 1000 }
+};
+
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
+
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
+let apiBaseUrl = null;
+let apiConfigRequest = null;
+
+async function getApiBaseUrl() {
+  if (apiBaseUrl) return apiBaseUrl;
+
+  if (!apiConfigRequest) {
+    apiConfigRequest = axios
+      .get(API_CONFIG_URL, { timeout: 15000 })
+      .then(({ data }) => {
+        const key = apiKey();
+        const baseUrl = data?.[key];
+
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+          throw new Error(`Missing API key in apis.json: ${key}`);
+        }
+
+        apiBaseUrl = baseUrl.replace(/\/+$/, "");
+        return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
+      })
+      .finally(() => {
+        apiConfigRequest = null;
+      });
+  }
+
+  return apiConfigRequest;
+}
+
 module.exports = {
     config: {
         name: "flux",
-        version: "3.2.0",
+        version: "4.6",
+        aliases: ["flux-schnell"],
         author: "xalman",
         countDown: 8,
         role: 0,
         shortDescription: "Generate High-Quality AI Images",
         longDescription: "Generate stunning images using Flux.1-schnell model.",
-        category: "AI-IMAGE",
-        guide: "{pn} [your prompt]"
+        category: "AI",
+        guide: "{pn} [prompt] --ratio [1:1 | 16:9 | 9:16 | 21:9 | 4:3 | 3:2 | 2:3 | 4:5]"
     },
 
     onStart: async function ({ api, event, args }) {
         const { threadID, messageID, senderID } = event;
-        const prompt = args.join(" ");
+
+        let ratio = "1:1";
+        const ratioIndex = args.findIndex(a => a === "--ratio" || a === "-r");
+
+        if (ratioIndex !== -1 && args[ratioIndex + 1]) {
+            const requested = args[ratioIndex + 1];
+            if (RATIOS[requested]) ratio = requested;
+            args.splice(ratioIndex, 2);
+        }
+
+        const prompt = args.join(" ").trim();
 
         if (!prompt) {
-            return api.sendMessage("✨ Please enter a prompt!\n━━━━━━━━━━━━━━━━━━━━\nExample: /flux a futuristic city", threadID, messageID);
+            return api.sendMessage(
+                "✨ Please enter a prompt!\n━━━━━━━━━━━━━━━━━━━━\nExample: /flux a futuristic city\nOptional: /flux a cat --ratio 16:9",
+                threadID,
+                messageID
+            );
         }
 
         api.setMessageReaction("⏳", messageID, (err) => {}, true);
-        const startTime = Date.now();
 
-        const apiUrl = `https://xalman-apis.vercel.app/api/flux-schnell?prompt=${encodeURIComponent(prompt)}`;
+        const apiUrl = `${await getApiBaseUrl()}/api/flux-1-schnell?prompt=${encodeURIComponent(prompt)}&ratio=${encodeURIComponent(ratio)}`;
         const cachePath = path.join(__dirname, 'cache', `flux_${senderID}_${Date.now()}.png`);
 
         try {
@@ -38,7 +105,7 @@ module.exports = {
                 method: 'get',
                 url: apiUrl,
                 responseType: 'arraybuffer',
-                timeout: 60000 
+                timeout: 60000
             });
 
             const contentType = response.headers['content-type'];
@@ -48,15 +115,10 @@ module.exports = {
 
             fs.writeFileSync(cachePath, Buffer.from(response.data, 'binary'));
 
-            const endTime = Date.now();
-            const timeTaken = ((endTime - startTime) / 1000).toFixed(2);
-
-            const msgBody = `✨ 𝗙𝗟𝗨𝗫 𝗔𝗜 𝗚𝗘𝗡𝗘𝗥𝗔𝗧𝗘𝗗 ✨\n━━━━━━━━━━━━━━━━━━━━\n📝 Prompt: ${prompt}\n👤 Author: ꫝɴ֟፝ɪᴋ ɪꜱʟꫝᴍ 𝚂ꫝᴅɪᴋ ♡\n⏱️ Time Taken: ${timeTaken}s\n━━━━━━━━━━━━━━━━━━━━`;
-
             api.setMessageReaction("✅", messageID, (err) => {}, true);
 
             return api.sendMessage({
-                body: msgBody,
+                body: `✨ 𝗙𝗟𝗨𝗫 𝗔𝗜 𝗚𝗘𝗡𝗘𝗥𝗔𝗧𝗘𝗗 ✨\n📐 Ratio: ${ratio}`,
                 attachment: fs.createReadStream(cachePath)
             }, threadID, () => {
                 if (fs.existsSync(cachePath)) fs.unlinkSync(cachePath);

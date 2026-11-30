@@ -59,7 +59,12 @@
 		"websocket-stream": "5.5.2",
 		"ws": "^8.18.0",
 		"yt-search": "2.13.1",
-		"yumi-json-bigint": "1.0.0"
+		"yumi-json-bigint": "1.0.0",
+		"discord-image-generation": "^1.4.25",
+		"ffmpeg-static": "^5.3.0",
+		"fontstyles": "^1.1.2",
+		"request": "^2.88.2",
+		"systeminformation": "^5.31.5"
 	},
 	"scripts": {
 		"start": "node index.js",

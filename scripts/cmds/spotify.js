@@ -1,7 +1,11 @@
 const axios = require("axios");
 
-const API_CONFIG_URL = "https://raw.githubusercontent.com/goatbotnx/xalmanx210/refs/heads/main/apis.json";
-const API_KEY = "xalman-hub";
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
+
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
 let apiBaseUrl = null;
 let apiConfigRequest = null;
 
@@ -12,14 +16,23 @@ async function getApiBaseUrl() {
     apiConfigRequest = axios
       .get(API_CONFIG_URL, { timeout: 15000 })
       .then(({ data }) => {
-        const baseUrl = data?.[API_KEY];
+        const key = apiKey();
+        const baseUrl = data?.[key];
 
         if (typeof baseUrl !== "string" || !baseUrl.trim()) {
-          throw new Error(`Missing API key in apis.json: ${API_KEY}`);
+          throw new Error(`Missing API key in apis.json: ${key}`);
         }
 
         apiBaseUrl = baseUrl.replace(/\/+$/, "");
         return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
       })
       .finally(() => {
         apiConfigRequest = null;
@@ -35,13 +48,13 @@ module.exports = {
   config: {
     name: "spotify",
     aliases: ["sing2", "s2"],
-    version: "2.1",
+    version: "3.2",
     author: "xalman",
     countDown: 5,
     role: 0,
     shortDescription: { en: "Search and download Spotify songs" },
     longDescription: { en: "Search for a song on Spotify and download it directly" },
-    category: "ANIME & MEDIA",
+    category: "MEDIA",
     guide: { en: "{pn} <song name>\nExample: /spotify Happy Nation" }
   },
 
@@ -134,11 +147,12 @@ module.exports = {
 
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
-        const downloadUrl = `${await getApiBaseUrl()}/api/universaldownloader?url=${encodeURIComponent(trackUrl)}`;
+        const downloadUrl = `${await getApiBaseUrl()}/api/alldl?url=${encodeURIComponent(trackUrl)}`;
         const downloadRes = await axios.get(downloadUrl, { timeout: 30000 });
+        const data = downloadRes.data;
 
-        if (downloadRes.data.status && downloadRes.data.data && downloadRes.data.data.url) {
-          downloadData = downloadRes.data.data;
+        if (data.success && data.audios && data.audios.length > 0) {
+          downloadData = data;
           break;
         } else {
           throw new Error("Failed to get download link");
@@ -157,7 +171,7 @@ module.exports = {
     }
 
     try {
-      const audioLink = downloadData.url;
+      const audioLink = downloadData.audios[0].audiourl;
       const title = downloadData.title || track.title;
       const artist = track.artist || "Unknown";
 

@@ -1,162 +1,161 @@
 const axios = require("axios");
-const fs = require("fs-extra");
-const path = require("path");
 
-const BASE_URL = "https://meta.nkx.lol";
-const CONV_FILE = path.join(__dirname, "data", "aiConversations.json");
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
 
-let conversations = {};
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
 
-function loadConversations() {
-  try {
-    fs.ensureFileSync(CONV_FILE);
-    const raw = fs.readFileSync(CONV_FILE, "utf8").trim();
-    conversations = raw ? JSON.parse(raw) : {};
-  } catch (e) {
-    conversations = {};
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
+let apiBaseUrl = null;
+let apiConfigRequest = null;
+
+async function getApiBaseUrl() {
+  if (apiBaseUrl) return apiBaseUrl;
+
+  if (!apiConfigRequest) {
+    apiConfigRequest = axios
+      .get(API_CONFIG_URL, { timeout: 15000 })
+      .then(({ data }) => {
+        const key = apiKey();
+        const baseUrl = data?.[key];
+
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+          throw new Error(`Missing API key in apis.json: ${key}`);
+        }
+
+        apiBaseUrl = baseUrl.replace(/\/+$/, "");
+        return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
+      })
+      .finally(() => {
+        apiConfigRequest = null;
+      });
   }
+
+  return apiConfigRequest;
 }
 
-function saveConversations() {
-  fs.ensureDirSync(path.dirname(CONV_FILE));
-  fs.writeFileSync(CONV_FILE, JSON.stringify(conversations), "utf8");
+if (!global.deepAiSessions) {
+  global.deepAiSessions = new Map();
 }
 
-loadConversations();
+async function askDeepAi(prompt, session) {
+  const baseUrl = await getApiBaseUrl();
 
-function deepCollect(obj, predicate, results = [], depth = 0) {
-  if (depth > 6 || obj == null) return results;
-  if (Array.isArray(obj)) {
-    obj.forEach((v) => deepCollect(v, predicate, results, depth + 1));
-    return results;
-  }
-  if (typeof obj === "object") {
-    for (const [k, v] of Object.entries(obj)) {
-      if (typeof v === "string" && predicate(k, v)) results.push(v);
-      else deepCollect(v, predicate, results, depth + 1);
-    }
-  }
-  return results;
-}
-
-function extractReplyText(data) {
-  const hinted = deepCollect(
-    data,
-    (k, v) => /message|reply|response|text|content|answer|output/i.test(k) && !/id$/i.test(k) && v.trim().length > 0
-  );
-  if (hinted.length) return hinted.sort((a, b) => b.length - a.length)[0];
-
-  const anyString = deepCollect(data, (k, v) => v.trim().length > 3 && !/^https?:\/\//i.test(v));
-  return anyString.length ? anyString.sort((a, b) => b.length - a.length)[0] : null;
-}
-
-function extractConversationId(data) {
-  const found = deepCollect(data, (k) => /conversation_?id/i.test(k));
-  return found.length ? found[0] : null;
-}
-
-function formatError(res) {
-  if (res.status === 422 && Array.isArray(res.data?.detail)) {
-    return res.data.detail.map((d) => d.msg).join("; ");
-  }
-  return res.data?.message || res.data?.error || `Request failed (status ${res.status}).`;
-}
-
-async function callChat(userMessage, conversationId) {
-  const body = { message: userMessage, timeout: 60 };
-  if (conversationId) {
-    body.conversation_id = conversationId;
-    body.new_conversation = false;
-  } else {
-    body.new_conversation = true;
-  }
-  return axios.post(`${BASE_URL}/v1/chat`, body, { timeout: 65000, validateStatus: () => true });
-}
-
-function registerReplyChain(info, threadID, senderID, conversationId) {
-  if (!info) return;
-  global.GoatBot.onReply.set(info.messageID, {
-    commandName: "ai",
-    author: senderID,
-    conversationId
+  const res = await axios.get(`${baseUrl}/api/deepai-chat`, {
+    params: { prompt, session: session || "" },
+    timeout: 60000,
+    validateStatus: () => true
   });
+
+  const data = res.data;
+  if (!data?.status || !data?.result) {
+    throw new Error(data?.message || "Failed to get a response from DeepAI.");
+  }
+
+  return { result: data.result, session: data.session };
 }
 
 module.exports = {
   config: {
     name: "ai",
-    aliases: ["chat", "gpt"],
-    version: "1.1",
-    author: "Neoaz 🐊",
+    aliases: ["deepai"],
+    version: "3.1",
+    author: "xalman",
     countDown: 3,
     role: 0,
-    shortDescription: { en: "Chat with AI" },
-    longDescription: { en: "Chat with AI. Reply to the bot's response to continue the conversation. Use '{pn} new' to start fresh." },
-    category: "ai",
-    guide: { en: "{pn} <message>\n{pn} new\n(reply to a response to continue it)" }
-  },
-
-  onStart: async function ({ message, args, event }) {
-    if ((args[0] || "").toLowerCase() === "new") {
-      delete conversations[event.threadID];
-      saveConversations();
-      return message.reply("Started a new conversation.");
-    }
-
-    const userMessage = args.join(" ");
-    if (!userMessage) return message.reply("Usage: {pn} <message> | {pn} new");
-
-    const existingConvId = conversations[event.threadID];
-
-    try {
-      const res = await callChat(userMessage, existingConvId);
-
-      if (res.status >= 400) {
-        return message.reply(formatError(res));
-      }
-
-      const replyText = extractReplyText(res.data);
-      const newConvId = extractConversationId(res.data) || existingConvId;
-      if (newConvId) {
-        conversations[event.threadID] = newConvId;
-        saveConversations();
-      }
-
-      message.reply(replyText || "No response text could be found in the API's reply.", (err, info) => {
-        registerReplyChain(info, event.threadID, event.senderID, newConvId);
-      });
-    } catch (e) {
-      console.error("[AI COMMAND ERROR]:", e?.response?.data || e.message || e);
-      message.reply("An error occurred while contacting the AI.");
+    shortDescription: { en: "Chat with DeepAI" },
+    longDescription: { en: "Multi-turn chat with DeepAI" },
+    category: "AI",
+    guide: {
+      en: "{p}ai <your prompt> (Reply to continue or reply 'close' to stop)"
     }
   },
 
-  onReply: async function ({ message, event, Reply }) {
-    if (event.senderID !== Reply.author) return;
+  onStart: async function ({ api, event, args, message }) {
+    const { senderID, messageID } = event;
+    const prompt = args.join(" ");
 
-    const userMessage = event.body;
-    if (!userMessage) return;
+    if (!prompt) {
+      return message.reply("⚠️ Please provide a prompt or question.");
+    }
+
+    api.setMessageReaction("⏳", messageID, () => {}, true);
 
     try {
-      const res = await callChat(userMessage, Reply.conversationId);
+      const { result, session } = await askDeepAi(prompt, null);
 
-      if (res.status >= 400) {
-        return message.reply(formatError(res));
-      }
+      api.setMessageReaction("✅", messageID, () => {}, true);
 
-      const replyText = extractReplyText(res.data);
-      const newConvId = extractConversationId(res.data) || Reply.conversationId;
-      if (newConvId) {
-        conversations[event.threadID] = newConvId;
-        saveConversations();
-      }
+      const sentMsg = await message.reply(`${result}\n\n💡 _Reply to continue or reply 'close' to exit session._`);
 
-      message.reply(replyText || "No response text could be found in the API's reply.", (err, info) => {
-        registerReplyChain(info, event.threadID, event.senderID, newConvId);
+      global.deepAiSessions.set(senderID, {
+        session,
+        lastMsgID: sentMsg.messageID
       });
-    } catch (e) {
-      console.error("[AI COMMAND ERROR]:", e?.response?.data || e.message || e);
-      message.reply("An error occurred while contacting the AI.");
+
+      global.GoatBot.onReply.set(sentMsg.messageID, {
+        commandName: this.config.name,
+        author: senderID,
+        type: "deepai_chat"
+      });
+    } catch (error) {
+      api.setMessageReaction("❌", messageID, () => {}, true);
+      const errMsg = error.response?.data?.message || error.message;
+      return message.reply(`❌ Error: ${errMsg}`);
+    }
+  },
+
+  onReply: async function ({ api, event, message, Reply }) {
+    const { senderID, body, messageID } = event;
+
+    if (Reply.author !== senderID) {
+      return message.reply("⚠️ You cannot reply to someone else's conversation.");
+    }
+
+    const sessionData = global.deepAiSessions.get(senderID);
+
+    if (!sessionData) {
+      return message.reply("❌ Session expired or not found. Please start a new chat with `.ai <prompt>`.");
+    }
+
+    const userText = body.trim();
+
+    if (userText.toLowerCase() === "close" || userText.toLowerCase() === "stop") {
+      global.deepAiSessions.delete(senderID);
+      api.setMessageReaction("🔴", messageID, () => {}, true);
+      return message.reply("🛑 Session closed successfully.");
+    }
+
+    api.setMessageReaction("⏳", messageID, () => {}, true);
+
+    try {
+      const { result, session } = await askDeepAi(userText, sessionData.session);
+
+      api.setMessageReaction("✅", messageID, () => {}, true);
+
+      const sentMsg = await message.reply(`${result}\n\n💡 _Reply to continue or reply 'close' to exit._`);
+
+      sessionData.session = session;
+      sessionData.lastMsgID = sentMsg.messageID;
+      global.deepAiSessions.set(senderID, sessionData);
+
+      global.GoatBot.onReply.set(sentMsg.messageID, {
+        commandName: this.config.name,
+        author: senderID,
+        type: "deepai_chat"
+      });
+    } catch (error) {
+      api.setMessageReaction("❌", messageID, () => {}, true);
+      const errMsg = error.response?.data?.message || error.message;
+      return message.reply(`❌ Error: ${errMsg}`);
     }
   }
 };

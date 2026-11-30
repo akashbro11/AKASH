@@ -1,156 +1,263 @@
-module.exports = {
-  config: {
-    name: "slot",
-    aliases: ["slots"],
-    version: "8.0",
-    author: "Anik Islam Sadik",
-    role: 0,
-    countDown: 5,
-    category: "GAMES",
-    guide: {
-      en: "{pn} <amount>"
+// Shuffle
+const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Valid suffixes
+const SUFFIXES = [
+  "", "K", "M", "B", "T",
+  "QA", "QI", "SX", "SP",
+  "O", "N", "D",
+  "UD", "DD", "TD",
+  "QAD", "QID", "SXD", "SPD",
+  "OD", "ND",
+  "V", "UV", "DV", "TV",
+  "QAV", "QIV", "SXV", "SPV",
+  "OV", "NV",
+  "TG", "UTG", "GG"
+];
+
+const FORMAT = [
+  "", "K", "M", "B", "T",
+  "Qa", "Qi", "Sx", "Sp",
+  "O", "N", "D",
+  "Ud", "Dd", "Td",
+  "Qad", "Qid", "Sxd", "Spd",
+  "Od", "Nd",
+  "V", "Uv", "Dv", "Tv",
+  "Qav", "Qiv", "Sxv", "Spv",
+  "Ov", "Nv",
+  "Tg", "Utg", "GG"
+];
+
+// Normalize amount -> returns { valid, raw (real number), formatted (string) }
+function money(value, multi = 1) {
+  const txt = String(value).replace(/,/g, "").trim();
+  const match = txt.match(/^([0-9.]+)([a-zA-Z]*)$/);
+
+  if (!match) return { valid: false };
+
+  let num = parseFloat(match[1]);
+  let suffix = match[2].toUpperCase();
+
+  let index = SUFFIXES.indexOf(suffix);
+  if (index === -1 || isNaN(num) || num <= 0) return { valid: false };
+
+  let rawIndex = index;
+  let rawNum = num;
+  while (rawIndex > 0) {
+    rawNum *= 1000;
+    rawIndex--;
+  }
+  const raw = Math.round(rawNum * multi);
+
+  num *= multi;
+
+  while (num >= 1000 && index < SUFFIXES.length - 1) {
+    num /= 1000;
+    index++;
+  }
+
+  while (num < 1 && index > 0) {
+    num *= 1000;
+    index--;
+  }
+
+  num = Number(num.toFixed(2));
+
+  return {
+    valid: true,
+    raw,
+    formatted: `${num}${FORMAT[index]}`
+  };
+}
+
+const ICONS = ["🍒", "🍇", "🍉", "🍓", "🍋", "🔔", "💎"];
+
+function buildFrame(e1, e2, e3, footer) {
+  let msg = `❀°• 𝑺𝒍𝒐𝒕 𝑴𝒂𝒄𝒉𝒊𝒏𝒆 •°❀\n`;
+  msg += `🎰  ✨  💫  ✨  🎰\n\n`;
+  msg += `♡┈┈┈┈┈┈┈┈┈┈┈┈♡\n`;
+  msg += ` ► [ ${e1} | ${e2} | ${e3} ] ◄\n`;
+  msg += `♡┈┈┈┈┈┈┈┈┈┈┈┈♡\n\n`;
+  msg += footer;
+  return msg;
+}
+
+module.exports.config = {
+  name: "slot",
+  version: "6.1.0",
+  author: "ROCKY CHOWDHURY",
+  role: 0,
+  countDown: 5,
+  shortDescription: { en: "Slot machine game" },
+  category: "games",
+  guide: { en: "{pn} <amount>" }
+};
+
+// GoatBot requires "onStart" as the entry function.
+// usersData is provided directly by GoatBot's core.
+module.exports.onStart = async function ({ api, event, args, usersData }) {
+  const uid = event.senderID;
+
+  try {
+    const betRaw = args[0];
+
+    if (!betRaw) {
+      return api.sendMessage(
+        "💌 | 𝑬𝒏𝒕𝒆𝒓 𝒂 𝒃𝒆𝒕 𝒂𝒎𝒐𝒖𝒏𝒕 𝒑𝒍𝒆𝒂𝒔𝒆~ 🎰",
+        event.threadID,
+        event.messageID
+      );
     }
-  },
 
-  onStart: async ({ message, event, args, usersData, api }) => {
-    const { senderID } = event;
+    const betData = money(betRaw);
 
-    const MIN_BET = 100;
-    const MAX_SPINS = 100;
-    const RESET_TIME = 3600000;
+    if (!betData.valid) {
+      return api.sendMessage(
+        "💔 | 𝑻𝒉𝒂𝒕'𝒔 𝒏𝒐𝒕 𝒂 𝒗𝒂𝒍𝒊𝒅 𝒂𝒎𝒐𝒖𝒏𝒕~",
+        event.threadID,
+        event.messageID
+      );
+    }
 
-    const CHANCE = { x4: 8, x3: 22, x2: 40, x1: 75 };
+    const betNumber = betData.raw;
+    const bet = betData.formatted;
 
-    const formatMoney = (num) => {
-      const n = Number(num);
-      if (n === Infinity || isNaN(n)) return "∞";
-      if (n < 1000) return n.toFixed(0);
-      const units = [
-        { v: 1e12, s: "T" },
-        { v: 1e9, s: "B" },
-        { v: 1e6, s: "M" },
-        { v: 1e3, s: "K" }
-      ];
-      for (let u of units) {
-        if (n >= u.v)
-          return (n / u.v).toFixed(2).replace(/\.00$/, "") + u.s;
+    // ---- Balance check + deduct via GoatBot's usersData ----
+    const currentBalance = (await usersData.get(uid, "money")) || 0;
+
+    if (currentBalance < betNumber) {
+      return api.sendMessage(
+        `💔 | 𝒚𝒐𝒖 𝒅𝒐𝒏'𝒕 𝒉𝒂𝒗𝒆 𝒆𝒏𝒐𝒖𝒈𝒉 𝒃𝒂𝒍𝒂𝒏𝒄𝒆~\n💰 𝑩𝒂𝒍𝒂𝒏𝒄𝒆: ${money(String(currentBalance)).formatted}`,
+        event.threadID,
+        event.messageID
+      );
+    }
+
+    // Bet is taken immediately. If the player loses, it simply stays deducted.
+    await usersData.set(uid, currentBalance - betNumber, "money");
+
+    // ---- Decide the outcome BEFORE the animation, so we know where to land ----
+    // Win rate raised so most spins win; jackpot pays out much bigger now.
+    const isWin = Math.random() < 0.78;
+    let e1, e2, e3;
+    let profitX = 0;
+
+    if (isWin) {
+      const isJackpot = Math.random() < 0.12;
+      const pick = shuffle(ICONS);
+
+      if (isJackpot) {
+        e1 = pick[0];
+        e2 = pick[0];
+        e3 = pick[0];
+        // Jackpot: total return = 10x bet (e.g. bet 500 -> get back 5000)
+        profitX = 9;
+      } else {
+        e1 = pick[0];
+        e2 = pick[0];
+        e3 = pick[1];
+        // Normal win: total return = 2x bet (e.g. bet 500 -> get back 1000)
+        profitX = 1;
       }
-      return n.toLocaleString();
-    };
-
-    const parseAmount = (input) => {
-      if (!input) return NaN;
-      const a = input.toLowerCase();
-      if (a.endsWith("k")) return parseFloat(a) * 1e3;
-      if (a.endsWith("m")) return parseFloat(a) * 1e6;
-      if (a.endsWith("b")) return parseFloat(a) * 1e9;
-      if (a.endsWith("t")) return parseFloat(a) * 1e12;
-      return parseInt(a);
-    };
-
-    const betAmount = parseAmount(args[0]);
-
-    if (isNaN(betAmount) || betAmount < MIN_BET) {
-      return message.reply(`🎰 Minimum bet is ${MIN_BET}$\nExample: /slot 1k`);
-    }
-
-    let userData = await usersData.get(senderID);
-    if (!userData) userData = { money: 0 };
-    const currentMoney = Number(userData.money || 0);
-
-    if (betAmount > currentMoney) {
-      return message.reply(`💸 Not enough balance!\nBalance: ${formatMoney(currentMoney)}$`);
-    }
-
-    if (!global.slotLimit) global.slotLimit = {};
-    const now = Date.now();
-    if (!global.slotLimit[senderID] || now - global.slotLimit[senderID].lastReset > RESET_TIME) {
-      global.slotLimit[senderID] = { count: 0, lastReset: now };
-    }
-
-    if (global.slotLimit[senderID].count >= MAX_SPINS) {
-      return message.reply(`‼️ Spin limit reached (${MAX_SPINS} spins)`);
-    }
-
-    const items = ["❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍"];
-    const rand = () => items[Math.floor(Math.random() * items.length)];
-    const shuffle = (arr) => arr.sort(() => Math.random() - 0.5);
-
-    const pickOther = (used) => {
-      const pool = items.filter((i) => !used.includes(i));
-      return pool[Math.floor(Math.random() * pool.length)];
-    };
-
-    const roll = Math.random() * 100;
-    let s;
-
-    if (roll <= CHANCE.x4) {
-
-      const a = rand();
-      s = [a, a, a, a];
-    } else if (roll <= CHANCE.x3) {
-
-      const a = rand();
-      const b = pickOther([a]);
-      s = shuffle([a, a, a, b]);
-    } else if (roll <= CHANCE.x2) {
-
-      const a = rand();
-      const b = pickOther([a]);
-      s = shuffle([a, a, b, b]);
-    } else if (roll <= CHANCE.x1) {
-
-      const a = rand();
-      const b = pickOther([a]);
-      const c = pickOther([a, b]);
-      s = shuffle([a, a, b, c]);
     } else {
-
-      const pool = shuffle([...items]);
-      s = pool.slice(0, 4);
+      let pick = shuffle(ICONS);
+      e1 = pick[0];
+      e2 = pick[1];
+      e3 = pick[2];
+      // guard: a "lost" roll must never accidentally show 3 matching icons
+      while (e1 === e2 && e2 === e3) {
+        pick = shuffle(ICONS);
+        e1 = pick[0];
+        e2 = pick[1];
+        e3 = pick[2];
+      }
     }
 
-    const counts = {};
-    s.forEach((i) => (counts[i] = (counts[i] || 0) + 1));
-    const sorted = Object.values(counts).sort((a, b) => b - a);
+    const randIcon = () => ICONS[Math.floor(Math.random() * ICONS.length)];
 
-    let multiplier = 0;
-    if (sorted[0] === 4) multiplier = 4;
-    else if (sorted[0] === 3) multiplier = 3;
-    else if (sorted[0] === 2 && sorted[1] === 2) multiplier = 2;
-    else if (sorted[0] === 2) multiplier = 1;
+    // ---- Send the first "spinning" frame ----
+    const sentInfo = await new Promise((resolve, reject) => {
+      api.sendMessage(
+        buildFrame(randIcon(), randIcon(), randIcon(), "✨💫 𝒔𝒑𝒊𝒏𝒏𝒊𝒏𝒈... 💫✨"),
+        event.threadID,
+        (err, info) => {
+          if (err) return reject(err);
+          resolve(info);
+        },
+        event.messageID
+      );
+    });
 
-    const win = multiplier > 0;
+    // Wraps api.editMessage so a single failed edit (rate limit, FB glitch, etc.)
+    // never crashes the whole command. It retries a couple of times before
+    // giving up on that frame - we never fall back to sending a new message,
+    // everything must appear inside this one edited message.
+    async function safeEdit(text, retries = 2) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          await api.editMessage(text, sentInfo.messageID);
+          return true;
+        } catch (e) {
+          if (attempt === retries) {
+            console.log("editMessage failed after retries:", e);
+            return false;
+          }
+          await delay(400);
+        }
+      }
+      return false;
+    }
 
-    global.slotLimit[senderID].count++;
+    // ---- Animate: reels spin a few times before settling ----
+    // Kept short (3 edits total) so we stay well under any per-message edit
+    // limit the platform enforces - going over that limit is what caused
+    // the final edit to fail and a duplicate message to be sent before.
+    const SPIN_ROUNDS = 3;
+    for (let i = 0; i < SPIN_ROUNDS; i++) {
+      await delay(700);
+      await safeEdit(
+        buildFrame(randIcon(), randIcon(), randIcon(), "✨💫 𝒔𝒑𝒊𝒏𝒏𝒊𝒏𝒈... 💫✨")
+      );
+    }
 
-    const line = "──────────────";
-    const frame = (a, b, c, d, footer) =>
-      `🎰 | SLOT MACHINE | 🎰\n${line}\n [ ${a} | ${b} | ${c} | ${d} ]\n${line}\n${footer}`;
+    await delay(700);
 
-    const sent = await message.reply(frame("❓", "❓", "❓", "❓", "⌛ Spinning..."));
+    // ---- Apply reward if won ----
+    if (isWin) {
+      const rewardData = money(bet, profitX + 1);
+      if (!rewardData.valid) throw new Error("Reward parse failed");
 
-    await new Promise((r) => setTimeout(r, 1000));
-    await api.editMessage(frame(s[0], s[1], "❓", "❓", "⌛ Spinning..."), sent.messageID);
+      const balanceAfterBet = (await usersData.get(uid, "money")) || 0;
+      await usersData.set(uid, balanceAfterBet + rewardData.raw, "money");
+    }
 
-    await new Promise((r) => setTimeout(r, 1000));
-    await api.editMessage(frame(s[0], s[1], s[2], "❓", "⌛ Spinning..."), sent.messageID);
+    const profit = money(bet, profitX).formatted;
+    let footer;
 
-    await new Promise((r) => setTimeout(r, 800));
+    if (isWin) {
+      footer = profitX === 9
+        ? `💖✨ 𝑱𝑨𝑪𝑲𝑷𝑶𝑻!! ✨💖\n🎇 𝒚𝒐𝒖'𝒓𝒆 𝒔𝒐 𝒍𝒖𝒄𝒌𝒚~ 🎇\n💌 𝑷𝒓𝒐𝒇𝒊𝒕: 💲${profit} ✨`
+        : `💗 𝒚𝒐𝒖 𝒘𝒐𝒏! 💗\n💌 𝑷𝒓𝒐𝒇𝒊𝒕: 💲${profit} ✨`;
+    } else {
+      footer = `💔 𝒂𝒘𝒘, 𝒚𝒐𝒖 𝒍𝒐𝒔𝒕~ 💔\n➖ 💲${bet}`;
+    }
 
-    const bonus = win ? betAmount * multiplier : 0;
-    const finalMoney = win ? currentMoney + bonus : currentMoney - betAmount;
+    const newBalance = (await usersData.get(uid, "money")) || 0;
+    footer += `\n♡┈┈┈┈┈┈┈┈┈┈┈┈♡\n💰 𝑩𝒂𝒍𝒂𝒏𝒄𝒆: ${money(String(newBalance)).formatted} 💞`;
 
-    userData.money = finalMoney;
-    await usersData.set(senderID, userData);
+    // ---- Final frame: all reels locked + result ----
+    // Everything must appear inside this one edited message - no separate
+    // message is ever sent, even if the edit needs a couple of retries.
+    await safeEdit(buildFrame(e1, e2, e3, footer));
 
-    const status = win ? `WIN ${multiplier}x 🎉` : "LOSE ❤️‍🩹";
-    const footer =
-      `🎉 ${status}\n` +
-      `💰 ${win ? "Won: " + formatMoney(bonus) : "Lost: " + formatMoney(betAmount)}$\n` +
-      `👛 Balance: ${formatMoney(finalMoney)}$\n` +
-      `📜 Usage: ${global.slotLimit[senderID].count}/${MAX_SPINS}`;
-
-    await api.editMessage(frame(s[0], s[1], s[2], s[3], footer), sent.messageID);
+  } catch (err) {
+    console.log(err);
+    return api.sendMessage(
+      "❌ | Error occurred: " + (err && err.message ? err.message : String(err)),
+      event.threadID,
+      event.messageID
+    );
   }
 };

@@ -3,10 +3,10 @@ const fs = require("fs-extra");
 module.exports = {
         config: {
                 name: "restart",
-                version: "1.2",
+                version: "2.2",
                 author: "NTKhang",
                 countDown: 5,
-                role: 4,
+                role: 2,
                 description: {
                         vi: "Khởi động lại bot",
                         en: "Restart bot"
@@ -55,11 +55,6 @@ module.exports = {
 
         onStart: async function ({ message, event, getLang }) {
                 const pathFile = `${__dirname}/tmp/restart.txt`;
-                // Ensure tmp folder exists
-                const tmpDir = `${__dirname}/tmp`;
-                if (!fs.existsSync(tmpDir)) {
-                        fs.mkdirSync(tmpDir, { recursive: true });
-                }
                 fs.writeFileSync(pathFile, `${event.threadID} ${Date.now()}`);
                 await message.reply(getLang("restartting"));
                 process.exit(2);

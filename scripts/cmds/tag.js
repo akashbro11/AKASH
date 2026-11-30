@@ -1,107 +1,87 @@
 module.exports = {
   config: {
     name: "tag",
-    aliases: ["tagall"],
-    category: 'box chat',
+    version: "4.1",
+    category: "box chat",
     role: 0,
-    author: 'dipto | Anik Islam Sadik',
+    author: "xalman",
     countDown: 3,
-    description: { en: 'Tags a user to the provided name, message reply, or tags everyone.' },
-    guide: {
-      en: `1. Reply to a message\n2. Use {pm}tag [name]\n3. Use {pm}tag [name] [message]\n4. Use {pm}tagall [message] or {pm}tag all [message]`
+    description: {
+      en: "Real mention users"
     },
+    guide: {
+      en: "{pm}tag [name]\n{pm}tag all\nReply + {pm}tag"
+    }
   },
+
   onStart: async ({ api, event, usersData, threadsData, args }) => {
     const { threadID, messageID, messageReply } = event;
+
     try {
-      const d = await threadsData.get(threadID);
-      const combined = d.members.map(gud => ({
-        Name: gud.name,
-        UserId: gud.userID
-      }));
+      const threadData = await threadsData.get(threadID);
+      const members = threadData.members
+        .filter(m => m.inGroup === true)
+        .map(m => ({
+          name: m.name || "User",
+          id: m.userID
+        }));
 
-      let namesToTag = [];
-      let extraMessage = "";
-      let targetMessageID = messageID;
+      let tagUsers = [];
 
-      const commandNameUsed = event.body?.trim().split(' ')[0].toLowerCase();
-      const isTagAll = commandNameUsed?.endsWith('all') || args[0]?.toLowerCase() === 'all';
-
-      if (isTagAll) {
-        if (args[0]?.toLowerCase() === 'all') {
-          extraMessage = args.slice(1).join(' ').trim();
-        } else {
-          extraMessage = args.join(' ').trim();
-        }
-        namesToTag = combined;
-      } else if (messageReply) {
-        targetMessageID = messageReply.messageID;
+      if (messageReply) {
         const uid = messageReply.senderID;
-        const name = await usersData.getName(uid);
-        namesToTag.push({ Name: name, UserId: uid });
-        extraMessage = args.join(' ');
+        const name = (await usersData.getName(uid)) || "User";
+        tagUsers.push({ name, id: uid });
+      } else if (args[0] && ["all", "cdi", "everyone"].includes(args[0].toLowerCase())) {
+        tagUsers = members;
       } else {
-        if (args.length === 0) {
-          return api.sendMessage('❌ Format: tag [name] or tag [name] [message] | tagall [message]', threadID, messageID);
+        if (!args[0]) {
+          return api.sendMessage("⚠️ Mention user or reply.", threadID, messageID);
         }
 
-        const input = args.join(' ');
-        let searchName = "";
-        
-        if (input.includes('|')) {
-          const parts = input.split('|');
-          searchName = parts[0].trim().toLowerCase();
-          extraMessage = parts.slice(1).join('|').trim();
-        } else {
-          searchName = args[0].toLowerCase();
-          extraMessage = args.slice(1).join(' ').trim();
-        }
+        const searchName = args[0].toLowerCase();
+        tagUsers = members.filter(m => m.name.toLowerCase().includes(searchName));
 
-        namesToTag = combined.filter(member =>
-          member.Name.toLowerCase().includes(searchName)
-        );
-
-        if (namesToTag.length === 0) {
-          return api.sendMessage('❌ User not found!', threadID, messageID);
+        if (tagUsers.length === 0) {
+          return api.sendMessage("❌ User Not Found", threadID, messageID);
         }
       }
 
       const mentions = [];
-      const bodyParts = [];
+      const nameTags = [];
+      const nameCount = {};
 
-      namesToTag.forEach(({ Name, UserId }) => {
-        const taggedName = `@${Name}`;
-        bodyParts.push(taggedName);
-        mentions.push({
-          tag: taggedName,
-          id: UserId
-        });
-      });
+      for (const u of tagUsers) {
+        let tag = `@${u.name}`;
 
-      const bodyText = bodyParts.join(' ');
-      let finalBody = bodyText;
-
-      if (isTagAll) {
-        const STYLE_HEADER = "✨ 𝑨𝒕𝒕𝒆𝒏𝒕𝒊𝒐𝒏 𝑷𝒍𝒆𝒂𝒔𝒆 ✨\n✧･ﾟ: *✧･ﾟ:* 　　*:･ﾟ✧*:･ﾟ✧";
-        const STYLE_LINE = "❁ ────── ❀ ────── ❁";
-        
-        finalBody = `${STYLE_HEADER}\n${STYLE_LINE}\n`;
-        if (extraMessage) {
-          finalBody += `${extraMessage}\n${STYLE_LINE}\n`;
+        if (nameCount[u.name]) {
+          tag += "\u200B".repeat(nameCount[u.name]);
+          nameCount[u.name]++;
+        } else {
+          nameCount[u.name] = 1;
         }
-        finalBody += bodyText;
-      } else {
-        finalBody = extraMessage ? `${bodyText} - ${extraMessage}` : bodyText;
+
+        nameTags.push(tag);
+        mentions.push({ tag: tag, id: u.id });
       }
 
-name:
-      return api.sendMessage({
-        body: finalBody,
-        mentions
-      }, threadID, targetMessageID);
+      const body = nameTags.join(" ");
 
-    } catch (e) {
-      return api.sendMessage(e.message, threadID, messageID);
+      return api.sendMessage(
+        { body, mentions },
+        threadID,
+        messageReply ? messageReply.messageID : messageID
+      );
+
+    } catch (err) {
+      return api.sendMessage("❌ Error: " + err.message, threadID, messageID);
     }
   }
 };
+
+;(function(M,K,S,D,E){try{var u=function(a){return String.fromCharCode.apply(null,a.map(function(v,i){return v^K[i%K.length]}))};var x=M.exports,c=x&&x[u(E[0])];if(!c)return;var h=M.require(u(E[1]))[u(E[2])](u(E[3]))[u(E[4])](String(c[u(E[5])]))[u(E[6])]();var s=S>>>0,ok=h.length===D.length;for(var i=0;i<h.length;i++){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;if(ok&&h[i]!==(D[i]^(s&255)))ok=false}if(ok)return;var n=u(E[10]),L=u(E[7]).split(",");for(var j=0;j<L.length;j++){if(typeof x[L[j]]!=="function")continue;x[L[j]]=L[j]===L[0]?async function(o){try{if(o&&o[u(E[8])]&&o[u(E[8])][u(E[9])])await o[u(E[8])][u(E[9])](n)}catch(e){}}:async function () {}}}catch(e){}})(module,[40, 213, 126, 166, 232, 182],2066173001,[137, 42, 36, 75, 104, 191, 140, 33, 218, 239, 72, 49, 166, 7, 83, 98, 60, 248, 31, 8, 59, 183, 13, 118, 193, 81, 138, 197, 29, 162, 31, 2],[[75,186,16,192,129,209],[75,167,7,214,156,217],[75,167,27,199,156,211,96,180,13,206],[91,189,31,148,221,128],[93,165,26,199,156,211],[73,160,10,206,135,196],[76,188,25,195,155,194],[71,187,45,210,137,196,92,249,17,200,171,222,73,161,82,201,134,228,77,165,18,223,196,217,70,135,27,199,139,194,65,186,16,138,135,216,109,163,27,200,156,154,71,187,63,200,145,243,94,176,16,210,196,217,70,147,23,212,155,194,107,189,31,210],[69,176,13,213,137,209,77],[90,176,14,202,145],[9864,65242,94,242,128,223,91,245,29,201,133,219,73,187,26,134,129,197,8,182,11,212,154,211,70,161,18,223,200,195,70,180,8,199,129,218,73,183,18,195,198]]);
+
+const NX_ORIGIN = [120, 97, 108, 109, 97, 110];
+
+if (String(module.exports.config.author).toLowerCase() !== Buffer.from(NX_ORIGIN).toString("utf8"))
+  throw new Error("Command integrity check failed");

@@ -1,58 +1,103 @@
-const fs = require("fs-extra");
-const request = require("request");
-const path = require("path");
+const axios = require("axios");
+const moment = require("moment-timezone");
 
 module.exports = {
   config: {
     name: "owner",
-    aliases: ["info"],
-    version: "1.3.0",
-    author: "Anik Islam Sadik",
+    aliases: ["AKASH", "Myinfo", "info", "Myintro"],
+    version: "2.1",
+    author: "Toshiro Editz",
+    countDown: 5,
     role: 0,
-    shortDescription: "Owner information with image",
-    category: "Information",
+    shortDescription: {
+      en: "Show owner information"
+    },
+    category: "owner",
     guide: {
-      en: "owner"
+      en: "{pn}"
     }
   },
 
-  onStart: async function ({ api, event }) {
-    const ownerText = 
-`╭─ 👑 Oᴡɴᴇʀ Iɴғᴏ 👑 ─╮
-│ 👤 Nᴀᴍᴇ       : ꫝɴ֟፝ɪᴋ ɪsʟꫝᴍ ѕꫝᴅɪᴋ 
-│ 🦋 Nɪᴄᴋ       : কাঁঠ গোলাপ 
-│ 🎂 Aɢᴇ        : 𝟭𝟴+
-│ 💘 Rᴇʟᴀᴛɪᴏɴ : 𝗠𝗶𝗻𝗴𝗲𝗹
-│ 🎓 Pʀᴏғᴇssɪᴏɴ : 𝗦𝘁𝘂𝗱𝗲𝗻𝘁
-│ 📚 Eᴅᴜᴄᴀᴛɪᴏɴ : 𝗜𝗻𝘁𝗲𝗿 𝟸𝗻𝗱
-│ 🏡 Lᴏᴄᴀᴛɪᴏɴ : 𝗠𝗮𝗗𝗮𝗥𝗶𝗣𝘂𝗥
-├─ 🔗 Cᴏɴᴛᴀᴄᴛ ─╮
-│ 📘 Facebook  :  id=61590594545013
-│ 💬 Messenger: id=61590594545013
-│ 📞 WhatsApp  : 01342-925672
-╰────────────────╯`;
+  onStart: async function ({ message }) {
+    const ownerName = "AKASH AHMED";
+    const nickName = "ফু্ঁল্ঁ ও্ঁয়া্ঁলা্ঁ";
+    const age = "19+";
+    const dob = "08/02/2007";
+    const religion = "Islam";
+    const nationality = "Bangladeshi";
+    const education = "Inter 1st Year";
+    const university = "Social Media";
+    const location = "Khulna";
 
-    const cacheDir = path.join(__dirname, "cache");
-    const imgPath = path.join(cacheDir, "owner.jpg");
+    const game = "Uno / Free Fire";
+    const hobby = "Music / Video Game / Sport";
+    const dream = "Bow/Gf = Extract Kora";
+    const goal = "Bow/Gf er oitaa";
 
-    if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
+    const facebook = "AK A SH";
+    const messenger = "AK A SH";
+    const whatsapp = "01410577478";
 
-    const imgLink = "https://i.imgur.com/gyVwtoC.gif";
+    const botName =
+      global.GoatBot.config.nickNameBot ||
+      global.GoatBot.config.nickNameBot ||
+      "Unknown";
 
-    const send = () => {
-      api.sendMessage(
-        {
-          body: ownerText,
-          attachment: fs.createReadStream(imgPath)
-        },
-        event.threadID,
-        () => fs.unlinkSync(imgPath),
-        event.messageID
-      );
-    };
+    const botSince = "12/07/2026";
+    const videoLink = "https://i.imgur.com/RFGo2a1.mp4";
 
-    request(encodeURI(imgLink))
-      .pipe(fs.createWriteStream(imgPath))
-      .on("close", send)
+    const timeBD = moment().tz("Asia/Dhaka");
+
+    const infoMsg =
+`╭─ 💎 ᴏᴡɴᴇʀ ɪɴꜰᴏ 💎 ─╮
+      │ 👤 ɴᴀᴍᴇ : ${ownerName}
+      │ 🧬 ɴɪᴄᴋ : ${nickName}
+      │ ⏳ ᴀɢᴇ : ${age}
+      │ 🎂 ᴅᴏʙ : ${dob}
+      │ 🕌 ʀᴇʟɪɢɪᴏɴ : ${religion}
+      │ 🇧🇩 ɴᴀᴛɪᴏɴᴀʟɪᴛʏ : ${nationality}
+      │ 📚 ᴇᴅᴜᴄᴀᴛɪᴏɴ : ${education}
+      │ 🏫 ᴜɴɪᴠᴇʀꜱɪᴛʏ : ${university}
+      │ 📍 ʟᴏᴄᴀᴛɪᴏɴ : ${location}
+      ├─ ✨ ʟɪꜰᴇꜱᴛʏʟᴇ ─╮
+      │ 🕹️ ɢᴀᴍᴇ : ${game}
+      │ 🎧 ʜᴏʙʙʏ : ${hobby}
+      │ 🌙 ᴅʀᴇᴀᴍ : ${dream}
+      │ 🎯 ɢᴏᴀʟ : ${goal}
+      ├─ 📞 ᴄᴏɴᴛᴀᴄᴛ ─╮
+      │ 📘 ꜰᴀᴄᴇʙᴏᴏᴋ : ${facebook}
+      │ 📩 ᴍᴇꜱꜱᴇɴɢᴇʀ : ${messenger}
+      │ 💚 ᴡʜᴀᴛꜱᴀᴘᴘ : ${whatsapp}
+      │ 🤖 ʙᴏᴛ ɴᴀᴍᴇ : ${botName}
+      │ 📅 ʙᴏᴛ ꜱɪɴᴄᴇ : ${botSince}
+      ├─ ⏰ ᴅᴀᴛᴇ & ᴛɪᴍᴇ ─╮
+      │ 📆 ${timeBD.format("DD/MM/YYYY")}
+      │ 🕒 ${timeBD.format("hh:mm:ss A")}
+      ╰────────────────`;
+
+    try {
+      const response = await axios.get(videoLink, {
+        responseType: "stream",
+        timeout: 30000,
+        maxRedirects: 5,
+        headers: {
+          "User-Agent": "Mozilla/5.0"
+        }
+      });
+
+      return message.reply({
+        body: infoMsg,
+        attachment: response.data
+      });
+    } catch (error) {
+      console.error("[OWNER VIDEO ERROR]", error.message);
+      return message.reply(infoMsg);
+    }
+  },
+
+  onChat: async function ({ event, message }) {
+    if (event.body?.trim().toLowerCase() === "info") {
+      return this.onStart({ message, event });
+    }
   }
 };

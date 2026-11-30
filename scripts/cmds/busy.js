@@ -4,10 +4,10 @@ if (!global.client.busyList)
 module.exports = {
 	config: {
 		name: "busy",
-		version: "1.6",
+		version: "2.6",
 		author: "NTKhang",
 		countDown: 5,
-		role: 2,
+		role: 0,
 		description: {
 			vi: "bật chế độ không làm phiền, khi bạn được tag bot sẽ thông báo",
 			en: "turn on do not disturb mode, when you are tagged bot will notify"
@@ -23,20 +23,20 @@ module.exports = {
 
 	langs: {
 		vi: {
-			turnedOff: "✓ | Đã tắt chế độ không làm phiền",
-			turnedOn: "✓ | Đã bật chế độ không làm phiền",
-			turnedOnWithReason: "✓ | Đã bật chế độ không làm phiền với lý do: %1",
-			turnedOnWithoutReason: "✓ | Đã bật chế độ không làm phiền",
+			turnedOff: "✅ | Đã tắt chế độ không làm phiền",
+			turnedOn: "✅ | Đã bật chế độ không làm phiền",
+			turnedOnWithReason: "✅ | Đã bật chế độ không làm phiền với lý do: %1",
+			turnedOnWithoutReason: "✅ | Đã bật chế độ không làm phiền",
 			alreadyOn: "Hiện tại người dùng %1 đang bận",
-			alreadyOnWithReason: "%2"
+			alreadyOnWithReason: "Hiện tại người dùng %1 đang bận với lý do: %2"
 		},
 		en: {
-			turnedOff: "✓ | Do not disturb mode has been turned off",
-			turnedOn: "✓ | Do not disturb mode has been turned on",
-			turnedOnWithReason: "✓ | Do not disturb mode has been turned on with reason: %1",
-			turnedOnWithoutReason: "✓ | Do not disturb mode has been turned on",
+			turnedOff: "✅ | Do not disturb mode has been turned off",
+			turnedOn: "✅ | Do not disturb mode has been turned on",
+			turnedOnWithReason: "✅ | Do not disturb mode has been turned on with reason: %1",
+			turnedOnWithoutReason: "✅ | Do not disturb mode has been turned on",
 			alreadyOn: "User %1 is currently busy",
-			alreadyOnWithReason: "%2"
+			alreadyOnWithReason: "User %1 is currently busy with reason: %2"
 		}
 	},
 

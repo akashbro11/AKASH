@@ -1,71 +1,95 @@
 const axios = require("axios");
 
-const API = "https://toshiro-cmd.vercel.app/api/search/ani";
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
+
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
+let apiBaseUrl = null;
+let apiConfigRequest = null;
+
+async function getApiBaseUrl() {
+  if (apiBaseUrl) return apiBaseUrl;
+
+  if (!apiConfigRequest) {
+    apiConfigRequest = axios
+      .get(API_CONFIG_URL, { timeout: 15000 })
+      .then(({ data }) => {
+        const key = apiKey();
+        const baseUrl = data?.[key];
+
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+          throw new Error(`Missing API key in apis.json: ${key}`);
+        }
+
+        apiBaseUrl = baseUrl.replace(/\/+$/, "");
+        return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
+      })
+      .finally(() => {
+        apiConfigRequest = null;
+      });
+  }
+
+  return apiConfigRequest;
+}
 
 module.exports = {
   config: {
     name: "anisearch",
-    aliases: ["ani", "anime"],
-    version: "1.0.0",
-    author: "Toshiro Editz",
-    countDown: 10,
+    aliases: ["amv", "animesearch"],
+    version: "3.1",
+    author: "xalman",
+    countDown: 3,
     role: 0,
-    shortDescription: "Search anime videos",
-    longDescription: "Search anime videos by keyword",
-    category: "media",
-    guide: "{pn} <keyword>"
+    description: "Search and get Anime TikTok videos",
+    category: "ANIME",
+    guide: "{pn} <anime name>"
   },
 
-  onStart: async function ({ api, event, args }) {
+  onStart: async function ({ api, event, message, args }) {
     const { threadID, messageID } = event;
-    const keyword = args.join(" ").trim();
+    const query = args.join(" ");
+    if (!query) return message.reply("❌ Please provide an anime name to search.");
 
-    if (!keyword) {
-      api.setMessageReaction("❌", messageID, () => {});
-      return;
-    }
+    api.setMessageReaction("⏳", messageID, () => {}, true);
+
+    const API_URL = `${await getApiBaseUrl()}/api/anisearch?q=${encodeURIComponent(query)}`;
 
     try {
-      api.setMessageReaction("🌸", messageID, () => {});
+      const res = await axios.get(API_URL, { timeout: 15000 });
+      const results = res.data.results;
 
-      const response = await axios.get(API, {
-        params: { keyword },
-        timeout: 45000
-      });
-
-      const data = response.data;
-
-      if (!data.success || !data.result || !data.result.video) {
-        api.setMessageReaction("❌", messageID, () => {});
-        return;
+      if (!results || results.length === 0) {
+        api.setMessageReaction("❌", messageID, () => {}, true);
+        return message.reply(`❌ No videos found for "${query}".`);
       }
 
-      const result = data.result;
+      const video = results[0];
+      const stream = await global.utils.getStreamFromURL(video.video_url);
 
-      const title = result.title || "Anime Video";
-      const author = result.author || "Unknown";
-      const duration = result.duration || "Unknown";
+      api.setMessageReaction("✅", messageID, () => {}, true);
 
-      const videoResponse = await axios.get(result.video, {
-        responseType: "stream",
-        timeout: 45000
-      });
+      const msg = `🎬 𝗔𝗡𝗜𝗠𝗘 𝗦𝗘𝗔𝗥𝗖𝗛 𝗥𝗘𝗦𝗨𝗟𝗧
+━━━━━━━━━━━━━━━━━━`;
 
-      const message = {
-        body:
-          `╭──────────╮\n` +
-          `│  ❄️ ${title}\n` +
-          `│  ❄️ ${author}\n` +
-          `│  ❄️ Duration: ${duration}s\n` +
-          `╰──────────╯`,
-        attachment: videoResponse.data
-      };
+      return api.sendMessage({
+        body: msg,
+        attachment: stream
+      }, threadID, messageID);
 
-      return api.sendMessage(message, threadID);
-
-    } catch (error) {
-      console.error("AniSearch Error:", error.message);
-      api.setMessageReaction("❌", messageID, () => {});
+    } catch (e) {
+      console.error(e);
+      api.setMessageReaction("❌", messageID, () => {}, true);
+      return message.reply("❌ Error fetching video. Please try again.");
     }
   }
 };

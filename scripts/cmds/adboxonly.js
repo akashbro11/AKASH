@@ -2,7 +2,7 @@ module.exports = {
 	config: {
 		name: "onlyadminbox",
 		aliases: ["onlyadbox", "adboxonly", "adminboxonly"],
-		version: "1.3",
+		version: "2.3",
 		author: "NTKhang",
 		countDown: 5,
 		role: 1,

@@ -1,227 +1,142 @@
-"use strict";
+const fs = require("fs-extra");
+const path = require("path");
+const axios = require("axios");
+const moment = require("moment-timezone");
 
-const { config } = global.GoatBot;
+const VIDEO_URL = "https://i.imgur.com/RErAyRj.mp4"; // MP4
 
-if (!global.prefixHandled) global.prefixHandled = new Set();
-
-function isHandled(event) {
-    const key = `${event.threadID}_${event.messageID}`;
-
-    if (global.prefixHandled.has(key)) return true;
-
-    global.prefixHandled.add(key);
-    setTimeout(() => global.prefixHandled.delete(key), 10000);
-
-    return false;
-}
-
-function getUptime() {
-    const uptime = process.uptime();
-    const days = Math.floor(uptime / 86400);
-    const hours = Math.floor((uptime % 86400) / 3600);
-    const minutes = Math.floor((uptime % 3600) / 60);
-    const seconds = Math.floor(uptime % 60);
-
-    let result = "";
-
-    if (days) result += `${days}d `;
-    if (hours) result += `${hours}h `;
-    if (minutes) result += `${minutes}m `;
-
-    return result + `${seconds}s`;
-}
-
-function getPrefixInfo(threadPrefix) {
-    const systemPrefix = config.prefix || "!";
-    const groupPrefix = threadPrefix || systemPrefix;
-
-    return [
-        "┌──[ RAVEN AI ]",
-        "│",
-        `├─ SYSTEM_PREFIX : ${systemPrefix}`,
-        `├─ GROUP_PREFIX  : ${groupPrefix}`,
-        "├─ ADMIN         : Toshiro Editz",
-        `├─ UPTIME        : ${getUptime()}`,
-        "└─ STATUS        : ONLINE",
-        "└──────────────────"
-    ].join("\n");
+// Helper to get cached VIDEO stream to avoid 429 Rate Limits
+async function getVideoStream() {
+  const cacheDir = path.join(__dirname, "cache");
+  const videoPath = path.join(cacheDir, "prefix_cache.mp4"); // .gif -> .mp4
+  
+  if (!fs.existsSync(cacheDir)) {
+    fs.mkdirSync(cacheDir, { recursive: true });
+  }
+  
+  // Download once if not cached locally
+  if (!fs.existsSync(videoPath)) {
+    try {
+      const res = await axios.get(VIDEO_URL, { 
+        responseType: "arraybuffer", 
+        timeout: 20000,
+        headers: { "User-Agent": "Mozilla/5.0" } 
+      });
+      fs.writeFileSync(videoPath, Buffer.from(res.data));
+    } catch (e) {
+      console.error("[Prefix VIDEO Error]:", e.message);
+      return null;
+    }
+  }
+  return fs.existsSync(videoPath) ? fs.createReadStream(videoPath) : null;
 }
 
 module.exports = {
-    config: {
-        name: "prefix",
-        aliases: ["pfx", "pref"],
-        version: "4.2.0",
-        author: "Toshiro Editz",
-        countDown: 5,
-        role: 0,
-        category: "system",
-        shortDescription: {
-            en: "Show or change bot prefix"
-        },
-        longDescription: {
-            en: "Display prefix information or change the group prefix"
-        },
-        guide: {
-            en: "{pn}\n{pn} <new prefix>"
-        }
-    },
-
-    onStart: async function ({ api, event, args, threadsData }) {
-        const threadID = event.threadID;
-
-        if (args[0]) {
-            const newPrefix = args[0];
-
-            if (newPrefix.length > 5) {
-                return api.sendMessage(
-                    "Prefix cannot be longer than 5 characters.",
-                    threadID,
-                    undefined,
-                    event.messageID
-                );
-            }
-
-            let threadInfo;
-
-            try {
-                threadInfo = await api.getThreadInfo(threadID);
-            } catch (err) {
-                return api.sendMessage(
-                    "Unable to fetch group information.",
-                    threadID,
-                    undefined,
-                    event.messageID
-                );
-            }
-
-            const admins = threadInfo.adminIDs || [];
-            const isGroupAdmin = admins.some(
-                admin => admin.id === event.senderID
-            );
-
-            const botAdmins = config.adminBot || [];
-            const isBotAdmin = botAdmins.includes(event.senderID);
-
-            if (!isGroupAdmin && !isBotAdmin) {
-                return api.sendMessage(
-                    "You need to be a group admin to change the prefix.",
-                    threadID,
-                    undefined,
-                    event.messageID
-                );
-            }
-
-            const currentPrefix =
-                await threadsData.get(threadID, "data.prefix") ||
-                config.prefix;
-
-            const confirmText = [
-                "PREFIX CHANGE CONFIRMATION",
-                "",
-                `Old Prefix: ${currentPrefix}`,
-                `New Prefix: ${newPrefix}`,
-                "",
-                "React with 👍 to confirm."
-            ].join("\n");
-
-            const confirmMsg = await api.sendMessage(
-                confirmText,
-                threadID,
-                undefined,
-                event.messageID
-            );
-
-            if (!confirmMsg || !confirmMsg.messageID) return;
-
-            if (!global.GoatBot.onReaction) {
-                global.GoatBot.onReaction = [];
-            }
-
-            global.GoatBot.onReaction.push({
-                name: "prefix",
-                messageID: confirmMsg.messageID,
-                author: event.senderID,
-                newPrefix,
-                threadID
-            });
-
-            return;
-        }
-
-        if (isHandled(event)) return;
-
-        const threadPrefix = await threadsData.get(
-            threadID,
-            "data.prefix"
-        );
-
-        return api.sendMessage(
-            {
-                body: getPrefixInfo(threadPrefix)
-            },
-            threadID,
-            undefined,
-            event.messageID
-        );
-    },
-
-    onChat: async function ({ api, event, threadsData }) {
-        if (isHandled(event)) return;
-
-        const body = (event.body || "").trim().toLowerCase();
-
-        if (!["prefix", "prefix?", "pref", "pfx"].includes(body)) {
-            return;
-        }
-
-        const threadPrefix = await threadsData.get(
-            event.threadID,
-            "data.prefix"
-        );
-
-        return api.sendMessage(
-            {
-                body: getPrefixInfo(threadPrefix)
-            },
-            event.threadID,
-            undefined,
-            event.messageID
-        );
-    },
-
-    onReaction: async function ({ api, event, Reaction, threadsData }) {
-        const data = Reaction;
-
-        if (!data || data.name !== "prefix") return;
-        if (event.userID !== data.author) return;
-        if (event.threadID !== data.threadID) return;
-        if (event.reaction !== "👍") return;
-
-        try {
-            await threadsData.set(
-                data.threadID,
-                data.newPrefix,
-                "data.prefix"
-            );
-
-            await api.sendMessage(
-                `Prefix successfully changed to: ${data.newPrefix}`,
-                data.threadID
-            );
-        } catch (err) {
-            await api.sendMessage(
-                "Failed to update prefix.",
-                data.threadID
-            );
-        }
-
-        const index = global.GoatBot.onReaction.findIndex(
-            item => item.messageID === data.messageID
-        );
-
-        if (index !== -1) {
-            global.GoatBot.onReaction.splice(index, 1);
-        }
+  config: {
+    name: "prefix",
+    version: "2.4.4",
+    author: "APON | Edited by AI",
+    countDown: 3,
+    role: 0,
+    shortDescription: { en: "Change & show bot prefix" },
+    longDescription: { en: "View current system/group prefix with video animation." },
+    category: "system",
+    guide: { en: "{pn}\n{pn} <newPrefix>\n{pn} reset\n{pn} <newPrefix> -g" }
+  },
+  
+  langs: {
+    en: {
+      usage: "❌ Usage:\n• {pn} <newPrefix> (Change group prefix)\n• {pn} <newPrefix> -g (Change global prefix)\n• {pn} reset (Reset group prefix)",
+      reset: "✅ Group prefix reset successful!\n🔰 System prefix: %1",
+      onlyAdmin: "⛔ Only bot admins can change the global prefix.",
+      confirmGlobal: "⚙️ Global prefix change requested.\n👉 React to this message with any emoji to confirm.",
+      confirmThisThread: "🛠️ Group prefix change requested.\n👉 React to this message with any emoji to confirm.",
+      successGlobal: "✅ Global prefix successfully changed!\n🆕 New global prefix: %1",
+      successThisThread: "✅ Group prefix successfully changed!\n🆕 New group prefix: %1"
     }
+  },
+
+  onStart: async function ({ message, role, args, commandName, event, threadsData, getLang }) {
+    if (!args[0]) {
+      return this.showPrefixInfo({ event, message, threadsData });
+    }
+    
+    const videoStream = await getVideoStream(); // CHANGED
+
+    // 1. Reset Prefix
+    if (args[0].toLowerCase() === 'reset') {
+      await threadsData.set(event.threadID, null, "data.prefix");
+      return message.reply(getLang("reset", global.GoatBot.config.prefix));
+    }
+    
+    // 2. Set New Prefix
+    const newPrefix = args[0];
+    const setGlobal = args[1] === "-g";
+    
+    if (setGlobal && role < 2) {
+      return message.reply(getLang("onlyAdmin"));
+    }
+    
+    const confirmMsg = setGlobal ? getLang("confirmGlobal") : getLang("confirmThisThread");
+    const replyPayload = { body: confirmMsg };
+    if (videoStream) replyPayload.attachment = videoStream; // CHANGED
+    
+    return message.reply(replyPayload, (err, info) => {
+      if (err) return;
+      global.GoatBot.onReaction.set(info.messageID, { commandName, author: event.senderID, newPrefix, setGlobal });
+    });
+  },
+
+  onReaction: async function ({ event, message, threadsData, Reaction, getLang }) {
+    if (event.userID !== Reaction.author) return;
+    global.GoatBot.onReaction.delete(event.messageID);
+    
+    if (Reaction.setGlobal) {
+      global.GoatBot.config.prefix = Reaction.newPrefix;
+      fs.writeFileSync(
+        global.client.dirConfig, 
+        JSON.stringify(global.GoatBot.config, null, 2)
+      );
+      return message.reply(getLang("successGlobal", Reaction.newPrefix));
+    }
+    
+    await threadsData.set(event.threadID, Reaction.newPrefix, "data.prefix");
+    return message.reply(getLang("successThisThread", Reaction.newPrefix));
+  },
+
+  showPrefixInfo: async function ({ event, message, threadsData }) {
+    const videoStream = await getVideoStream(); // CHANGED
+    
+    const systemPrefix = global.GoatBot.config.prefix;
+    const groupPrefix = (await global.utils.getPrefix(event.threadID)) || systemPrefix;
+    const threadInfo = await threadsData.get(event.threadID);
+    const groupName = threadInfo?.threadName || "Unknown Group";
+    const time = moment().tz("Asia/Dhaka").format("hh:mm A");
+    const date = moment().tz("Asia/Dhaka").format("DD MMM YYYY");
+    
+    const replyPayload = {
+      body: `╭━━━〔 🤖 CHATBOT PREFIX 〕━━━╮
+│ 
+│ 🏷️ Group : ${groupName}
+│ 🔰 System : 『 ${systemPrefix} 』
+│ 💬 Group : 『 ${groupPrefix} 』
+│ ⏰ Time : ${time}
+│ 📅 Date : ${date}
+│ 👑 Owner : AKASH AHMED
+│ ⚡ Status : ONLINE
+│ 
+╰━━━〔 ✨ Powered by AKASH AHMED 〕━━━╯`
+    };
+    
+    if (videoStream) {
+      replyPayload.attachment = videoStream; // CHANGED
+    }
+    
+    return message.reply(replyPayload);
+  },
+
+  onChat: async function ({ event, message, threadsData }) {
+    if (!event.body || event.body.trim().toLowerCase() !== "prefix") return;
+    return this.showPrefixInfo({ event, message, threadsData });
+  }
 };

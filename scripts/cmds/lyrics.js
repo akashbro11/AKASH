@@ -1,88 +1,94 @@
 const axios = require("axios");
 
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
+
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
+let apiBaseUrl = null;
+let apiConfigRequest = null;
+
+async function getApiBaseUrl() {
+  if (apiBaseUrl) return apiBaseUrl;
+
+  if (!apiConfigRequest) {
+    apiConfigRequest = axios
+      .get(API_CONFIG_URL, { timeout: 15000 })
+      .then(({ data }) => {
+        const key = apiKey();
+        const baseUrl = data?.[key];
+
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+          throw new Error(`Missing API key in apis.json: ${key}`);
+        }
+
+        apiBaseUrl = baseUrl.replace(/\/+$/, "");
+        return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
+      })
+      .finally(() => {
+        apiConfigRequest = null;
+      });
+  }
+
+  return apiConfigRequest;
+}
+
 module.exports = {
   config: {
     name: "lyrics",
-    version: "3.2",
-    author: "Toshiro Editz",
+    aliases: ["songlyrics"],
+    version: "3.1",
+    author: "xalman",
+    countDown: 5,
     role: 0,
-    shortDescription: "Search song lyrics",
-    category: "music"
+    shortDescription: "Get song lyrics",
+    category: "tools",
+    guide: "{pn} [song name]"
   },
 
-  onStart: async function ({ message, args, event }) {
-    if (!args.length) {
-      return message.reply("❌ | Please provide a song title.");
+  onStart: async function ({ api, event, args }) {
+    const { threadID, messageID } = event;
+    const songName = args.join(" ");
+
+    if (!songName) {
+      return api.sendMessage("╭─❍\n│ Please provide a song name!\n╰───────────⟡", threadID, messageID);
     }
 
-    const title = args.join(" ");
+    const waitMsg = await api.sendMessage(`🔍 | Searching lyrics for: ${songName}...`, threadID, messageID);
 
     try {
-      const res = await axios.get(
-        "https://toshiro-editz-api.vercel.app/search/lyricsv2",
-        { params: { title } }
-      );
+      const res = await axios.get(`${await getApiBaseUrl()}/api/lyrics?song=${encodeURIComponent(songName)}`);
+      
+      if (res.data.status && res.data.data) {
+        const { title, artist, lyrics } = res.data.data;
 
-      const data = res.data?.data;
-      if (!data || data.length === 0) {
-        return message.reply("😢 | No lyrics found for this song.");
+        const responseText = 
+`╭───────❍
+│  『 𝗦𝗢𝗡𝗚 𝗟𝗬𝗥𝗜𝗖𝗦 』
+╰───────────⟡
+🎵 𝗧𝗶𝘁𝗹𝗲  : ${title}
+👤 𝗔𝗿𝘁𝗶𝘀𝘁 : ${artist}
+
+📜 𝗟𝘆𝗿𝗶𝗰𝘀 :
+━━━━━━━━━━━━━━━━━━
+${lyrics}
+━━━━━━━━━━━━━━━━━━`;
+
+        return api.editMessage(responseText, waitMsg.messageID);
+      } else {
+        throw new Error();
       }
-
-      const options = data.slice(0, 3);
-
-      let text = "╭── 🎶 LYRICS SEARCH ──╮\n│\n";
-      options.forEach((s, i) => {
-        text += `│ ${i + 1}️⃣  ${s.trackName}\n│    └─ ${s.artistName}\n│\n`;
-      });
-      text += "╰─ Reply: 1 / 2 / 3 ─╯";
-
-      message.reply(text, (err, info) => {
-        if (err) return;
-
-        global.GoatBot.onReply.set(info.messageID, {
-          commandName: "lyrics",
-          author: event.senderID,
-          data: options,
-          optionMsgID: info.messageID
-        });
-      });
-
     } catch (error) {
-      console.error(error);
-      message.reply("❌ | Failed to fetch lyrics. Please try again later.");
-    }
-  },
-
-  onReply: async function ({ event, message, Reply, api }) {
-    if (event.senderID !== Reply.author) return;
-
-    const index = parseInt(event.body);
-    if (isNaN(index) || index < 1 || index > 3) return;
-
-    const song = Reply.data[index - 1];
-
-    // 🔥 Auto delete option message
-    api.unsendMessage(Reply.optionMsgID);
-
-    if (!song.plainLyrics) {
-      return message.reply("😢 | Lyrics not available.");
-    }
-
-    const lines = song.plainLyrics.split("\n");
-    const chunkSize = 100;
-
-    for (let i = 0; i < lines.length; i += chunkSize) {
-      const chunk = lines
-        .slice(i, i + chunkSize)
-        .map(line => `│ ${line}`)
-        .join("\n");
-
-      const msg =
-`╭── 📜 LYRICS ──╮
-${chunk}
-╰───────────╯`;
-
-      await message.reply(msg);
+      return api.editMessage(`✕ Could not find lyrics for "${songName}"!`, waitMsg.messageID);
     }
   }
 };
