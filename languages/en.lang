@@ -1,155 +1,155 @@
 # index.js
-Goat.newVersionDetected=𝒀𝒐𝒖 𝒂𝒓𝒆 𝒖𝒔𝒊𝒏𝒈 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 %1, 𝒕𝒉𝒆 𝒍𝒂𝒕𝒆𝒔𝒕 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 𝒊𝒔 %2. 𝑷𝒍𝒆𝒂𝒔𝒆 𝒖𝒑𝒅𝒂𝒕𝒆 𝒕𝒐 𝒖𝒔𝒆 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒃𝒆𝒕𝒕𝒆𝒓 𝒃𝒚 𝒕𝒚𝒑𝒊𝒏𝒈 𝒊𝒏𝒕𝒐 𝒕𝒉𝒆 𝒄𝒐𝒏𝒔𝒐𝒍𝒆/𝒄𝒎𝒅 𝒄𝒐𝒎𝒎𝒂𝒏𝒅: %3
-Goat.autoRestart1=𝑩𝒐𝒕 𝒘𝒊𝒍𝒍 𝒂𝒖𝒕𝒐 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒊𝒏 %1
-Goat.autoRestart2=𝑩𝒐𝒕 𝒘𝒊𝒍𝒍 𝒂𝒖𝒕𝒐 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒃𝒚 𝒄𝒓𝒐𝒏 𝒋𝒐𝒃: %1
-Goat.googleApiTokenExpired=𝑮𝒐𝒐𝒈𝒍𝒆 𝑨𝑷𝑰 𝒓𝒆𝒇𝒓𝒆𝒔𝒉 𝒕𝒐𝒌𝒆𝒏 𝒉𝒂𝒔 𝒆𝒙𝒑𝒊𝒓𝒆𝒅 𝒐𝒓 𝒃𝒆𝒆𝒏 𝒓𝒆𝒗𝒐𝒌𝒆𝒅, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒈𝒆𝒕 𝒂 𝒏𝒆𝒘 𝒕𝒐𝒌𝒆𝒏 𝒂𝒕 https://developers.google.com/oauthplayground/
+Goat.newVersionDetected=ʏᴏᴜ ᴀʀᴇ ᴜຮɪɴɢ ᴠᴇʀຮɪᴏɴ %1, ᴛʜᴇ ʟᴀᴛᴇຮᴛ ᴠᴇʀຮɪᴏɴ ɪຮ %2. ᴘʟᴇᴀຮᴇ ᴜᴘᴅᴀᴛᴇ ᴛᴏ ᴜຮᴇ ᴛʜᴇ ʙᴏᴛ ʙᴇᴛᴛᴇʀ ʙʏ ᴛʏᴘɪɴɢ ɪɴᴛᴏ ᴛʜᴇ ᴄᴏɴຮᴏʟᴇ/ᴄᴍᴅ ᴄᴏᴍᴍᴀɴᴅ: %3
+Goat.autoRestart1=ʙᴏᴛ ᴡɪʟʟ ᴀᴜᴛᴏ ʀᴇຮᴛᴀʀᴛ ɪɴ %1
+Goat.autoRestart2=ʙᴏᴛ ᴡɪʟʟ ᴀᴜᴛᴏ ʀᴇຮᴛᴀʀᴛ ʙʏ ᴄʀᴏɴ ᴊᴏʙ: %1
+Goat.googleApiTokenExpired=ɢᴏᴏɢʟᴇ ᴀᴘɪ ʀᴇꜰʀᴇຮʜ ᴛᴏᴋᴇɴ ʜᴀຮ ᴇхᴘɪʀᴇᴅ ᴏʀ ʙᴇᴇɴ ʀᴇᴠᴏᴋᴇᴅ, ᴘʟᴇᴀຮᴇ ɢᴇᴛ ᴀ ɴᴇᴡ ᴛᴏᴋᴇɴ ᴀᴛ https://developers.google.com/oauthplayground/
 
 # bot/login/login.js
-login.currentlyLogged=𝑳𝒐𝒈𝒊𝒏 𝒊𝒏 𝒑𝒓𝒐𝒈𝒓𝒆𝒔𝒔
-login.notFoundDirAccount=𝑪𝒂𝒏𝒏𝒐𝒕 𝒇𝒊𝒏𝒅 𝒇𝒊𝒍𝒆 %1
-login.loginToken=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒂𝒄𝒄𝒆𝒔𝒔 𝒕𝒐𝒌𝒆𝒏
-login.loginCookieString=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒔𝒕𝒓𝒊𝒏𝒈
-login.loginCookieNetscape=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒏𝒆𝒕𝒔𝒄𝒂𝒑𝒆
-login.loginCookieArray=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒂𝒓𝒓𝒂𝒚
-login.loginPassword=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒆𝒎𝒂𝒊𝒍 & 𝒑𝒂𝒔𝒔𝒘𝒐𝒓𝒅...
-login.accountError=𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒕𝒉𝒆 𝒇𝒖𝒍𝒍 𝒑𝒆𝒓𝒎𝒊𝒔𝒔𝒊𝒐𝒏 𝒕𝒐𝒌𝒆𝒏 𝒊𝒏 𝒕𝒉𝒆 𝒇𝒐𝒓𝒎 𝒐𝒇 %1 𝒐𝒓 𝒄𝒐𝒐𝒌𝒊𝒆 𝒊𝒏 𝒕𝒉𝒆 𝒇𝒐𝒓𝒎 𝒐𝒇 𝒔𝒕𝒓𝒊𝒏𝒈 %2 𝒐𝒓 𝒄𝒐𝒐𝒌𝒊𝒆 𝒊𝒏 𝒕𝒉𝒆 𝒇𝒐𝒓𝒎 𝒐𝒇 𝒂𝒓𝒓𝒂𝒚:\n[\n  { name: %3, value: %4 },\n  { name: %5, value: %6 }\n]\n 𝒐𝒓\n[\n  { key: %3, value: %4 },\n  { key: %5, value: %6 }\n]\n𝒊𝒏𝒕𝒐 𝒕𝒉𝒆 𝒇𝒊𝒍𝒆 %7
-login.cannotFindAccount=𝑪𝒂𝒏𝒏𝒐𝒕 𝒇𝒊𝒏𝒅 𝒇𝒂𝒄𝒆𝒃𝒐𝒐𝒌 𝒂𝒄𝒄𝒐𝒖𝒏𝒕, 𝒄𝒉𝒐𝒐𝒔𝒆 𝒐𝒏𝒆 𝒐𝒇 𝒕𝒉𝒆 𝒇𝒐𝒍𝒍𝒐𝒘𝒊𝒏𝒈 𝒐𝒑𝒕𝒊𝒐𝒏𝒔 (𝒆𝒏𝒕𝒆𝒓 𝒕𝒉𝒆 𝒏𝒖𝒎𝒃𝒆𝒓 𝒕𝒐 𝒄𝒉𝒐𝒐𝒔𝒆 𝒐𝒓 𝒑𝒓𝒆𝒔𝒔 𝒅𝒐𝒘𝒏 𝒂𝒏𝒅 𝒖𝒑 𝒕𝒐 𝒄𝒉𝒐𝒐𝒔𝒆 𝒂𝒏𝒅 𝒆𝒏𝒕𝒆𝒓 𝒕𝒐 𝒄𝒐𝒏𝒇𝒊𝒓𝒎):
-login.chooseAccount=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒆𝒎𝒂𝒊𝒍 𝒂𝒏𝒅 𝒑𝒂𝒔𝒔𝒘𝒐𝒓𝒅
-login.chooseToken=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒕𝒐𝒌𝒆𝒏 𝒇𝒖𝒍𝒍 𝒑𝒆𝒓𝒎𝒊𝒔𝒔𝒊𝒐𝒏
-login.chooseCookieString=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒔𝒕𝒓𝒊𝒏𝒈
-login.chooseCookieArray=𝑳𝒐𝒈𝒊𝒏 𝒘𝒊𝒕𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒂𝒓𝒓𝒂𝒚
-login.loginWith=𝒀𝒐𝒖 𝒄𝒉𝒐𝒐𝒔𝒆 𝒕𝒐 %1
-login.inputEmail=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒚𝒐𝒖𝒓 𝒆𝒎𝒂𝒊𝒍 (𝒊𝒅) 𝒐𝒓 𝒑𝒉𝒐𝒏𝒆 𝒏𝒖𝒎𝒃𝒆𝒓 𝒇𝒂𝒄𝒆𝒃𝒐𝒐𝒌 𝒂𝒄𝒄𝒐𝒖𝒏𝒕:
-login.inputPassword=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒚𝒐𝒖𝒓 𝒑𝒂𝒔𝒔𝒘𝒐𝒓𝒅:
-login.input2FA=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒕𝒉𝒆 2𝑭𝑨 𝒄𝒐𝒅𝒆 (𝒍𝒆𝒂𝒗𝒆 𝒃𝒍𝒂𝒏𝒌 𝒊𝒇 𝒚𝒐𝒖 𝒅𝒐𝒏'𝒕 𝒉𝒂𝒗𝒆 2𝑭𝑨 𝒆𝒏𝒂𝒃𝒍𝒆𝒅):
-login.inputToken=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒚𝒐𝒖𝒓 𝒕𝒐𝒌𝒆𝒏 𝒇𝒖𝒍𝒍 𝒑𝒆𝒓𝒎𝒊𝒔𝒔𝒊𝒐𝒏 (𝒔𝒕𝒂𝒓𝒕 𝒘𝒊𝒕 EAAAA):
-login.inputCookieString=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒚𝒐𝒖𝒓 𝒄𝒐𝒐𝒌𝒊𝒆 𝒔𝒕𝒓𝒊𝒏𝒈:
-login.inputCookieArray=> 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒚𝒐𝒖𝒓 𝒄𝒐𝒐𝒌𝒊𝒆 𝒂𝒓𝒓𝒂𝒚:
-login.refreshCookie=𝑹𝒆𝒇𝒓𝒆𝒔𝒉𝒊𝒏𝒈 𝒄𝒐𝒐𝒌𝒊𝒆...
-login.refreshCookieError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒓𝒆𝒇𝒓𝒆𝒔𝒉𝒊𝒏𝒈 𝒕𝒉𝒆 𝒄𝒐𝒐𝒌𝒊𝒆
-login.refreshCookieSuccess=𝑹𝒆𝒇𝒓𝒆𝒔𝒉𝒆𝒅 𝒄𝒐𝒐𝒌𝒊𝒆 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚, 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒕𝒐 𝒖𝒔𝒆 𝒕𝒉𝒆 𝒏𝒆𝒘 𝒄𝒐𝒐𝒌𝒊𝒆
-login.refreshCookieWarning=𝒀𝒐𝒖 𝒉𝒂𝒗𝒆 𝒆𝒏𝒂𝒃𝒍𝒆𝒅 𝒕𝒉𝒆 𝒂𝒖𝒕𝒐 𝒓𝒆𝒇𝒓𝒆𝒔𝒉 𝒄𝒐𝒐𝒌𝒊𝒆 𝒎𝒐𝒅𝒆, 𝒃𝒖𝒕 𝒚𝒐𝒖 𝒉𝒂𝒗𝒆 𝒏𝒐𝒕 𝒄𝒐𝒏𝒇𝒊𝒈𝒖𝒓𝒆𝒅 𝒆𝒎𝒂𝒊𝒍 𝒂𝒏𝒅 𝒑𝒂𝒔𝒔𝒘𝒐𝒓𝒅 𝒊𝒏 𝒕𝒉𝒆 𝒇𝒊𝒍𝒆 config.json
-login.tokenError=𝑻𝒐𝒌𝒆𝒏 𝒊𝒔 𝒊𝒏𝒗𝒂𝒍𝒊𝒅 𝒐𝒓 𝒆𝒙𝒑𝒊𝒓𝒆𝒅. 𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒕𝒉𝒆 𝒇𝒖𝒍𝒍 𝒑𝒆𝒓𝒎𝒊𝒔𝒔𝒊𝒐𝒏 𝒕𝒐𝒌𝒆𝒏 𝒊𝒏 𝒕𝒉𝒆 𝒇𝒐𝒓𝒎 𝒐𝒇 %1 𝒊𝒏𝒕𝒐 𝒕𝒉𝒆 𝒇𝒊𝒍𝒆 %2
-login.cookieError=𝑪𝒐𝒐𝒌𝒊𝒆 𝒊𝒔 𝒊𝒏𝒗𝒂𝒍𝒊𝒅 𝒐𝒓 𝒆𝒙𝒑𝒊𝒓𝒆𝒅.
-login.loginPasswordError=𝑬𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒍𝒐𝒈𝒈𝒊𝒏𝒈 𝒊𝒏 𝒘𝒊𝒕𝒉 𝒆𝒎𝒂𝒊𝒍 & 𝒑𝒂𝒔𝒔𝒘𝒐𝒓𝒅 𝒊𝒏 config.json
-login.loginSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍 𝒍𝒐𝒈𝒊𝒏
-login.loginError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒊𝒍𝒆 𝒔𝒊𝒈𝒏𝒊𝒏𝒈 𝒊𝒏
-login.openDashboardSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒐𝒑𝒆𝒏𝒆𝒅 𝒃𝒐𝒕 𝒎𝒂𝒏𝒂𝒈𝒆𝒎𝒆𝒏𝒕 𝒑𝒂𝒈𝒆
-login.openDashboardError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒐𝒑𝒆𝒏𝒊𝒏𝒈 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒎𝒂𝒏𝒂𝒈𝒆𝒎𝒆𝒏𝒕 𝒑𝒂𝒈𝒆
-login.changeGbanData=𝑫𝑨𝑻𝑨 𝑯𝑨𝑺 𝑩𝑬𝑬𝑵 𝑪𝑯𝑨𝑵𝑮𝑬𝑫, 𝑰𝑻 𝑰𝑺 𝑪𝑼𝑹𝑹𝑬𝑵𝑻𝑳𝒀 𝑰𝑴𝑷𝑶𝑺𝑺𝑰𝑩𝑳𝑬 𝑻𝑶 𝑳𝑨𝑼𝑵𝑪𝑯 𝑨 𝑩𝑶𝑻
-login.errorNoti=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒓𝒆𝒕𝒓𝒊𝒆𝒗𝒊𝒏𝒈 𝒕𝒉𝒆 𝒎𝒆𝒔𝒔𝒂𝒈𝒆
-login.refreshFbstateSuccess=𝑹𝒆𝒇𝒓𝒆𝒔𝒉𝒆𝒅 %1 𝒇𝒊𝒍𝒆
-login.refreshFbstateError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒓𝒆𝒇𝒓𝒆𝒔𝒉𝒊𝒏𝒈 𝒕𝒉𝒆 %1 𝒇𝒊𝒍𝒆
-login.youAreBanned=𝒀𝒐𝒖 𝒉𝒂𝒗𝒆 𝒃𝒆𝒆𝒏 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒕𝒉𝒆 𝑮𝒐𝒂𝒕-𝑩𝒐𝒕 𝒑𝒓𝒐𝒋𝒆𝒄𝒕
-login.runBot=𝑳𝒂𝒖𝒏𝒄𝒉 𝒃𝒐𝒕 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚, 𝒔𝒕𝒂𝒓𝒕 𝒓𝒆𝒄𝒆𝒊𝒗𝒊𝒏𝒈 𝒎𝒆𝒔𝒔𝒂𝒈𝒆𝒔 𝒇𝒓𝒐𝒎 𝒖𝒔𝒆𝒓𝒔
-login.notLoggedIn=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒄𝒉𝒆𝒄𝒌 𝒚𝒐𝒖𝒓 𝑭𝒂𝒄𝒆𝒃𝒐𝒐𝒌 𝒂𝒄𝒄𝒐𝒖𝒏𝒕 𝒂𝒈𝒂𝒊𝒏
-login.callBackError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒄𝒂𝒍𝒍𝒃𝒂𝒄𝒌 𝒍𝒊𝒔𝒕𝒆𝒏𝑴𝒒𝒕𝒕
-login.userBanned=𝒀𝒐𝒖'𝒗𝒆 𝒃𝒆𝒆𝒏 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒖𝒔𝒊𝒏𝒈 𝒂 𝒃𝒐𝒕!!
-login.checkGbanError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒊𝒍𝒆 𝒄𝒉𝒆𝒄𝒌𝒊𝒏𝒈 𝑮𝑩𝑨𝑵, 𝒕𝒓𝒚 𝒖𝒑𝒅𝒂𝒕𝒆 𝒔𝒐𝒖𝒓𝒄𝒆 𝒕𝒐 𝒍𝒂𝒕𝒆𝒔𝒕 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 (𝒐𝒑𝒆𝒏 𝒄𝒎𝒅 𝒂𝒏𝒅 𝒕𝒚𝒑𝒆: node update)
-login.gbanMessage=𝒀𝒐𝒖 𝒉𝒂𝒗𝒆 𝒃𝒆𝒆𝒏 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒕𝒉𝒆 𝑮𝒐𝒂𝒕-𝑩𝒐𝒕 𝒑𝒓𝒐𝒋𝒆𝒄𝒕 𝒐𝒏 %1 𝒇𝒐𝒓 𝒕𝒉𝒆 𝒓𝒆𝒂𝒔𝒐𝒏: %2\n» 𝑻𝒊𝒎𝒆: %3
-login.gbanMessageToDate=𝒀𝒐𝒖 𝒉𝒂𝒗𝒆 𝒃𝒆𝒆𝒏 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒕𝒉𝒆 𝑮𝒐𝒂𝒕-𝑩𝒐𝒕 𝒑𝒓𝒐𝒋𝒆𝒄𝒕 𝒐𝒏 %1 𝒇𝒐𝒓 𝒕𝒉𝒆 𝒓𝒆𝒂𝒔𝒐𝒏: %2\n» 𝑻𝒊𝒎𝒆: %3\n» 𝑻𝒐 𝒅𝒂𝒕𝒆: %4
-login.gbanAdminMessage=𝑼𝒔𝒆𝒓 %1 𝒉𝒂𝒔 𝒃𝒆𝒆𝒏 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒕𝒉𝒆 𝑮𝒐𝒂𝒕-𝑩𝒐𝒕 𝒑𝒓𝒐𝒋𝒆𝒄𝒕 𝒐𝒏 %2 𝒇𝒐𝒓 𝒕𝒉𝒆 𝒓𝒆𝒂𝒔𝒐𝒏: %3
-login.openServerUptimeSuccess=🚀 𝑶𝒑𝒆𝒏𝒆𝒅 𝒖𝒑𝒕𝒊𝒎𝒆 𝒔𝒆𝒓𝒗𝒆𝒓: %1
-login.openServerUptimeError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒉𝒂𝒔 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅, 𝒄𝒂𝒏𝒏𝒐𝒕 𝒐𝒑𝒆𝒏 𝒔𝒆𝒓𝒗𝒆𝒓 𝒖𝒑𝒕𝒊𝒎𝒆
-login.restartListenMessage=𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒆𝒏𝒂𝒃𝒍𝒆𝒅 𝒆𝒗𝒆𝒓𝒚 %1
-login.stopRestartListenMessage=𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒅𝒊𝒔𝒂𝒃𝒍𝒆𝒅
-login.restartListenMessageError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒓𝒆𝒔𝒕𝒂𝒓𝒕𝒊𝒏𝒈 𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻
-login.restartListenMessage2=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒓𝒆𝒔𝒕𝒂𝒓𝒕𝒆𝒅 𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻
-login.refreshCookieAfter=𝑹𝒆𝒇𝒓𝒆𝒔𝒉𝒊𝒏𝒈 𝒄𝒐𝒐𝒌𝒊𝒆 𝒂𝒇𝒕𝒆𝒓 %1
-login.listenMqttClose=𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻 𝒄𝒍𝒐𝒔𝒆𝒅
-login.listenMqttCloseByUser=𝑳𝒊𝒔𝒕𝒆𝒏𝑴𝑸𝑻𝑻 𝒄𝒍𝒐𝒔𝒆𝒅 𝒃𝒚 𝒖𝒔𝒆𝒓
-login.retryCheckLiveCookie=𝑹𝒆𝒕𝒓𝒚𝒊𝒏𝒈 𝒕𝒐 𝒄𝒉𝒆𝒄𝒌 𝒄𝒐𝒐𝒌𝒊𝒆... %1
-login.startBotSuccess=𝑩𝒐𝒕 𝒉𝒂𝒔 𝒃𝒆𝒆𝒏 𝒔𝒕𝒂𝒓𝒕𝒆𝒅 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚, 𝒔𝒕𝒂𝒓𝒕 𝒓𝒆𝒄𝒆𝒊𝒗𝒊𝒏𝒈 𝒎𝒆𝒔𝒔𝒂𝒈𝒆𝒔 𝒇𝒓𝒐𝒎 𝒖𝒔𝒆𝒓𝒔
+login.currentlyLogged=ʟᴏɢɪɴ ɪɴ ᴘʀᴏɢʀᴇຮຮ
+login.notFoundDirAccount=ᴄᴀɴɴᴏᴛ ꜰɪɴᴅ ꜰɪʟᴇ %1
+login.loginToken=ʟᴏɢɪɴ ᴡɪᴛʜ ᴀᴄᴄᴇຮຮ ᴛᴏᴋᴇɴ
+login.loginCookieString=ʟᴏɢɪɴ ᴡɪᴛʜ ᴄᴏᴏᴋɪᴇ ຮᴛʀɪɴɢ
+login.loginCookieNetscape=ʟᴏɢɪɴ ᴡɪᴛʜ ᴄᴏᴏᴋɪᴇ ɴᴇᴛຮᴄᴀᴘᴇ
+login.loginCookieArray=ʟᴏɢɪɴ ᴡɪᴛʜ ᴄᴏᴏᴋɪᴇ ᴀʀʀᴀʏ
+login.loginPassword=ʟᴏɢɪɴ ᴡɪᴛʜ ᴇᴍᴀɪʟ & ᴘᴀຮຮᴡᴏʀᴅ...
+login.accountError=ᴘʟᴇᴀຮᴇ ᴇɴᴛᴇʀ ᴛʜᴇ ꜰᴜʟʟ ᴘᴇʀᴍɪຮຮɪᴏɴ ᴛᴏᴋᴇɴ ɪɴ ᴛʜᴇ ꜰᴏʀᴍ ᴏꜰ %1 ᴏʀ ᴄᴏᴏᴋɪᴇ ɪɴ ᴛʜᴇ ꜰᴏʀᴍ ᴏꜰ ຮᴛʀɪɴɢ %2 ᴏʀ ᴄᴏᴏᴋɪᴇ ɪɴ ᴛʜᴇ ꜰᴏʀᴍ ᴏꜰ ᴀʀʀᴀʏ:\n[\n  { name: %3, value: %4 },\n  { name: %5, value: %6 }\n]\n ᴏʀ\n[\n  { key: %3, value: %4 },\n  { key: %5, value: %6 }\n]\nɪɴᴛᴏ ᴛʜᴇ ꜰɪʟᴇ %7
+login.cannotFindAccount=ᴄᴀɴɴᴏᴛ ꜰɪɴᴅ ꜰᴀᴄᴇʙᴏᴏᴋ ᴀᴄᴄᴏᴜɴᴛ, ᴄʜᴏᴏຮᴇ ᴏɴᴇ ᴏꜰ ᴛʜᴇ ꜰᴏʟʟᴏᴡɪɴɢ ᴏᴘᴛɪᴏɴຮ (ᴇɴᴛᴇʀ ᴛʜᴇ ɴᴜᴍʙᴇʀ ᴛᴏ ᴄʜᴏᴏຮᴇ ᴏʀ ᴘʀᴇຮຮ ᴅᴏᴡɴ ᴀɴᴅ ᴜᴘ ᴛᴏ ᴄʜᴏᴏຮᴇ ᴀɴᴅ ᴇɴᴛᴇʀ ᴛᴏ ᴄᴏɴꜰɪʀᴍ):
+login.chooseAccount=ʟᴏɢɪɴ ᴡɪᴛʜ ᴇᴍᴀɪʟ ᴀɴᴅ ᴘᴀຮຮᴡᴏʀᴅ
+login.chooseToken=ʟᴏɢɪɴ ᴡɪᴛʜ ᴛᴏᴋᴇɴ ꜰᴜʟʟ ᴘᴇʀᴍɪຮຮɪᴏɴ
+login.chooseCookieString=ʟᴏɢɪɴ ᴡɪᴛʜ ᴄᴏᴏᴋɪᴇ ຮᴛʀɪɴɢ
+login.chooseCookieArray=ʟᴏɢɪɴ ᴡɪᴛʜ ᴄᴏᴏᴋɪᴇ ᴀʀʀᴀʏ
+login.loginWith=ʏᴏᴜ ᴄʜᴏᴏຮᴇ ᴛᴏ %1
+login.inputEmail=> ᴘʟᴇᴀຮᴇ ᴇɴᴛᴇʀ ʏᴏᴜʀ ᴇᴍᴀɪʟ (ɪᴅ) ᴏʀ ᴘʜᴏɴᴇ ɴᴜᴍʙᴇʀ ꜰᴀᴄᴇʙᴏᴏᴋ ᴀᴄᴄᴏᴜɴᴛ:
+login.inputPassword=> ᴘʟᴇᴀຮᴇ ᴇɴᴛᴇʀ ʏᴏᴜʀ ᴘᴀຮຮᴡᴏʀᴅ:
+login.input2FA=> ᴘʟᴇᴀຮᴇ ᴇɴᴛᴇʀ ᴛʜᴇ 2ꜰᴀ ᴄᴏᴅᴇ (ʟᴇᴀᴠᴇ ʙʟᴀɴᴋ ɪꜰ ʏᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ 2ꜰᴀ ᴇɴᴀʙʟᴇᴅ):
+login.inputToken=> ᴘʟᴇᴀຮᴇ ᴇɴᴛᴇʀ ʏᴏᴜʀ ᴛᴏᴋᴇɴ ꜰᴜʟʟ ᴘᴇʀᴍɪຮຮɪᴏɴ (ຮᴛᴀʀᴛ ᴡɪᴛ EAAAA):
+login.inputCookieString=> ᴘʟᴇᴀຮᴇ ᴇɴᴛᴇʀ ʏᴏᴜʀ ᴄᴏᴏᴋɪᴇ ຮᴛʀɪɴɢ:
+login.inputCookieArray=> ᴘʟᴇᴀຮᴇ ᴇɴᴛᴇʀ ʏᴏᴜʀ ᴄᴏᴏᴋɪᴇ ᴀʀʀᴀʏ:
+login.refreshCookie=ʀᴇꜰʀᴇຮʜɪɴɢ ᴄᴏᴏᴋɪᴇ...
+login.refreshCookieError=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜᴇɴ ʀᴇꜰʀᴇຮʜɪɴɢ ᴛʜᴇ ᴄᴏᴏᴋɪᴇ
+login.refreshCookieSuccess=ʀᴇꜰʀᴇຮʜᴇᴅ ᴄᴏᴏᴋɪᴇ ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ, ʀᴇຮᴛᴀʀᴛ ᴛʜᴇ ʙᴏᴛ ᴛᴏ ᴜຮᴇ ᴛʜᴇ ɴᴇᴡ ᴄᴏᴏᴋɪᴇ
+login.refreshCookieWarning=ʏᴏᴜ ʜᴀᴠᴇ ᴇɴᴀʙʟᴇᴅ ᴛʜᴇ ᴀᴜᴛᴏ ʀᴇꜰʀᴇຮʜ ᴄᴏᴏᴋɪᴇ ᴍᴏᴅᴇ, ʙᴜᴛ ʏᴏᴜ ʜᴀᴠᴇ ɴᴏᴛ ᴄᴏɴꜰɪɢᴜʀᴇᴅ ᴇᴍᴀɪʟ ᴀɴᴅ ᴘᴀຮຮᴡᴏʀᴅ ɪɴ ᴛʜᴇ ꜰɪʟᴇ config.json
+login.tokenError=Ꭲᴏᴋᴇɴ ɪຮ ɪɴᴠᴀʟɪᴅ ᴏʀ ᴇхᴘɪʀᴇᴅ. ᴘʟᴇᴀຮᴇ ᴇɴᴛᴇʀ ᴛʜᴇ ꜰᴜʟʟ ᴘᴇʀᴍɪຮຮɪᴏɴ ᴛᴏᴋᴇɴ ɪɴ ᴛʜᴇ ꜰᴏʀᴍ ᴏꜰ %1 ɪɴᴛᴏ ᴛʜᴇ ꜰɪʟᴇ %2
+login.cookieError=ᴄᴏᴏᴋɪᴇ ɪຮ ɪɴᴠᴀʟɪᴅ ᴏʀ ᴇхᴘɪʀᴇᴅ.
+login.loginPasswordError=ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜᴇɴ ʟᴏɢɢɪɴɢ ɪɴ ᴡɪᴛʜ ᴇᴍᴀɪʟ & ᴘᴀຮຮᴡᴏʀᴅ ɪɴ config.json
+login.loginSuccess=ຮᴜᴄᴄᴇຮຮꜰᴜʟ ʟᴏɢɪɴ
+login.loginError=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜɪʟᴇ ຮɪɢɴɪɴɢ ɪɴ
+login.openDashboardSuccess=ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ ᴏᴘᴇɴᴇᴅ ʙᴏᴛ ᴍᴀɴᴀɢᴇᴍᴇɴᴛ ᴘᴀɢᴇ
+login.openDashboardError=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜᴇɴ ᴏᴘᴇɴɪɴɢ ᴛʜᴇ ʙᴏᴛ ᴍᴀɴᴀɢᴇᴍᴇɴᴛ ᴘᴀɢᴇ
+login.changeGbanData=ᴅᴀᴛᴀ ʜᴀຮ ʙᴇᴇɴ ᴄʜᴀɴɢᴇᴅ, ɪᴛ ɪຮ ᴄᴜʀʀᴇɴᴛʟʏ ɪᴍᴘᴏຮຮɪʙʟᴇ ᴛᴏ ʟᴀᴜɴᴄʜ ᴀ ʙᴏᴛ
+login.errorNoti=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜᴇɴ ʀᴇᴛʀɪᴇᴠɪɴɢ ᴛʜᴇ ᴍᴇຮຮᴀɢᴇ
+login.refreshFbstateSuccess=ʀᴇꜰʀᴇຮʜᴇᴅ %1 ꜰɪʟᴇ
+login.refreshFbstateError=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜᴇɴ ʀᴇꜰʀᴇຮʜɪɴɢ ᴛʜᴇ %1 ꜰɪʟᴇ
+login.youAreBanned=ʏᴏᴜ ʜᴀᴠᴇ ʙᴇᴇɴ ʙᴀɴɴᴇᴅ ꜰʀᴏᴍ ᴛʜᴇ ɢᴏᴀᴛ-ʙᴏᴛ ᴘʀᴏᴊᴇᴄᴛ
+login.runBot=ʟᴀᴜɴᴄʜ ʙᴏᴛ ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ, ຮᴛᴀʀᴛ ʀᴇᴄᴇɪᴠɪɴɢ ᴍᴇຮຮᴀɢᴇຮ ꜰʀᴏᴍ ᴜຮᴇʀຮ
+login.notLoggedIn=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ, ᴘʟᴇᴀຮᴇ ᴄʜᴇᴄᴋ ʏᴏᴜʀ ꜰᴀᴄᴇʙᴏᴏᴋ ᴀᴄᴄᴏᴜɴᴛ ᴀɢᴀɪɴ
+login.callBackError=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜᴇɴ ᴄᴀʟʟʙᴀᴄᴋ ʟɪຮᴛᴇɴᴍǫᴛᴛ
+login.userBanned=ʏᴏᴜ'ᴠᴇ ʙᴇᴇɴ ʙᴀɴɴᴇᴅ ꜰʀᴏᴍ ᴜຮɪɴɢ ᴀ ʙᴏᴛ!!
+login.checkGbanError=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜɪʟᴇ ᴄʜᴇᴄᴋɪɴɢ ɢʙᴀɴ, ᴛʀʏ ᴜᴘᴅᴀᴛᴇ ຮᴏᴜʀᴄᴇ ᴛᴏ ʟᴀᴛᴇຮᴛ ᴠᴇʀຮɪᴏɴ (ᴏᴘᴇɴ ᴄᴍᴅ ᴀɴᴅ ᴛʏᴘᴇ: node update)
+login.gbanMessage=ʏᴏᴜ ʜᴀᴠᴇ ʙᴇᴇɴ ʙᴀɴɴᴇᴅ ꜰʀᴏᴍ ᴛʜᴇ ɢᴏᴀᴛ-ʙᴏᴛ ᴘʀᴏᴊᴇᴄᴛ ᴏɴ %1 ꜰᴏʀ ᴛʜᴇ ʀᴇᴀຮᴏɴ: %2\n» Ꭲɪᴍᴇ: %3
+login.gbanMessageToDate=ʏᴏᴜ ʜᴀᴠᴇ ʙᴇᴇɴ ʙᴀɴɴᴇᴅ ꜰʀᴏᴍ ᴛʜᴇ ɢᴏᴀᴛ-ʙᴏᴛ ᴘʀᴏᴊᴇᴄᴛ ᴏɴ %1 ꜰᴏʀ ᴛʜᴇ ʀᴇᴀຮᴏɴ: %2\n» Ꭲɪᴍᴇ: %3\n» Ꭲᴏ ᴅᴀᴛᴇ: %4
+login.gbanAdminMessage=ᴜຮᴇʀ %1 ʜᴀຮ ʙᴇᴇɴ ʙᴀɴɴᴇᴅ ꜰʀᴏᴍ ᴛʜᴇ ɢᴏᴀᴛ-ʙᴏᴛ ᴘʀᴏᴊᴇᴄᴛ ᴏɴ %2 ꜰᴏʀ ᴛʜᴇ ʀᴇᴀຮᴏɴ: %3
+login.openServerUptimeSuccess=🚀 ᴏᴘᴇɴᴇᴅ ᴜᴘᴛɪᴍᴇ ຮᴇʀᴠᴇʀ: %1
+login.openServerUptimeError=ᴀɴ ᴇʀʀᴏʀ ʜᴀຮ ᴏᴄᴄᴜʀʀᴇᴅ, ᴄᴀɴɴᴏᴛ ᴏᴘᴇɴ ຮᴇʀᴠᴇʀ ᴜᴘᴛɪᴍᴇ
+login.restartListenMessage=ʟɪຮᴛᴇɴᴍǫᴛᴛ ʀᴇຮᴛᴀʀᴛ ᴇɴᴀʙʟᴇᴅ ᴇᴠᴇʀʏ %1
+login.stopRestartListenMessage=ʟɪຮᴛᴇɴᴍǫᴛᴛ ʀᴇຮᴛᴀʀᴛ ᴅɪຮᴀʙʟᴇᴅ
+login.restartListenMessageError=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜᴇɴ ʀᴇຮᴛᴀʀᴛɪɴɢ ʟɪຮᴛᴇɴᴍǫᴛᴛ
+login.restartListenMessage2=ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ ʀᴇຮᴛᴀʀᴛᴇᴅ ʟɪຮᴛᴇɴᴍǫᴛᴛ
+login.refreshCookieAfter=ʀᴇꜰʀᴇຮʜɪɴɢ ᴄᴏᴏᴋɪᴇ ᴀꜰᴛᴇʀ %1
+login.listenMqttClose=ʟɪຮᴛᴇɴᴍǫᴛᴛ ᴄʟᴏຮᴇᴅ
+login.listenMqttCloseByUser=ʟɪຮᴛᴇɴᴍǫᴛᴛ ᴄʟᴏຮᴇᴅ ʙʏ ᴜຮᴇʀ
+login.retryCheckLiveCookie=ʀᴇᴛʀʏɪɴɢ ᴛᴏ ᴄʜᴇᴄᴋ ᴄᴏᴏᴋɪᴇ... %1
+login.startBotSuccess=ʙᴏᴛ ʜᴀຮ ʙᴇᴇɴ ຮᴛᴀʀᴛᴇᴅ ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ, ຮᴛᴀʀᴛ ʀᴇᴄᴇɪᴠɪɴɢ ᴍᴇຮຮᴀɢᴇຮ ꜰʀᴏᴍ ᴜຮᴇʀຮ
 
-version.tooOldVersion=𝒀𝒐𝒖 𝒂𝒓𝒆 𝒖𝒔𝒊𝒏𝒈 𝒂 𝒕𝒐𝒐 𝒐𝒍𝒅 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 𝒐𝒇 𝑮𝒐𝒂𝒕-𝑩𝒐𝒕, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒖𝒑𝒅𝒂𝒕𝒆 𝒕𝒐 𝒕𝒉𝒆 𝒍𝒂𝒕𝒆𝒔𝒕 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 𝒃𝒚 𝒕𝒚𝒑𝒊𝒏𝒈 𝒕𝒉𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅: %1 𝒊𝒏𝒕𝒐 𝒕𝒉𝒆 𝒄𝒎𝒅/𝒄𝒐𝒏𝒔𝒐𝒍𝒆/𝒕𝒆𝒓𝒎𝒊𝒏𝒂𝒍/𝒔𝒉𝒆𝒍𝒍
+version.tooOldVersion=ʏᴏᴜ ᴀʀᴇ ᴜຮɪɴɢ ᴀ ᴛᴏᴏ ᴏʟᴅ ᴠᴇʀຮɪᴏɴ ᴏꜰ ɢᴏᴀᴛ-ʙᴏᴛ, ᴘʟᴇᴀຮᴇ ᴜᴘᴅᴀᴛᴇ ᴛᴏ ᴛʜᴇ ʟᴀᴛᴇຮᴛ ᴠᴇʀຮɪᴏɴ ʙʏ ᴛʏᴘɪɴɢ ᴛʜᴇ ᴄᴏᴍᴍᴀɴᴅ: %1 ɪɴᴛᴏ ᴛʜᴇ ᴄᴍᴅ/ᴄᴏɴຮᴏʟᴇ/ᴛᴇʀᴍɪɴᴀʟ/ຮʜᴇʟʟ
 
 # bot/custom.js
-custom.refreshedFb_dtsg=𝑹𝒆𝒇𝒓𝒆𝒔𝒉𝒆𝒅 𝒇𝒃_𝒅𝒕𝒔𝒈 𝒂𝒏𝒅 𝒋𝒂𝒛𝒐𝒆𝒔𝒕 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚
-custom.refreshedFb_dtsgError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒓𝒆𝒇𝒓𝒆𝒔𝒉𝒊𝒏𝒈 𝒇𝒃_𝒅𝒕𝒔𝒈 𝒂𝒏𝒅 𝒋𝒂𝒛𝒐𝒆𝒔𝒕
+custom.refreshedFb_dtsg=ʀᴇꜰʀᴇຮʜᴇᴅ ꜰʙ_ᴅᴛຮɢ ᴀɴᴅ ᴊᴀᴢᴏᴇຮᴛ ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ
+custom.refreshedFb_dtsgError=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜᴇɴ ʀᴇꜰʀᴇຮʜɪɴɢ ꜰʙ_ᴅᴛຮɢ ᴀɴᴅ ᴊᴀᴢᴏᴇຮᴛ
 
 # bot/login/loadData.js
-loadData.loadThreadDataSuccess=𝑳𝒐𝒂𝒅𝒆𝒅 %1 𝒈𝒓𝒐𝒖𝒑'𝒔 𝒅𝒂𝒕𝒂 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚!
-loadData.loadUserDataSuccess=𝑳𝒐𝒂𝒅𝒆𝒅 %1 𝒖𝒔𝒆𝒓'𝒔 𝒅𝒂𝒕𝒂 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚!
-loadData.refreshingThreadData=𝑼𝒑𝒅𝒂𝒕𝒊𝒏𝒈 𝒕𝒉𝒆 𝒊𝒏𝒇𝒐𝒓𝒎𝒂𝒕𝒊𝒐𝒏 𝒐𝒇 𝒕𝒉𝒆 𝒈𝒓𝒐𝒖𝒑𝒔...
-loadData.refreshThreadDataSuccess=𝑼𝒑𝒅𝒂𝒕𝒆𝒅 𝒊𝒏𝒇𝒐𝒓𝒎𝒂𝒕𝒊𝒐𝒏 𝒐𝒇 %1 𝒈𝒓𝒐𝒖𝒑!
-loadData.refreshThreadDataError=𝑺𝒐𝒎𝒆𝒕𝒉𝒊𝒏𝒈 𝒘𝒆𝒏𝒕 𝒘𝒓𝒐𝒏𝒈 𝒘𝒉𝒆𝒏 𝒖𝒑𝒅𝒂𝒕𝒊𝒏𝒈 𝒕𝒉𝒆 𝒈𝒓𝒐𝒖𝒑𝒔 𝒊𝒏𝒇𝒐𝒓𝒎𝒂𝒕𝒊𝒐𝒏!
+loadData.loadThreadDataSuccess=ʟᴏᴀᴅᴇᴅ %1 ɢʀᴏᴜᴘ'ຮ ᴅᴀᴛᴀ ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ!
+loadData.loadUserDataSuccess=ʟᴏᴀᴅᴇᴅ %1 ᴜຮᴇʀ'ຮ ᴅᴀᴛᴀ ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ!
+loadData.refreshingThreadData=ᴜᴘᴅᴀᴛɪɴɢ ᴛʜᴇ ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ ᴏꜰ ᴛʜᴇ ɢʀᴏᴜᴘຮ...
+loadData.refreshThreadDataSuccess=ᴜᴘᴅᴀᴛᴇᴅ ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ ᴏꜰ %1 ɢʀᴏᴜᴘ!
+loadData.refreshThreadDataError=ຮᴏᴍᴇᴛʜɪɴɢ ᴡᴇɴᴛ ᴡʀᴏɴɢ ᴡʜᴇɴ ᴜᴘᴅᴀᴛɪɴɢ ᴛʜᴇ ɢʀᴏᴜᴘຮ ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ!
 
 # bot/login/loadScripts.js
-loadScripts.loadScriptsError=𝑻𝒉𝒆 %1 𝒇𝒊𝒍𝒆𝒔 𝒉𝒂𝒗𝒆 𝒂𝒏 𝒆𝒓𝒓𝒐𝒓 𝒅𝒖𝒓𝒊𝒏𝒈 𝒍𝒐𝒂𝒅𝒊𝒏𝒈:
-loadScripts.loadScriptsNotMatchOrigin=𝑻𝒉𝒆 %1 𝒇𝒊𝒍𝒆𝒔 𝒅𝒐 𝒏𝒐𝒕 𝒎𝒂𝒕𝒄𝒉 𝒕𝒉𝒆 𝒐𝒓𝒊𝒈𝒊𝒏𝒂𝒍 𝒇𝒊𝒍𝒆𝒔 𝒐𝒏 𝒕𝒉𝒆 𝒈𝒊𝒕𝒉𝒖𝒃 𝒑𝒓𝒐𝒋𝒆𝒄𝒕, 𝒎𝒂𝒌𝒆 𝒔𝒖𝒓𝒆 𝒕𝒉𝒂𝒕 𝒕𝒉𝒆𝒔𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 𝒇𝒊𝒍𝒆𝒔 𝒂𝒓𝒆 𝒓𝒆𝒍𝒊𝒂𝒃𝒍𝒆:
-loadScripts.NOT_FOUND=𝑵𝑶𝑻 𝑭𝑶𝑼𝑵𝑫 𝑰𝑵 𝑻𝑯𝑬 𝑶𝑹𝑰𝑮𝑰𝑵𝑨𝑳 𝑺𝑶𝑼𝑹𝑪𝑬 𝑪𝑶𝑫𝑬:
-loadScripts.NOT_MATCH=𝑫𝑶𝑬𝑺 𝑵𝑶𝑻 𝑴𝑨𝑻𝑪𝑯 𝑻𝑯𝑬 𝑶𝑹𝑰𝑮𝑰𝑵𝑨𝑳 𝑺𝑶𝑼𝑹𝑪𝑬 𝑪𝑶𝑫𝑬:
+loadScripts.loadScriptsError=Ꭲʜᴇ %1 ꜰɪʟᴇຮ ʜᴀᴠᴇ ᴀɴ ᴇʀʀᴏʀ ᴅᴜʀɪɴɢ ʟᴏᴀᴅɪɴɢ:
+loadScripts.loadScriptsNotMatchOrigin=Ꭲʜᴇ %1 ꜰɪʟᴇຮ ᴅᴏ ɴᴏᴛ ᴍᴀᴛᴄʜ ᴛʜᴇ ᴏʀɪɢɪɴᴀʟ ꜰɪʟᴇຮ ᴏɴ ᴛʜᴇ ɢɪᴛʜᴜʙ ᴘʀᴏᴊᴇᴄᴛ, ᴍᴀᴋᴇ ຮᴜʀᴇ ᴛʜᴀᴛ ᴛʜᴇຮᴇ ᴄᴏᴍᴍᴀɴᴅ ꜰɪʟᴇຮ ᴀʀᴇ ʀᴇʟɪᴀʙʟᴇ:
+loadScripts.NOT_FOUND=ɴᴏᴛ ꜰᴏᴜɴᴅ ɪɴ ᴛʜᴇ ᴏʀɪɢɪɴᴀʟ ຮᴏᴜʀᴄᴇ ᴄᴏᴅᴇ:
+loadScripts.NOT_MATCH=ᴅᴏᴇຮ ɴᴏᴛ ᴍᴀᴛᴄʜ ᴛʜᴇ ᴏʀɪɢɪɴᴀʟ ຮᴏᴜʀᴄᴇ ᴄᴏᴅᴇ:
 
 # bot/login/socketIO.js
-socketIO.connected=𝑪𝒐𝒏𝒏𝒆𝒄𝒕𝒆𝒅 𝒕𝒐 𝒔𝒐𝒄𝒌𝒆𝒕.𝒊𝒐 𝒔𝒆𝒓𝒗𝒆𝒓
-socketIO.error=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒄𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒏𝒈 𝒕𝒐 𝒕𝒉𝒆 𝒔𝒐𝒄𝒌𝒆𝒕.𝒊𝒐 𝒔𝒆𝒓𝒗𝒆𝒓
+socketIO.connected=ᴄᴏɴɴᴇᴄᴛᴇᴅ ᴛᴏ ຮᴏᴄᴋᴇᴛ.ɪᴏ ຮᴇʀᴠᴇʀ
+socketIO.error=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜᴇɴ ᴄᴏɴɴᴇᴄᴛɪɴɢ ᴛᴏ ᴛʜᴇ ຮᴏᴄᴋᴇᴛ.ɪᴏ ຮᴇʀᴠᴇʀ
 
 # bot/handler/handlerCheckData.js
-handlerCheckData.cantCreateThread=𝑮𝒓𝒐𝒖𝒑𝒔 𝒘𝒊𝒕𝒉 𝒊𝒅 '%1' 𝒄𝒂𝒏𝒏𝒐𝒕 𝒃𝒆 𝒘𝒓𝒊𝒕𝒕𝒆𝒏 𝒕𝒐 𝒕𝒉𝒆 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆!
-handlerCheckData.cantCreateUser=𝑼𝒔𝒆𝒓𝒔 𝒘𝒊𝒕𝒉 𝒊𝒅 '%1' 𝒄𝒂𝒏𝒏𝒐𝒕 𝒃𝒆 𝒘𝒓𝒊𝒕𝒕𝒆𝒏 𝒕𝒐 𝒕𝒉𝒆 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆!
+handlerCheckData.cantCreateThread=ɢʀᴏᴜᴘຮ ᴡɪᴛʜ ɪᴅ '%1' ᴄᴀɴɴᴏᴛ ʙᴇ ᴡʀɪᴛᴛᴇɴ ᴛᴏ ᴛʜᴇ ᴅᴀᴛᴀʙᴀຮᴇ!
+handlerCheckData.cantCreateUser=ᴜຮᴇʀຮ ᴡɪᴛʜ ɪᴅ '%1' ᴄᴀɴɴᴏᴛ ʙᴇ ᴡʀɪᴛᴛᴇɴ ᴛᴏ ᴛʜᴇ ᴅᴀᴛᴀʙᴀຮᴇ!
 
 # bot/handler/handlerEvents.js
-handlerEvents.userBanned=𝒀𝒐𝒖 𝒂𝒓𝒆 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒖𝒔𝒊𝒏𝒈 𝒕𝒉𝒆 𝒃𝒐𝒕.\n𝑹𝒆𝒂𝒔𝒐𝒏: %1\n𝑻𝒊𝒎𝒆: %2\n𝑼𝒔𝒆𝒓 𝑰𝑫: %3
-handlerEvents.threadBanned=𝑻𝒉𝒊𝒔 𝒈𝒓𝒐𝒖𝒑 𝒊𝒔 𝒃𝒂𝒏𝒏𝒆𝒅 𝒇𝒓𝒐𝒎 𝒖𝒔𝒊𝒏𝒈 𝒕𝒉𝒆 𝒃𝒐𝒕.\n𝑹𝒆𝒂𝒔𝒐𝒏: %1\n𝑻𝒊𝒎𝒆: %2\n𝑻𝒉𝒓𝒆𝒂𝒅 𝑰𝑫: %3
-handlerEvents.onlyAdminBox=𝑶𝒏𝒍𝒚 𝒈𝒓𝒐𝒖𝒑 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒉𝒆𝒓𝒆.
-handlerEvents.onlyAdminBot=𝑶𝒏𝒍𝒚 𝒃𝒐𝒕 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒕𝒉𝒆 𝒃𝒐𝒕.
-handlerEvents.commandNotFound=𝑼𝒏𝒌𝒏𝒐𝒘𝒏 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 "%1". 𝑻𝒚𝒑𝒆 %2𝒉𝒆𝒍𝒑 𝒕𝒐 𝒔𝒆𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅𝒔.
-handlerEvents.commandNotFound2=𝑻𝒉𝒊𝒔 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 𝒅𝒐𝒆𝒔𝒏'𝒕 𝒆𝒙𝒊𝒔𝒕. 𝑻𝒚𝒑𝒆 %1𝒉𝒆𝒍𝒑 𝒕𝒐 𝒔𝒆𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅𝒔.
-handlerEvents.commandSyntaxError=𝑾𝒓𝒐𝒏𝒈 𝒔𝒚𝒏𝒕𝒂𝒙. 𝑻𝒚𝒑𝒆 %1𝒉𝒆𝒍𝒑 %2 𝒇𝒐𝒓 𝒖𝒔𝒂𝒈𝒆.
-handlerEvents.onlyAdmin=𝑶𝒏𝒍𝒚 𝒈𝒓𝒐𝒖𝒑 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 "%1".
-handlerEvents.onlyAdminToUseOnReply=𝑶𝒏𝒍𝒚 𝒈𝒓𝒐𝒖𝒑 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒓𝒆𝒑𝒍𝒚 𝒇𝒐𝒓 "%1".
-handlerEvents.onlyAdminToUseOnReaction=𝑶𝒏𝒍𝒚 𝒈𝒓𝒐𝒖𝒑 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒓𝒆𝒂𝒄𝒕𝒊𝒐𝒏𝒔 𝒇𝒐𝒓 "%1".
-handlerEvents.onlyAdminBot2=𝑶𝒏𝒍𝒚 𝒃𝒐𝒕 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 "%1".
-handlerEvents.onlyAdminBot2ToUseOnReply=𝑶𝒏𝒍𝒚 𝒃𝒐𝒕 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒓𝒆𝒑𝒍𝒚 𝒇𝒐𝒓 "%1".
-handlerEvents.onlyAdminBot2ToUseOnReaction=𝑶𝒏𝒍𝒚 𝒃𝒐𝒕 𝒂𝒅𝒎𝒊𝒏𝒔 𝒄𝒂𝒏 𝒖𝒔𝒆 𝒓𝒆𝒂𝒄𝒕𝒊𝒐𝒏𝒔 𝒇𝒐𝒓 "%1".
-handlerEvents.waitingForCommand=𝑷𝒍𝒆𝒂𝒔𝒆 𝒘𝒂𝒊𝒕 %1𝒔 𝒃𝒆𝒇𝒐𝒓𝒆 𝒖𝒔𝒊𝒏𝒈 𝒕𝒉𝒊𝒔 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 𝒂𝒈𝒂𝒊𝒏.
-handlerEvents.errorOccurred=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 "%2".\n\n%3
-handlerEvents.errorOccurred2=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒐𝒏𝑪𝒉𝒂𝒕 𝒇𝒐𝒓 "%2".\n\n%3
-handlerEvents.errorOccurred3=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒐𝒏𝑹𝒆𝒑𝒍𝒚 𝒇𝒐𝒓 "%2".\n\n%3
-handlerEvents.errorOccurred4=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒐𝒏𝑹𝒆𝒂𝒄𝒕𝒊𝒐𝒏 𝒇𝒐𝒓 "%2".\n\n%3
-handlerEvents.errorOccurred5=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒆𝒗𝒆𝒏𝒕 "%2".\n\n%3
-handlerEvents.errorOccurred6=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒐𝒏𝑬𝒗𝒆𝒏𝒕 𝒇𝒐𝒓 "%2".\n\n%3
-handlerEvents.errorOccurred7=𝑬𝒓𝒓𝒐𝒓 𝒊𝒏 𝒐𝒏𝑨𝒏𝒚𝑬𝒗𝒆𝒏𝒕 𝒇𝒐𝒓 "%2".\n\n%3
-handlerEvents.cannotFindCommandName=𝑪𝒂𝒏'𝒕 𝒇𝒊𝒏𝒅 𝒕𝒉𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 𝒇𝒐𝒓 𝒕𝒉𝒊𝒔 𝒓𝒆𝒑𝒍𝒚!
-handlerEvents.cannotFindCommand=𝑪𝒂𝒏'𝒕 𝒇𝒊𝒏𝒅 𝒄𝒐𝒎𝒎𝒂𝒏𝒅 "%1" 𝒇𝒐𝒓 𝒕𝒉𝒊𝒔 𝒓𝒆𝒑𝒍𝒚!
+handlerEvents.userBanned=ʏᴏᴜ ᴀʀᴇ ʙᴀɴɴᴇᴅ ꜰʀᴏᴍ ᴜຮɪɴɢ ᴛʜᴇ ʙᴏᴛ.\nʀᴇᴀຮᴏɴ: %1\nᎢɪᴍᴇ: %2\nᴜຮᴇʀ ɪᴅ: %3
+handlerEvents.threadBanned=Ꭲʜɪຮ ɢʀᴏᴜᴘ ɪຮ ʙᴀɴɴᴇᴅ ꜰʀᴏᴍ ᴜຮɪɴɢ ᴛʜᴇ ʙᴏᴛ.\nʀᴇᴀຮᴏɴ: %1\nᎢɪᴍᴇ: %2\nᎢʜʀᴇᴀᴅ ɪᴅ: %3
+handlerEvents.onlyAdminBox=ᴏɴʟʏ ɢʀᴏᴜᴘ ᴀᴅᴍɪɴຮ ᴄᴀɴ ᴜຮᴇ ᴛʜᴇ ʙᴏᴛ ʜᴇʀᴇ.
+handlerEvents.onlyAdminBot=ᴏɴʟʏ ʙᴏᴛ ᴀᴅᴍɪɴຮ ᴄᴀɴ ᴜຮᴇ ᴛʜᴇ ʙᴏᴛ.
+handlerEvents.commandNotFound=ᴜɴᴋɴᴏᴡɴ ᴄᴏᴍᴍᴀɴᴅ "%1". Ꭲʏᴘᴇ %2help ᴛᴏ ຮᴇᴇ ᴄᴏᴍᴍᴀɴᴅຮ.
+handlerEvents.commandNotFound2=Ꭲʜɪຮ ᴄᴏᴍᴍᴀɴᴅ ᴅᴏᴇຮɴ'ᴛ ᴇхɪຮᴛ. Ꭲʏᴘᴇ %1help ᴛᴏ ຮᴇᴇ ᴄᴏᴍᴍᴀɴᴅຮ.
+handlerEvents.commandSyntaxError=ᴡʀᴏɴɢ ຮʏɴᴛᴀх. Ꭲʏᴘᴇ %1help %2 ꜰᴏʀ ᴜຮᴀɢᴇ.
+handlerEvents.onlyAdmin=ᴏɴʟʏ ɢʀᴏᴜᴘ ᴀᴅᴍɪɴຮ ᴄᴀɴ ᴜຮᴇ "%1".
+handlerEvents.onlyAdminToUseOnReply=ᴏɴʟʏ ɢʀᴏᴜᴘ ᴀᴅᴍɪɴຮ ᴄᴀɴ ᴜຮᴇ ʀᴇᴘʟʏ ꜰᴏʀ "%1".
+handlerEvents.onlyAdminToUseOnReaction=ᴏɴʟʏ ɢʀᴏᴜᴘ ᴀᴅᴍɪɴຮ ᴄᴀɴ ᴜຮᴇ ʀᴇᴀᴄᴛɪᴏɴຮ ꜰᴏʀ "%1".
+handlerEvents.onlyAdminBot2=ᴏɴʟʏ ʙᴏᴛ ᴀᴅᴍɪɴຮ ᴄᴀɴ ᴜຮᴇ "%1".
+handlerEvents.onlyAdminBot2ToUseOnReply=ᴏɴʟʏ ʙᴏᴛ ᴀᴅᴍɪɴຮ ᴄᴀɴ ᴜຮᴇ ʀᴇᴘʟʏ ꜰᴏʀ "%1".
+handlerEvents.onlyAdminBot2ToUseOnReaction=ᴏɴʟʏ ʙᴏᴛ ᴀᴅᴍɪɴຮ ᴄᴀɴ ᴜຮᴇ ʀᴇᴀᴄᴛɪᴏɴຮ ꜰᴏʀ "%1".
+handlerEvents.waitingForCommand=ᴘʟᴇᴀຮᴇ ᴡᴀɪᴛ %1ຮ ʙᴇꜰᴏʀᴇ ᴜຮɪɴɢ ᴛʜɪຮ ᴄᴏᴍᴍᴀɴᴅ ᴀɢᴀɪɴ.
+handlerEvents.errorOccurred=ᴇʀʀᴏʀ ɪɴ "%2".\n\n%3
+handlerEvents.errorOccurred2=ᴇʀʀᴏʀ ɪɴ ᴏɴᴄʜᴀᴛ ꜰᴏʀ "%2".\n\n%3
+handlerEvents.errorOccurred3=ᴇʀʀᴏʀ ɪɴ ᴏɴʀᴇᴘʟʏ ꜰᴏʀ "%2".\n\n%3
+handlerEvents.errorOccurred4=ᴇʀʀᴏʀ ɪɴ ᴏɴʀᴇᴀᴄᴛɪᴏɴ ꜰᴏʀ "%2".\n\n%3
+handlerEvents.errorOccurred5=ᴇʀʀᴏʀ ɪɴ ᴇᴠᴇɴᴛ "%2".\n\n%3
+handlerEvents.errorOccurred6=ᴇʀʀᴏʀ ɪɴ ᴏɴᴇᴠᴇɴᴛ ꜰᴏʀ "%2".\n\n%3
+handlerEvents.errorOccurred7=ᴇʀʀᴏʀ ɪɴ ᴏɴᴀɴʏᴇᴠᴇɴᴛ ꜰᴏʀ "%2".\n\n%3
+handlerEvents.cannotFindCommandName=ᴄᴀɴ'ᴛ ꜰɪɴᴅ ᴛʜᴇ ᴄᴏᴍᴍᴀɴᴅ ꜰᴏʀ ᴛʜɪຮ ʀᴇᴘʟʏ!
+handlerEvents.cannotFindCommand=ᴄᴀɴ'ᴛ ꜰɪɴᴅ ᴄᴏᴍᴍᴀɴᴅ "%1" ꜰᴏʀ ᴛʜɪຮ ʀᴇᴘʟʏ!
 
 # bot/autoUptime.js
-autoUptime.autoUptimeTurnedOn=𝑨𝒖𝒕𝒐𝑼𝒑𝒕𝒊𝒎𝒆 𝒎𝒐𝒅𝒆 𝒕𝒖𝒓𝒏𝒆𝒅 𝒐𝒏
+autoUptime.autoUptimeTurnedOn=ᴀᴜᴛᴏᴜᴘᴛɪᴍᴇ ᴍᴏᴅᴇ ᴛᴜʀɴᴇᴅ ᴏɴ
 
 # database/controller/index.js
-indexController.connectingMongoDB=𝑪𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒏𝒈 𝒂 𝑴𝑶𝑵𝑮𝑶𝑫𝑩 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆
-indexController.connectMongoDBSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒄𝒐𝒏𝒏𝒆𝒄𝒕𝒆𝒅 𝒎𝒐𝒏𝒈𝒐𝒅𝒃 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆!
-indexController.connectMongoDBError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒆𝒏 𝒄𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒏𝒈 𝒕𝒉𝒆 𝑴𝒐𝒏𝒈𝒐𝒅𝒃 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆:
-indexController.connectingMySQL=𝑪𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒏𝒈 𝒂 𝑺𝑸𝑳𝑰𝑻𝑬 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆
-indexController.connectMySQLSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒄𝒐𝒏𝒏𝒆𝒄𝒕𝒆𝒅 𝑺𝑸𝑳𝑰𝑻𝑬 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆!
-indexController.connectMySQLError=𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅 𝒘𝒉𝒊𝒍𝒆 𝒄𝒐𝒏𝒏𝒆𝒄𝒕𝒊𝒏𝒈 𝒕𝒐 𝒂 𝑺𝑸𝑳𝑰𝑻𝑬 𝒅𝒂𝒕𝒂𝒃𝒂𝒔𝒆:
+indexController.connectingMongoDB=ᴄᴏɴɴᴇᴄᴛɪɴɢ ᴀ ᴍᴏɴɢᴏᴅʙ ᴅᴀᴛᴀʙᴀຮᴇ
+indexController.connectMongoDBSuccess=ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ ᴄᴏɴɴᴇᴄᴛᴇᴅ ᴍᴏɴɢᴏᴅʙ ᴅᴀᴛᴀʙᴀຮᴇ!
+indexController.connectMongoDBError=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜᴇɴ ᴄᴏɴɴᴇᴄᴛɪɴɢ ᴛʜᴇ ᴍᴏɴɢᴏᴅʙ ᴅᴀᴛᴀʙᴀຮᴇ:
+indexController.connectingMySQL=ᴄᴏɴɴᴇᴄᴛɪɴɢ ᴀ ຮǫʟɪᴛᴇ ᴅᴀᴛᴀʙᴀຮᴇ
+indexController.connectMySQLSuccess=ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ ᴄᴏɴɴᴇᴄᴛᴇᴅ ຮǫʟɪᴛᴇ ᴅᴀᴛᴀʙᴀຮᴇ!
+indexController.connectMySQLError=ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴡʜɪʟᴇ ᴄᴏɴɴᴇᴄᴛɪɴɢ ᴛᴏ ᴀ ຮǫʟɪᴛᴇ ᴅᴀᴛᴀʙᴀຮᴇ:
 
 # updater.js
-updater.updateTooFast=𝑷𝒍𝒆𝒂𝒔𝒆 𝒘𝒂𝒊𝒕 𝒂𝒕 𝒍𝒆𝒂𝒔𝒕 5 𝒎𝒊𝒏𝒖𝒕𝒆𝒔 𝒂𝒇𝒕𝒆𝒓 𝒕𝒉𝒆 𝒍𝒂𝒕𝒆𝒔𝒕 𝒄𝒐𝒎𝒎𝒊𝒕 𝒕𝒐 𝒖𝒑𝒅𝒂𝒕𝒆 𝒘𝒊𝒕𝒉𝒐𝒖𝒕 𝒆𝒓𝒓𝒐𝒓, %1 𝒎𝒊𝒏𝒖𝒕𝒆𝒔 %2 𝒔𝒆𝒄𝒐𝒏𝒅𝒔 𝒍𝒆𝒇𝒕
-updater.latestVersion=𝒀𝒐𝒖 𝒂𝒓𝒆 𝒖𝒔𝒊𝒏𝒈 𝒕𝒉𝒆 𝒍𝒂𝒕𝒆𝒔𝒕 𝒗𝒆𝒓𝒔𝒊𝒐𝒏
-updater.cantFindVersion=𝒀𝒐𝒖 𝒂𝒓𝒆 𝒖𝒔𝒊𝒏𝒈 𝒂𝒏 𝒖𝒏𝒅𝒆𝒇𝒊𝒏𝒆𝒅 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 (%1), 𝒑𝒍𝒆𝒂𝒔𝒆 𝒄𝒉𝒆𝒄𝒌 𝒚𝒐𝒖𝒓 package.json 𝒇𝒊𝒍𝒆 𝒂𝒈𝒂𝒊𝒏
-updater.newVersions=𝑻𝒉𝒆𝒓𝒆 𝒂𝒓𝒆 %1 𝒏𝒆𝒘 𝒗𝒆𝒓𝒔𝒊𝒐𝒏𝒔 𝒕𝒐 𝒖𝒑𝒅𝒂𝒕𝒆, 𝒔𝒕𝒂𝒓𝒕𝒊𝒏𝒈 𝒕𝒐 𝒖𝒑𝒅𝒂𝒕𝒆...
-updater.updateSuccess=𝑼𝒑𝒅𝒂𝒕𝒆 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚%1
-updater.configChanged=𝑻𝒉𝒆 %1 𝒉𝒂𝒔 𝒃𝒆𝒆𝒏 𝒄𝒉𝒂𝒏𝒈𝒆𝒅, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒄𝒉𝒆𝒄𝒌 𝒚𝒐𝒖𝒓 config.json 𝒇𝒊𝒍𝒆 𝒂𝒈𝒂𝒊𝒏
-updater.installingPackages=𝑰𝒏𝒔𝒕𝒂𝒍𝒍𝒊𝒏𝒈 𝒅𝒆𝒑𝒆𝒏𝒅𝒆𝒏𝒄𝒊𝒆𝒔 𝒇𝒐𝒓 𝒃𝒐𝒕...
-updater.installSuccess=𝑰𝒏𝒔𝒕𝒂𝒍𝒍𝒆𝒅 𝒅𝒆𝒑𝒆𝒏𝒅𝒆𝒏𝒄𝒊𝒆𝒔 𝒔𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚, 𝒓𝒆𝒔𝒕𝒂𝒓𝒕 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒕𝒐 𝒖𝒔𝒆 𝒕𝒉𝒆 𝒏𝒆𝒘 𝒗𝒆𝒓𝒔𝒊𝒐𝒏
-updater.backupSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒃𝒂𝒄𝒌𝒆𝒅 𝒖𝒑 𝒄𝒉𝒂𝒏𝒈𝒆𝒅 𝒇𝒊𝒍𝒆𝒔, 𝒔𝒆𝒆 𝒊𝒏 𝒕𝒉𝒆 %1 𝒇𝒐𝒍𝒅𝒆𝒓
-updater.restartToApply=. 𝑹𝒆𝒔𝒕𝒂𝒓𝒕 𝒕𝒉𝒆 𝒃𝒐𝒕 𝒕𝒐 𝒂𝒑𝒑𝒍𝒚 𝒕𝒉𝒆 𝒏𝒆𝒘 𝒗𝒆𝒓𝒔𝒊𝒐𝒏
-updater.skipFile=𝑻𝒉𝒆𝒓𝒆 𝒊𝒔 𝒂 𝒏𝒆𝒘 𝒗𝒆𝒓𝒔𝒊𝒐𝒏 𝒐𝒇 𝒕𝒉𝒆 %1 𝒇𝒊𝒍𝒆, 𝒃𝒖𝒕 𝒚𝒐𝒖 𝒉𝒂𝒗𝒆 𝒔𝒌𝒊𝒑𝒑𝒆𝒅 𝒕𝒉𝒊𝒔 𝒇𝒊𝒍𝒆 𝒅𝒖𝒓𝒊𝒏𝒈 𝒕𝒉𝒆 𝒖𝒑𝒅𝒂𝒕𝒆 𝒑𝒓𝒐𝒄𝒆𝒔𝒔 𝒘𝒊𝒕𝒉 𝒕𝒉𝒆 𝒄𝒐𝒎𝒎𝒆𝒏𝒕 %2 𝒊𝒏 𝒕𝒉𝒊𝒔 𝒇𝒊𝒍𝒆
+updater.updateTooFast=ᴘʟᴇᴀຮᴇ ᴡᴀɪᴛ ᴀᴛ ʟᴇᴀຮᴛ 5 ᴍɪɴᴜᴛᴇຮ ᴀꜰᴛᴇʀ ᴛʜᴇ ʟᴀᴛᴇຮᴛ ᴄᴏᴍᴍɪᴛ ᴛᴏ ᴜᴘᴅᴀᴛᴇ ᴡɪᴛʜᴏᴜᴛ ᴇʀʀᴏʀ, %1 ᴍɪɴᴜᴛᴇຮ %2 ຮᴇᴄᴏɴᴅຮ ʟᴇꜰᴛ
+updater.latestVersion=ʏᴏᴜ ᴀʀᴇ ᴜຮɪɴɢ ᴛʜᴇ ʟᴀᴛᴇຮᴛ ᴠᴇʀຮɪᴏɴ
+updater.cantFindVersion=ʏᴏᴜ ᴀʀᴇ ᴜຮɪɴɢ ᴀɴ ᴜɴᴅᴇꜰɪɴᴇᴅ ᴠᴇʀຮɪᴏɴ (%1), ᴘʟᴇᴀຮᴇ ᴄʜᴇᴄᴋ ʏᴏᴜʀ package.json ꜰɪʟᴇ ᴀɢᴀɪɴ
+updater.newVersions=Ꭲʜᴇʀᴇ ᴀʀᴇ %1 ɴᴇᴡ ᴠᴇʀຮɪᴏɴຮ ᴛᴏ ᴜᴘᴅᴀᴛᴇ, ຮᴛᴀʀᴛɪɴɢ ᴛᴏ ᴜᴘᴅᴀᴛᴇ...
+updater.updateSuccess=ᴜᴘᴅᴀᴛᴇ ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ%1
+updater.configChanged=Ꭲʜᴇ %1 ʜᴀຮ ʙᴇᴇɴ ᴄʜᴀɴɢᴇᴅ, ᴘʟᴇᴀຮᴇ ᴄʜᴇᴄᴋ ʏᴏᴜʀ config.json ꜰɪʟᴇ ᴀɢᴀɪɴ
+updater.installingPackages=ɪɴຮᴛᴀʟʟɪɴɢ ᴅᴇᴘᴇɴᴅᴇɴᴄɪᴇຮ ꜰᴏʀ ʙᴏᴛ...
+updater.installSuccess=ɪɴຮᴛᴀʟʟᴇᴅ ᴅᴇᴘᴇɴᴅᴇɴᴄɪᴇຮ ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ, ʀᴇຮᴛᴀʀᴛ ᴛʜᴇ ʙᴏᴛ ᴛᴏ ᴜຮᴇ ᴛʜᴇ ɴᴇᴡ ᴠᴇʀຮɪᴏɴ
+updater.backupSuccess=ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ ʙᴀᴄᴋᴇᴅ ᴜᴘ ᴄʜᴀɴɢᴇᴅ ꜰɪʟᴇຮ, ຮᴇᴇ ɪɴ ᴛʜᴇ %1 ꜰᴏʟᴅᴇʀ
+updater.restartToApply=. ʀᴇຮᴛᴀʀᴛ ᴛʜᴇ ʙᴏᴛ ᴛᴏ ᴀᴘᴘʟʏ ᴛʜᴇ ɴᴇᴡ ᴠᴇʀຮɪᴏɴ
+updater.skipFile=Ꭲʜᴇʀᴇ ɪຮ ᴀ ɴᴇᴡ ᴠᴇʀຮɪᴏɴ ᴏꜰ ᴛʜᴇ %1 ꜰɪʟᴇ, ʙᴜᴛ ʏᴏᴜ ʜᴀᴠᴇ ຮᴋɪᴘᴘᴇᴅ ᴛʜɪຮ ꜰɪʟᴇ ᴅᴜʀɪɴɢ ᴛʜᴇ ᴜᴘᴅᴀᴛᴇ ᴘʀᴏᴄᴇຮຮ ᴡɪᴛʜ ᴛʜᴇ ᴄᴏᴍᴍᴇɴᴛ %2 ɪɴ ᴛʜɪຮ ꜰɪʟᴇ
 
 # dashboard/routes/verifyfbid.js
-verifyfbid.sendCode=𝒀𝒐𝒖𝒓 𝒗𝒆𝒓𝒊𝒇𝒊𝒄𝒂𝒕𝒊𝒐𝒏 𝒄𝒐𝒅𝒆 𝒊𝒔:\n%1\n𝑻𝒉𝒆 𝒗𝒆𝒓𝒊𝒇𝒊𝒄𝒂𝒕𝒊𝒐𝒏 𝒄𝒐𝒅𝒆 𝒊𝒔 𝒗𝒂𝒍𝒊𝒅 𝒇𝒐𝒓 %2 𝒎𝒊𝒏𝒖𝒕𝒆𝒔
+verifyfbid.sendCode=ʏᴏᴜʀ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴄᴏᴅᴇ ɪຮ:\n%1\nᎢʜᴇ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴄᴏᴅᴇ ɪຮ ᴠᴀʟɪᴅ ꜰᴏʀ %2 ᴍɪɴᴜᴛᴇຮ
 
 # utils.js
-utils.errorOccurred=❌ 𝑨𝒏 𝒆𝒓𝒓𝒐𝒓 𝒐𝒄𝒄𝒖𝒓𝒓𝒆𝒅:\n\n%1
+utils.errorOccurred=❌ ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ:\n\n%1
 
 # for command
-command.restartedBot=𝑩𝒐𝒕 𝒉𝒂𝒔 𝒃𝒆𝒆𝒏 𝒓𝒆𝒔𝒕𝒂𝒓𝒕𝒆𝒅
+command.restartedBot=ʙᴏᴛ ʜᴀຮ ʙᴇᴇɴ ʀᴇຮᴛᴀʀᴛᴇᴅ
 
 # dashboard/app.js
-app.googleApiRefreshTokenExpired=𝑮𝒐𝒐𝒈𝒍𝒆 𝑨𝑷𝑰 𝒓𝒆𝒇𝒓𝒆𝒔𝒉 𝒕𝒐𝒌𝒆𝒏 𝒉𝒂𝒔 𝒆𝒙𝒑𝒊𝒓𝒆𝒅 𝒐𝒓 𝒃𝒆𝒆𝒏 𝒓𝒆𝒗𝒐𝒌𝒆𝒅, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒈𝒆𝒕 𝒂 𝒏𝒆𝒘 𝒕𝒐𝒌𝒆𝒏 𝒂𝒕 https://developers.google.com/oauthplayground/
-app.tooManyRequests=𝑻𝒐𝒐 𝒎𝒂𝒏𝒚 𝒓𝒆𝒒𝒖𝒆𝒔𝒕𝒔 𝒊𝒏 𝒕𝒉𝒆 𝒍𝒂𝒔𝒕 𝒎𝒊𝒏𝒖𝒕𝒆. 𝑷𝒍𝒆𝒂𝒔𝒆 𝒕𝒓𝒚 𝒂𝒈𝒂𝒊𝒏 𝒍𝒂𝒕𝒆𝒓.
-app.notPermissionChangeFbstate=𝒀𝒐𝒖 𝒅𝒐 𝒏𝒐𝒕 𝒉𝒂𝒗𝒆 𝒑𝒆𝒓𝒎𝒊𝒔𝒔𝒊𝒐𝒏 𝒕𝒐 𝒄𝒉𝒂𝒏𝒈𝒆 𝒇𝒃𝒔𝒕𝒂𝒕𝒆!
-app.notFoundFbstate=𝑷𝒍𝒆𝒂𝒔𝒆 𝒆𝒏𝒕𝒆𝒓 𝒇𝒃𝒔𝒕𝒂𝒕𝒆!
-app.changedFbstateSuccess=𝑺𝒖𝒄𝒄𝒆𝒔𝒔𝒇𝒖𝒍𝒍𝒚 𝒄𝒉𝒂𝒏𝒈𝒆𝒅 𝒇𝒃𝒔𝒕𝒂𝒕𝒆!
-app.serverError=𝑺𝒆𝒓𝒗𝒆𝒓 𝒂𝒏 𝒆𝒓𝒓𝒐𝒓, 𝒑𝒍𝒆𝒂𝒔𝒆 𝒕𝒓𝒚 𝒂𝒈𝒂𝒊𝒏 𝒍𝒂𝒕𝒆𝒓!
+app.googleApiRefreshTokenExpired=ɢᴏᴏɢʟᴇ ᴀᴘɪ ʀᴇꜰʀᴇຮʜ ᴛᴏᴋᴇɴ ʜᴀຮ ᴇхᴘɪʀᴇᴅ ᴏʀ ʙᴇᴇɴ ʀᴇᴠᴏᴋᴇᴅ, ᴘʟᴇᴀຮᴇ ɢᴇᴛ ᴀ ɴᴇᴡ ᴛᴏᴋᴇɴ ᴀᴛ https://developers.google.com/oauthplayground/
+app.tooManyRequests=Ꭲᴏᴏ ᴍᴀɴʏ ʀᴇǫᴜᴇຮᴛຮ ɪɴ ᴛʜᴇ ʟᴀຮᴛ ᴍɪɴᴜᴛᴇ. ᴘʟᴇᴀຮᴇ ᴛʀʏ ᴀɢᴀɪɴ ʟᴀᴛᴇʀ.
+app.notPermissionChangeFbstate=ʏᴏᴜ ᴅᴏ ɴᴏᴛ ʜᴀᴠᴇ ᴘᴇʀᴍɪຮຮɪᴏɴ ᴛᴏ ᴄʜᴀɴɢᴇ ꜰʙຮᴛᴀᴛᴇ!
+app.notFoundFbstate=ᴘʟᴇᴀຮᴇ ᴇɴᴛᴇʀ ꜰʙຮᴛᴀᴛᴇ!
+app.changedFbstateSuccess=ຮᴜᴄᴄᴇຮຮꜰᴜʟʟʏ ᴄʜᴀɴɢᴇᴅ ꜰʙຮᴛᴀᴛᴇ!
+app.serverError=ຮᴇʀᴠᴇʀ ᴀɴ ᴇʀʀᴏʀ, ᴘʟᴇᴀຮᴇ ᴛʀʏ ᴀɢᴀɪɴ ʟᴀᴛᴇʀ!
