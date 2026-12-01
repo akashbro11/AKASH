@@ -797,6 +797,25 @@ async function startBot(loginWithEmail) {
                                 }
                         }
 
+                        // FIX: fca-toshiro's unsendMessage crashes the whole process ("_userCb is not a function")
+                        // when called without a callback. Many commands call api.unsendMessage(id) with no callback,
+                        // so wrap it to always pass a callback and always return a promise.
+                        if (typeof api.unsendMessage === "function" && !api.unsendMessage.__safeWrapped) {
+                                const _origUnsend = api.unsendMessage.bind(api);
+                                const safeUnsend = function (messageID, callback) {
+                                        return new Promise((resolve) => {
+                                                const cb = function (err, data) {
+                                                        try { if (typeof callback === "function") callback(err, data); } catch (_) { }
+                                                        resolve(data);
+                                                };
+                                                try { _origUnsend(messageID, cb); }
+                                                catch (e) { cb(e); }
+                                        });
+                                };
+                                safeUnsend.__safeWrapped = true;
+                                api.unsendMessage = safeUnsend;
+                        }
+
                         global.GoatBot.fcaApi = api;
                         global.GoatBot.botID = api.getCurrentUserID();
                         log.info("LOGIN FACEBOOK", getText('login', 'loginSuccess'));
