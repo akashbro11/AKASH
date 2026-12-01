@@ -26,6 +26,9 @@ process.on('unhandledRejection', (error, promise) => {
 process.on('uncaughtException', (error) => {
         log.error('UNCAUGHT_EXCEPTION', error.message || error);
         log.error('UNCAUGHT_EXCEPTION', error.stack || 'No stack trace');
+        // Known non-fatal bug in fca-toshiro (unsendMessage called without callback): don't kill the bot
+        if (String(error && error.message).includes('_userCb is not a function'))
+                return;
         // Give time for logs to flush before exiting
         setTimeout(() => process.exit(1), 1000);
 });
@@ -395,4 +398,3 @@ if (config.autoRestart) {
         // ———————————————————— LOGIN ———————————————————— //
         require('./bot/login/login.js');
 })();
-
