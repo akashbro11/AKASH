@@ -26,7 +26,7 @@ module.exports = {
     ];
 
     const loading = await api.sendMessage(
-      "SATURO BOT System...⏳\n" + loadStages[0],
+      "Ꭷвιтσ Ᏼσт ѕүѕтєм...⏳\n" + loadStages[0],
       event.threadID
     );
     const msgID = loading.messageID;
