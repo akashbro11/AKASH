@@ -5,7 +5,7 @@ module.exports = {
   config: {
     name: "up",
     aliases: ["up"],
-    version: "1.2",
+    version: "1.3",
     author: "Anik Islam Sadik",
     countDown: 5,
     role: 0,
@@ -17,6 +17,9 @@ module.exports = {
   onStart: async function ({ api, event }) {
     const delay = ms => new Promise(res => setTimeout(res, ms));
 
+    // সব জায়গায় এই একটা নামই ব্যবহার হবে
+    const botName = "Ꭷвιтσ Ᏼσт ѕүѕтєм";
+
     const loadStages = [
       "[ █🗂️░░░░░░░░░░░░░░ ] 10%",
       "[ █████🗂️░░░░░░░░░ ] 30%",
@@ -26,7 +29,7 @@ module.exports = {
     ];
 
     const loading = await api.sendMessage(
-      "Ꭷвιтσ Ᏼσт ѕүѕтєм...⏳\n" + loadStages[0],
+      botName + "...⏳\n" + loadStages[0],
       event.threadID
     );
     const msgID = loading.messageID;
@@ -35,7 +38,7 @@ module.exports = {
       await delay(400);
       try {
         await api.editMessage(
-          "SATURO BOT System ✅\n" + loadStages[i],
+          botName + (i === loadStages.length - 1 ? " ✅" : "...⏳") + "\n" + loadStages[i],
           msgID
         );
       } catch (e) {
@@ -66,7 +69,7 @@ module.exports = {
 
       return `
 ╔═════════════════════╗
-║ 🎀 Ꭷвιтσ Ᏼσт ѕүѕтєм 🎀
+║ 🎀 ${botName} 🎀
 ╠═════════════════════╣
 ║ ❤️‍🩹 Uptime   : ${d}d ${h}h ${m}m ${s}s
 ║ 🎀 Date     : ${date}
@@ -101,7 +104,7 @@ module.exports = {
         clearInterval(intervalID);
         try {
           await api.editMessage(
-            panel.replace("✅ SYSTEM RUNNING", "⏹ AUTO-UPDATE STOPPED"),
+            panel.replace("💠 SYSTEM RUNNING 💠", "⏹ AUTO-UPDATE STOPPED"),
             msgID
           );
         } catch {}
