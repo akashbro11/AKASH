@@ -11,7 +11,7 @@
 		"@distube/ytdl-core": "4.16.12",
 		"axios": "^1.13.5",
 		"axios-cookiejar-support": "^4.0.7",
-		"fca-toshiro": "1.1.15",
+		"fca-toshiro": "1.1.16",
 		"btch-downloader": "6.0.32",
 		"dns": "0.2.2",
 		"canvas": "3.2.3",
