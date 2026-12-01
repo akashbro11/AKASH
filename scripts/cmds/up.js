@@ -66,24 +66,24 @@ module.exports = {
 
       return `
 ╔═════════════════════╗
-║ ⚡ SATURO BOT SYSTEM ⚡
+║ 🎀 Ꭷвιтσ Ᏼσт ѕүѕтєм 🎀
 ╠═════════════════════╣
-║ ⏳ Uptime   : ${d}d ${h}h ${m}m ${s}s
-║ 📅 Date     : ${date}
-║ 🕒 Time     : ${time}
+║ ❤️‍🩹 Uptime   : ${d}d ${h}h ${m}m ${s}s
+║ 🎀 Date     : ${date}
+║ 🐰 Time     : ${time}
 ║
-║ 🔥 CPU Load : ${load.cpu.toFixed(1)}%
-║ 🧩 CPU Cores: ${cpu.cores}
-║ 🧵 Threads  : ${cpu.processors}
-║ 💾 RAM Used : ${(mem.used / 1024 ** 3).toFixed(2)} GB
-║ 💾 RAM Total: ${(mem.total / 1024 ** 3).toFixed(2)} GB
-║ 👥 Group Chats : ${gcCount}
+║ ❤️‍🩹 CPU Load : ${load.cpu.toFixed(1)}%
+║ 🎀 CPU Cores: ${cpu.cores}
+║ 🐰 Threads  : ${cpu.processors}
+║ ❤️‍🩹 RAM Used : ${(mem.used / 1024 ** 3).toFixed(2)} GB
+║ 🎀 RAM Total: ${(mem.total / 1024 ** 3).toFixed(2)} GB
+║ 🐰 Group Chats : ${gcCount}
 ║
-║ ⚙️ PID      : ${process.pid}
-║ 🛠 Node.js  : ${process.version}
-║ ⚡ Owner   : A     K      A      S       H      ✿
+║ ❤️‍🩹 PID      : ${process.pid}
+║ 🎀 Node.js  : ${process.version}
+║ 🐰 Owner   : A     K      A      S       H      ✿
 ╠═════════════════════╣
-║    ✅ SYSTEM RUNNING
+║    💠 SYSTEM RUNNING 💠
 ╚═════════════════════╝
 `;
     };
