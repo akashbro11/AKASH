@@ -377,6 +377,7 @@ function message(api, event) {
                                     return await api.sendMessage(form, event.threadID, callback);
                             }
                             catch (err) {
+                                    try { console.error("❌ [MESSAGE.send] sendMessage failed | thread:", event.threadID, "|", (err && (err.message || err.error)) || JSON.stringify(err)); } catch (_) { }
                                     if (JSON.stringify(err).includes('spam')) {
                                             setErrorUptime();
                                             throw err;
@@ -400,6 +401,7 @@ function message(api, event) {
                                     return await api.sendMessage(form, event.threadID, callback, event.messageID);
                             }
                             catch (err) {
+                                    try { console.error("❌ [MESSAGE.reply] sendMessage failed | thread:", event.threadID, "|", (err && (err.message || err.error)) || JSON.stringify(err)); } catch (_) { }
                                     if (JSON.stringify(err).includes('spam')) {
                                             setErrorUptime();
                                             throw err;
