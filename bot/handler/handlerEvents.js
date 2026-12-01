@@ -398,7 +398,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
                                         return;
                                 if (!hideNotiMessage.commandNotFound) {
                                         if (!commandName) {
-                                                return await message.reply(`The command you are using does not exist, type ${prefix}help to see all available commands`);
+                                                return await message.reply(`Ꭲʜᴇ ᴄᴏᴍᴍᴀɴᴅ ʏᴏᴜ ᴀʀᴇ ᴜຮɪɴɢ ᴅᴏᴇຮ ɴᴏᴛ ᴇхɪຮᴛ, ᴛʏᴘᴇ ${prefix}help ᴛᴏ ຮᴇᴇ ᴀʟʟ ᴀᴠᴀɪʟᴀʙʟᴇ ᴄᴏᴍᴍᴀɴᴅຮ`);
                                         }
                                         
                                         // Optimized command suggestion with caching and quick checks
